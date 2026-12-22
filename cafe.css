@@ -16,7 +16,7 @@
   --sun: #fffbea; --sun-at: 60% 10%; --sun-strength: .95; --dapple: .85;
   --leaf-light: 1; --dark: 0; --daylit: 1;
   --wall-lamp: 0; --table-lamp: 0; --downlight: .25; --pool: 0;
-  --table-shade: #3a3022; --table-lit: #caa063; --paper-shade: #cdbf9f; --paper-lit: #fff5dc;
+  --table-shade: #221a12; --table-lit: #d0984c; --paper-shade: #b9a884; --paper-lit: #fff5dc;
   --pool-wood: #8a5a32; --pool-paper: #f3d7a6;
   --plaster: #cdb081; --wall-ink: #2b2219; --wall-muted: #3f3226; --wall-line: #5b473466; --wall-halo: #cdb081cc;
   --shadow-x: -3px; --shadow-y: 9px; --shadow-alpha: .38; --shadow-ink: #0c0804; --leaf-hue: 0deg; --leaf-sat: 1; --rim: 0; --rim-x: 0; --rim-y: 1; --rim-color: #fff6e6; --bloom: 0;
@@ -49,7 +49,7 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
 .ct-sun::after { background-color: var(--table-lit); opacity: .24; -webkit-mask-image: radial-gradient(ellipse 40% 37.5% at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(ellipse 40% 37.5% at 50% 50%, #000, transparent 75%); }
 .ct-sun::before { background-color: var(--sun); opacity: calc(var(--bloom) * .34); -webkit-mask-image: radial-gradient(ellipse 30% 27.5% at 50% 50%, #000, transparent 80%); mask-image: radial-gradient(ellipse 30% 27.5% at 50% 50%, #000, transparent 80%); }
 .ct-light { opacity: min(1, var(--dapple) * 1.18); }
-.ct-light .fleck { background-color: var(--table-lit); }
+.ct-light { --edge: var(--table-lit); --hot: color-mix(in oklab, var(--table-lit), color-mix(in oklab, #ffd88a, var(--sun) 45%) 58%); }
 /* After dark, lamplight pools in the middle of the table. */
 .ct-pool { background: radial-gradient(ellipse 60% 66% at 50% 44%, #8a5a32, transparent 74%); opacity: var(--pool); transition: opacity .6s ease; }
 .ct-grain { background: url('assets/table-grain.webp') center / cover; }
@@ -61,6 +61,13 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
 .fleck-a { left: 50.286%; top: 0.0%; width: 49.714%; height: 57.667%; transform-origin: 68.4% 0.0%; -webkit-mask-image: url('assets/fleck-a.webp'); mask-image: url('assets/fleck-a.webp'); animation: sky-sway-a 16.3s ease-in-out infinite; }
 .fleck-b { left: 1.286%; top: 42.778%; width: 38.5%; height: 55.111%; transform-origin: -3.3% 19.2%; -webkit-mask-image: url('assets/fleck-b.webp'); mask-image: url('assets/fleck-b.webp'); animation: sky-sway-b 19.7s ease-in-out infinite; }
 .fleck-c { left: 36.357%; top: 75.0%; width: 32.214%; height: 25.0%; transform-origin: 55.7% 100.0%; -webkit-mask-image: url('assets/fleck-c.webp'); mask-image: url('assets/fleck-c.webp'); animation: sky-sway-c 23.9s ease-in-out infinite; }
+/* Painted like real sun: each patch has a saturated amber edge and a hot, pale core. The core uses its
+   patch's mask a second time, so it fades faster than the edge does. Behind them, a wide glow spills
+   into the shade. */
+.fleck { background-color: var(--edge); }
+.fleck:not(.fleck-soft)::after { content: ''; position: absolute; inset: 0; background-color: var(--hot); -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+.fleck-a { --m: url('assets/fleck-a.webp'); } .fleck-b { --m: url('assets/fleck-b.webp'); } .fleck-c { --m: url('assets/fleck-c.webp'); }
+.sky-room::before { content: ''; position: absolute; inset: 0; background-color: var(--edge); opacity: .5; -webkit-mask: url('assets/fleck-glow.webp') center / 100% 100% no-repeat; mask: url('assets/fleck-glow.webp') center / 100% 100% no-repeat; }
 @keyframes sky-drift { 0%, 100% { transform: translate(0, 0); } 22% { transform: translate(-9px, 3px); } 40% { transform: translate(-2px, 1px); } 58% { transform: translate(-12px, 5px); } 79% { transform: translate(4px, -2px); } }
 @keyframes sky-breathe { 0%, 100% { opacity: 1; } 45% { opacity: .8; } 70% { opacity: .93; } }
 @keyframes sky-sway-a { 0%, 100% { transform: rotate(0) translate(0, 0); } 22% { transform: rotate(-1.2deg) translate(-8px, 2px); } 40% { transform: rotate(-.3deg) translate(-2px, 1px); } 58% { transform: rotate(-1.6deg) translate(-11px, 4px); } 79% { transform: rotate(.5deg) translate(4px, -1px); } }
@@ -118,7 +125,7 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
 .pp-surface { z-index: 0; clip-path: var(--clip); background: var(--paper-shade); }
 .sky-pane { position: fixed; inset: 0; transform: translate3d(calc(var(--shadow-x) * -.7), calc(var(--shadow-y) * -.7), 0); transition: transform 1.2s ease; }
 .pp-surface .sky-room { opacity: min(1, var(--dapple) * 1.18); }
-.pp-surface .fleck { background-color: var(--paper-lit); }
+.pp-surface .sky-room { --edge: color-mix(in oklab, var(--paper-lit), #f0a93e 45%); --hot: color-mix(in oklab, var(--paper-lit), #fffaf0 15%); }
 /* Bloom: when the sun is low, the soft layer under the sun patches warms and brightens into a halo.
    It fades out toward noon. */
 .ct-light .fleck-soft { background-color: color-mix(in oklab, var(--table-lit), var(--sun) calc(var(--bloom) * 80%)); }
