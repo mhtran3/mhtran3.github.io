@@ -77,9 +77,9 @@
   const FINE = new Set(['--rim', '--rim-x', '--rim-y', '--rim-color', '--bloom', '--leaf-hue', '--leaf-sat', '--leaf-light', '--shadow-ink']);
   const written = {};
   let rested = false, slow = 0; // rested: the sway was stopped, or the visitor chose for themselves
-  // Each leaf stops where it is, so nothing jumps.
+  // Each patch of light stops where it is, so nothing jumps. The branches keep swaying: they cost little.
   function rest(on) {
-    const leaves = [...document.querySelectorAll('.fleck, .bough')];
+    const leaves = [...document.querySelectorAll('.fleck')];
     const at = leaves.map(el => { const c = getComputedStyle(el); return [c.transform, c.opacity]; });
     leaves.forEach((el, i) => { [el.style.transform, el.style.opacity] = on ? at[i] : ['', '']; });
     body.classList.toggle('sway-rest', on);
@@ -233,9 +233,9 @@
     candy.hidden = false;
   }
 
-  // Slower computers: the sway costs far more to draw than the light. Time some frames now and then;
-  // after two slow readings in a row (under 40 a second), stop the sway and keep the light. Switching
-  // Eye candy off and on brings it back.
+  // Slower computers: moving the light costs far more than drawing it. Time some frames now and then;
+  // after two slow readings in a row (under 40 a second), hold the light still. Switching
+  // Eye candy off and on sets it moving again.
   const reading = () => {
     if (rested) return;
     if (document.hidden || scrubbing || body.matches('.still, .dialog-open') || matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(reading, 5000); return; }
