@@ -1,4 +1,5 @@
-"""Build the leaf-light masks (assets/fleck-a/b/c.webp) from the original light shapes in
+"""Build the leaf-light masks (assets/fleck-a/b/c.webp), the loose spots (fleck-soft.webp) and the glow
+(fleck-glow.webp) from the original light shapes in
 scripts/light/source/.
 
 What it does, in order:
@@ -10,6 +11,8 @@ What it does, in order:
      near light stays crisp, far light is softest. Brightness is kept; only edges change.
   4. Fades light away from mask borders the original never touched, so the page never clips
      softened light in a straight line.
+  5. Lays the three masks out as the page does and blurs them widely into one small glow mask:
+     the light that spills off the bright patches into the shade around them.
 
 The random choices use fixed seeds, so running it again gives the same images. The page code
 (position, sway, and the shift of the light on the papers) is untouched by this script.
@@ -227,6 +230,38 @@ def build(name, i, preview=None):
     print(name, 'mean light before %.3f after %.3f | share near/mid/far: %.2f %.2f %.2f' % (
         a0.mean(), res.mean(), *(float((w * a).sum() / a.sum()) for w in (wn, wm, wf))))
 
+def build_soft(seed=5):
+    # The loose, faint spots. They come from the highest gaps, so each one is a soft blot of its own
+    # size, shape and brightness, never a clean oval.
+    im = Image.open(SOURCE / 'fleck-soft.webp').convert('RGBA')
+    a0 = np.array(im)[..., 3] / 255
+    a = vary_spots(a0, seed=seed)
+    h, w = a.shape
+    rng = np.random.default_rng(seed)
+    level = ndi.gaussian_filter(rng.standard_normal((h, w)), 28)
+    level = np.clip(.62 + .3 * level / level.std(), .18, 1.05)
+    res = np.clip((.65 * ndi.gaussian_filter(a, 3.2) + .35 * ndi.gaussian_filter(a, 8)) * level, 0, 1)
+    o = im.copy(); o.putalpha(Image.fromarray((res * 255).round().astype('uint8')))
+    o.save(OUT / 'fleck-soft.webp', 'WEBP', quality=88, method=6)
+
+# Where cafe.css places each mask inside .sky-room: left, top, width, height, as fractions.
+PLACES = {'fleck-a': (.50286, 0, .49714, .57667), 'fleck-b': (.01286, .42778, .385, .55111), 'fleck-c': (.36357, .75, .32214, .25)}
+
+def build_glow(w=420, h=270):
+    pad = 60                                    # room for the blur, so it isn't cut at the edges
+    sheet = np.zeros((h + 2 * pad, w + 2 * pad))
+    for name, (l, t, pw, ph) in PLACES.items():
+        m = Image.open(OUT / f'{name}.webp').getchannel('A').resize((round(pw * w), round(ph * h)), Image.LANCZOS)
+        m = np.array(m) / 255
+        y, x = pad + round(t * h), pad + round(l * w)
+        sheet[y:y + m.shape[0], x:x + m.shape[1]] = np.maximum(sheet[y:y + m.shape[0], x:x + m.shape[1]], m)
+    glow = .55 * ndi.gaussian_filter(sheet, 6) + .45 * ndi.gaussian_filter(sheet, 20)
+    glow = glow[pad:-pad, pad:-pad]
+    glow = glow / glow.max()
+    a = Image.fromarray((glow * 255).round().astype('uint8'))
+    o = Image.new('RGBA', (w, h), (255, 255, 255, 0)); o.putalpha(a)
+    o.save(OUT / 'fleck-glow.webp', 'WEBP', quality=80, method=6)
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--preview', type=Path, help='folder for depth maps and unsoftened shapes')
@@ -234,3 +269,5 @@ if __name__ == '__main__':
     if args.preview: args.preview.mkdir(parents=True, exist_ok=True)
     for i, name in enumerate(('fleck-a', 'fleck-b', 'fleck-c')):
         build(name, i, args.preview)
+    build_soft()
+    build_glow()

@@ -9,17 +9,18 @@
   // its shadows lean violet; night is a cool, moonlit room that the lamps warm in pools; dawn starts
   // lavender and turns rose before the light goes clean and pale. Noon stays nearly neutral.
   // t = table in shade / sun, p = paper in shade / sun, s = sunlight, ss = sun strength,
+  // The shade is kept deep so the sun patches can glow against it.
   // d = sun through the leaves, l = how lit the leaves are, w = plaster wall,
   // sh = the colour of shadows, lh / ls = the leaves' hue shift (degrees) and saturation.
   const H = h => Math.round(h * 60);
   const night = { t: ['#161b26', '#33405a'], p: ['#a9adb6', '#c4c9d6'], s: '#9db2e0', ss: .1, d: 0, l: .32, w: '#2b3140', sh: '#060a18', lh: 14, ls: .5 };
   const dawn = { t: ['#1e2434', '#55638a'], p: ['#b2b3bf', '#d4cfe0'], s: '#b9aee0', ss: .25, d: 0, l: .45, w: '#4d5470', sh: '#0c1030', lh: 10, ls: .62 };
-  const rise = { t: ['#2d2933', '#dc9a7c'], p: ['#c2b8b4', '#ffdccb'], s: '#ffb39a', ss: .72, d: .55, l: .72, w: '#ad857c', sh: '#1c1030', lh: -4, ls: .9 };
-  const morning = { t: ['#302f2e', '#d3b07c'], p: ['#cbc5b6', '#fffaec'], s: '#fff6dd', ss: .88, d: .8, l: .95, w: '#c6b293', sh: '#10121c', lh: 0, ls: 1 };
-  const noon = { t: ['#3a3022', '#caa063'], p: ['#cdbf9f', '#fff5dc'], s: '#fffbea', ss: .95, d: .85, l: 1, w: '#cdb081', sh: '#0c0804', lh: 0, ls: 1 };
-  const afternoon = { t: ['#3a2e24', '#d29c5a'], p: ['#ccbc9c', '#fff0cc'], s: '#ffe0a4', ss: .9, d: .85, l: .95, w: '#c9a270', sh: '#120a0a', lh: -3, ls: 1.05 };
-  const golden = { t: ['#2e2530', '#e18a3e'], p: ['#c2b0a0', '#ffd9a2'], s: '#ffad55', ss: .85, d: .78, l: .85, w: '#c58650', sh: '#1e1030', lh: -9, ls: 1.15 };
-  const sunset = { t: ['#291f2d', '#cf5f32'], p: ['#bba9a5', '#ffc196'], s: '#ff7e45', ss: .6, d: .4, l: .6, w: '#8f5244', sh: '#22103a', lh: -14, ls: 1.2 };
+  const rise = { t: ['#1e1a27', '#d98a68'], p: ['#ad9f9f', '#ffdccb'], s: '#ffb39a', ss: .72, d: .55, l: .72, w: '#ad857c', sh: '#1c1030', lh: -4, ls: .9 };
+  const morning = { t: ['#1d1c20', '#d6a562'], p: ['#b5ad9d', '#fffaec'], s: '#fff6dd', ss: .88, d: .8, l: .95, w: '#c6b293', sh: '#10121c', lh: 0, ls: 1 };
+  const noon = { t: ['#221a12', '#d0984c'], p: ['#b9a884', '#fff5dc'], s: '#fffbea', ss: .95, d: .85, l: 1, w: '#cdb081', sh: '#0c0804', lh: 0, ls: 1 };
+  const afternoon = { t: ['#221815', '#d69144'], p: ['#b7a381', '#fff0cc'], s: '#ffe0a4', ss: .9, d: .85, l: .95, w: '#c9a270', sh: '#120a0a', lh: -3, ls: 1.05 };
+  const golden = { t: ['#1c1422', '#e07c2a'], p: ['#ad988f', '#ffd9a2'], s: '#ffad55', ss: .85, d: .78, l: .85, w: '#c58650', sh: '#1e1030', lh: -9, ls: 1.15 };
+  const sunset = { t: ['#1a1220', '#cf5628'], p: ['#ab9698', '#ffc196'], s: '#ff7e45', ss: .6, d: .4, l: .6, w: '#8f5244', sh: '#22103a', lh: -14, ls: 1.2 };
   const dusk = { t: ['#1f1e30', '#6b5684'], p: ['#b0abb8', '#d8c8dc'], s: '#c99ccc', ss: .22, d: 0, l: .42, w: '#4f4562', sh: '#140c2a', lh: 8, ls: .66 };
   const day = [
     [0, night], [H(5), night], [H(5.75), dawn], [H(6.5), rise], [H(8), morning], [H(12.5), noon],
