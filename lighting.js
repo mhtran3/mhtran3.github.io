@@ -76,6 +76,14 @@
   let current = 0, timer = null;
   const FINE = new Set(['--rim', '--rim-x', '--rim-y', '--rim-color', '--bloom', '--leaf-hue', '--leaf-sat', '--leaf-light', '--shadow-ink']);
   const written = {};
+  let rested = false, slow = 0; // rested: the sway was stopped, or the visitor chose for themselves
+  // Each leaf stops where it is, so nothing jumps.
+  function rest(on) {
+    const leaves = [...document.querySelectorAll('.fleck, .bough')];
+    const at = leaves.map(el => { const c = getComputedStyle(el); return [c.transform, c.opacity]; });
+    leaves.forEach((el, i) => { [el.style.transform, el.style.opacity] = on ? at[i] : ['', '']; });
+    body.classList.toggle('sway-rest', on);
+  }
   let scrubbing = false, frame = 0, settle = 0, lastDraw = 0;
 
   function apply() {
@@ -221,7 +229,26 @@
     try { localStorage.removeItem('cafe-eye-candy'); } catch (e) { /* an old saved choice, if any */ }
     const set = on => { body.classList.toggle('still', !on); candy.setAttribute('aria-pressed', String(on)); };
     set(true);
-    candy.addEventListener('click', () => set(body.classList.contains('still')));
+    candy.addEventListener('click', () => { set(body.classList.contains('still')); rested = true; rest(false); });
     candy.hidden = false;
   }
+
+  // Slower computers: the sway costs far more to draw than the light. Time some frames now and then;
+  // after two slow readings in a row (under 40 a second), stop the sway and keep the light. Switching
+  // Eye candy off and on brings it back.
+  const reading = () => {
+    if (rested) return;
+    if (document.hidden || scrubbing || body.matches('.still, .dialog-open') || matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(reading, 5000); return; }
+    let start = 0, frames = 0;
+    const tick = t => {
+      if (document.hidden) { setTimeout(reading, 5000); return; }
+      if (!start) start = t; else frames++;
+      if (t - start < 1500) { requestAnimationFrame(tick); return; }
+      slow = (t - start) / frames > 25 ? slow + 1 : 0;
+      if (slow > 1 && !rested) { rested = true; rest(true); return; }
+      setTimeout(reading, slow ? 500 : 10000);
+    };
+    requestAnimationFrame(tick);
+  };
+  window.addEventListener('load', () => setTimeout(reading, 2000));
 })();
