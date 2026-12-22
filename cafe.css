@@ -61,9 +61,8 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
 .fleck-a { left: 50.286%; top: 0.0%; width: 49.714%; height: 57.667%; transform-origin: 68.4% 0.0%; -webkit-mask-image: url('assets/fleck-a.webp'); mask-image: url('assets/fleck-a.webp'); animation: sky-sway-a 16.3s ease-in-out infinite; }
 .fleck-b { left: 1.286%; top: 42.778%; width: 38.5%; height: 55.111%; transform-origin: -3.3% 19.2%; -webkit-mask-image: url('assets/fleck-b.webp'); mask-image: url('assets/fleck-b.webp'); animation: sky-sway-b 19.7s ease-in-out infinite; }
 .fleck-c { left: 36.357%; top: 75.0%; width: 32.214%; height: 25.0%; transform-origin: 55.7% 100.0%; -webkit-mask-image: url('assets/fleck-c.webp'); mask-image: url('assets/fleck-c.webp'); animation: sky-sway-c 23.9s ease-in-out infinite; }
-/* Painted like real sun: each patch has a saturated amber edge and a hot, pale core. The core uses its
-   patch's mask a second time, so it fades faster than the edge does. Behind them, a wide glow spills
-   into the shade. */
+/* Each patch has a saturated amber edge and a hot core: its own mask used twice, so it fades faster
+   than the edge. Behind them, a wide glow spills into the shade. */
 .fleck { background-color: var(--edge); }
 .fleck:not(.fleck-soft)::after { content: ''; position: absolute; inset: 0; background-color: var(--hot); -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
 .fleck-a { --m: url('assets/fleck-a.webp'); } .fleck-b { --m: url('assets/fleck-b.webp'); } .fleck-c { --m: url('assets/fleck-c.webp'); }
@@ -140,6 +139,7 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
 /* Off screen, a paper's light is switched off (home.js) so only visible papers carry moving light. */
 .pp.is-away .sky-pane { display: none; }
 /* While a story is open the room is covered, so its moving light, branches and steam hold still. */
+body.sway-rest .fleck { animation: none; }
 body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state: paused; }
 /* The paper: a texture after giấy dó, the Vietnamese paper made from the inner bark of the dó tree and
    formed on a bamboo screen: soft cloudiness, fine bark fibres, the screen's faint lines, the odd fleck of
