@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-22T21:55:07+00:00",
+  "generated_at_utc": "2026-12-23T04:29:31+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
-  "local_references_checked": 171,
+  "local_references_checked": 173,
   "file_sizes": {
     "homepage_js": {
       "files": [
@@ -10,7 +10,7 @@
         "lighting.js",
         "cafe.js"
       ],
-      "bytes": 44008,
+      "bytes": 44295,
       "budget_bytes": 45056
     },
     "stylesheets": {
@@ -21,6 +21,42 @@
       ],
       "bytes": 73683,
       "budget_bytes": 73728
+    },
+    "tarot_code": {
+      "files": [
+        "tarot.js",
+        "tarot.css"
+      ],
+      "bytes": 18831,
+      "budget_bytes": 24576
+    },
+    "tarot_cards": {
+      "files": [
+        "assets/tarot/00.webp",
+        "assets/tarot/01.webp",
+        "assets/tarot/02.webp",
+        "assets/tarot/03.webp",
+        "assets/tarot/04.webp",
+        "assets/tarot/05.webp",
+        "assets/tarot/06.webp",
+        "assets/tarot/07.webp",
+        "assets/tarot/08.webp",
+        "assets/tarot/09.webp",
+        "assets/tarot/10.webp",
+        "assets/tarot/11.webp",
+        "assets/tarot/12.webp",
+        "assets/tarot/13.webp",
+        "assets/tarot/14.webp",
+        "assets/tarot/15.webp",
+        "assets/tarot/16.webp",
+        "assets/tarot/17.webp",
+        "assets/tarot/18.webp",
+        "assets/tarot/19.webp",
+        "assets/tarot/20.webp",
+        "assets/tarot/21.webp"
+      ],
+      "bytes": 988738,
+      "budget_bytes": 1228800
     },
     "bricolage_fonts": {
       "files": [
