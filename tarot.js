@@ -13,7 +13,8 @@
 
     // Any picture shaped roughly like a card works here, at any size: it's cropped to fit. Drop in a
     // sharper scan or a new drawing under the same number and nothing else has to change.
-    const picture = index => `assets/tarot/${String(index).padStart(2, '0')}.webp`;
+    const LOOK = document.documentElement.dataset.tarot || 'table';
+    const picture = index => `assets/tarot/${LOOK === 'print' ? 'print-' : ''}${String(index).padStart(2, '0')}.webp`;
 
     const { cards: CARDS, pairs: PAIRS, ...LINES } = window.tarotLines;
     const any = list => list[Math.floor(Math.random() * list.length)];
@@ -67,7 +68,10 @@
       // Nor should it repeat the opening, when that was about two cards being next to each other.
       const paired = memory.said['look-neighbors'] === memory.said.draws;
       const fitting = keys(pairs.filter(cards => !paired || cards[1].index - cards[0].index > 1).filter(cards => !cards.some(card => card.reversed) || !LINES.goodNews.includes(keys([cards])[0])));
-      return PAIRS[rested(fitting.length ? fitting : keys(pairs))];
+      const key = rested(fitting.length ? fitting : keys(pairs));
+      // The line doesn't always name its two cards, so they go above it.
+      const [first, second] = key.split('-').map(index => called({ index }));
+      return { about: `${first} and ${second}`.replace(/^./, letter => letter.toUpperCase()), text: PAIRS[key] };
     }
 
     // A card's name in a sentence: "the Fool", "Strength", "the Wheel of Fortune".
@@ -184,18 +188,27 @@
 
     // ——— The draw ———
     const dialog = make('dialog', 'tarot');
+    dialog.dataset.look = LOOK;
     dialog.setAttribute('aria-labelledby', 'tarot-title');
     const close = make('button', 'tarot-close', 'Close');
     close.type = 'button';
-    const title = make('h2', '', 'Turn over your cards');
+    const title = make('h2', '', 'Turn them over');
     title.id = 'tarot-title';
     const spread = make('div', 'tarot-spread');
     const words = make('div', 'tarot-words');
     words.setAttribute('aria-live', 'polite');
+    // Turns something a little, a different amount every time, so nothing sits quite straight.
+    const askew = (el, most) => {
+      const lean = (.35 + Math.random() * .65) * most;
+      el.style.setProperty('--lean', `${(Math.random() < .5 ? -lean : lean).toFixed(2)}deg`);
+      return el;
+    };
+    const paper = make('div', 'tarot-paper');
+    paper.append(words);
     const again = make('button', 'tarot-again', 'Draw again');
     again.type = 'button';
     const credit = make('p', 'tarot-credit', 'Just for fun. Cards drawn by Pamela Colman Smith, 1909.');
-    dialog.append(close, title, spread, words, again, credit);
+    dialog.append(close, title, spread, paper, again, credit);
     document.body.append(dialog);
 
     function deal() {
@@ -215,18 +228,26 @@
       const button = make('button', 'tarot-card');
       button.type = 'button';
       button.style.setProperty('--place', place - 1);
+      askew(button, 4.5);
+      button.style.setProperty('--drop', `${Math.round(Math.random() * 18 - 9)}px`);
+      // Nobody deals at an even pace.
+      button.style.setProperty('--wait', `${(place * .13 + Math.random() * .12).toFixed(2)}s`);
       button.setAttribute('aria-label', `${SPOTS[place]}: card face down`);
       const turn = make('span', 'tarot-turn');
-      const face = make('img', 'tarot-side tarot-face');
+      const front = make('span', 'tarot-side tarot-front');
+      const face = make('img', 'tarot-face');
       face.src = picture(card.index);
       face.alt = '';
-      if (card.reversed) face.classList.add('is-reversed');
+      if (card.reversed) front.classList.add('is-reversed');
+      // The same creases, turned a different way on each card.
+      front.style.setProperty('--wear', any(['1, 1', '-1, 1', '1, -1', '-1, -1']));
+      front.append(face);
       // If a picture can't load, the card turns over blank and its name still shows underneath.
       face.addEventListener('error', () => face.classList.add('is-missing'));
-      turn.append(make('span', 'tarot-side tarot-back'), face);
+      turn.append(make('span', 'tarot-side tarot-back'), front);
       button.append(turn);
       const label = make('p', 'tarot-name');
-      spot.append(make('p', 'tarot-where', SPOTS[place]), button, label);
+      spot.append(askew(make('p', 'tarot-where', SPOTS[place]), 2.5), button, label);
 
       button.addEventListener('click', async () => {
         if (card.turned) return;
@@ -241,7 +262,7 @@
         if (card.reversed) label.append(make('span', 'tarot-way', ' reversed'));
         card.shown = true;
         // Its line goes where it belongs in the reading, whichever card was turned first.
-        const line = make('p', 'tarot-line');
+        const line = askew(make('p', 'tarot-line'), .9);
         line.dataset.place = place;
         line.append(make('span', 'tarot-label', SPOTS[place]), make('span', 'visually-hidden', `, ${name}${card.reversed ? ' reversed' : ''}: `), says(card, place));
         const after = [...words.querySelectorAll('.tarot-line')].find(other => other.dataset.place > place);
@@ -256,8 +277,10 @@
 
     function read(hand) {
       const whole = make('div', 'tarot-together');
-      whole.append(make('p', 'tarot-label', 'All together'), ...together(hand).map((text, i) => {
-        const line = make('p', '', text);
+      whole.append(make('p', 'tarot-label', 'All together'), ...together(hand).map((said, i) => {
+        const line = askew(make('p', i === 2 ? 'tarot-question' : ''), .9);
+        if (said.about) line.append(make('span', 'tarot-label', said.about));
+        line.append(make('span', '', said.text || said));
         line.style.setProperty('--turn', i);
         return line;
       }));
@@ -269,7 +292,12 @@
 
     const start = () => { deal(); dialog.scrollTop = 0; spread.querySelector('button').focus(); };
     again.addEventListener('click', start);
+    // The café table itself comes along, with whatever light is on it, and goes back when the cards are put away.
+    const table = LOOK === 'table' && document.querySelector('.cafe-table');
+    const home = table && document.createComment('table');
     find.addEventListener('click', () => {
+      if (table) { table.before(home); dialog.prepend(table); }
+      askew(paper, 1.1);
       document.body.classList.add('dialog-open');
       dialog.showModal();
       start();
@@ -278,6 +306,7 @@
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
       document.body.classList.remove('dialog-open');
+      if (table) home.replaceWith(table);
       find.focus({ preventScroll: true });
     });
   }
