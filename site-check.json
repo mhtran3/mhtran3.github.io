@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T21:55:07+00:00",
+  "generated_at_utc": "2026-12-23T19:55:27+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 171,
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 73683,
+      "bytes": 73673,
       "budget_bytes": 73728
     },
     "bricolage_fonts": {
@@ -54,10 +54,10 @@
     },
     "branches": {
       "files": [
-        "assets/canopy-jacaranda.webp",
+        "assets/canopy-fern.webp",
         "assets/canopy-bougainvillea.webp"
       ],
-      "bytes": 204552,
+      "bytes": 218138,
       "budget_bytes": 221184
     },
     "seal_comparison": {
