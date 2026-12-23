@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T18:33:56+00:00",
+  "generated_at_utc": "2026-12-23T19:46:10+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 174,
@@ -27,7 +27,7 @@
         "tarot.js",
         "tarot.css"
       ],
-      "bytes": 22089,
+      "bytes": 22086,
       "budget_bytes": 28672
     },
     "tarot_lines": {
@@ -62,7 +62,7 @@
         "assets/tarot/20.webp",
         "assets/tarot/21.webp"
       ],
-      "bytes": 988738,
+      "bytes": 3242680,
       "budget_bytes": 4505600
     },
     "bricolage_fonts": {

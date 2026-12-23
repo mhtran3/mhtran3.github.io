@@ -52,7 +52,7 @@
 .tarot-name { min-height: 1.3em; margin: 14px -22px 0; font: 500 clamp(14px, 1.9vw, 16px)/1.3 var(--sans); text-wrap: balance; }
 .tarot-way { font-weight: 400; color: #e8c99a; }
 .tarot-card {
-  display: block; width: var(--card); aspect-ratio: 285 / 512; padding: 0; border: 0; background: none; border-radius: calc(var(--card) * .05);
+  display: block; width: var(--card); aspect-ratio: 7 / 12; padding: 0; border: 0; background: none; border-radius: calc(var(--card) * .05);
   cursor: pointer; transition: translate .25s ease;
   animation: tarot-deal .5s calc((var(--place) + 1) * .09s) cubic-bezier(.3, .7, .3, 1) backwards;
 }
