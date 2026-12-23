@@ -20,12 +20,12 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="home.css?v=946e9bce">
-  <link rel="stylesheet" href="gallery.css?v=fd546465">
-  <link rel="stylesheet" href="cafe.css?v=d1db7bf5">
+  <link rel="stylesheet" href="home.css?v=1ba35836">
+  <link rel="stylesheet" href="gallery.css?v=d434c482">
+  <link rel="stylesheet" href="cafe.css?v=b98773b2">
   <script src="home.js?v=baed95e9" defer></script>
   <script src="lighting.js?v=d10f49cf" defer></script>
-  <script src="cafe.js?v=ed63f4f6" defer></script>
+  <script src="cafe.js?v=90fd301b" defer></script>
 </head>
 <body class="cafe-interior" data-light="day">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -610,25 +610,24 @@
           <button type="button" class="sip sip-che"><span class="visually-hidden">Take a spoonful of chè</span></button>
         </div>
         <span class="counter-ledge" aria-hidden="true"></span>
-        <span class="counter-flap" aria-hidden="true"></span>
       </div>
       <div class="counter-front">
-        <span class="counter-glow" aria-hidden="true"></span>
-        <button type="button" class="counter-door"><span class="door-way" aria-hidden="true"></span><span class="door-panel" aria-hidden="true"><span class="door-rail"></span><span class="door-plate"></span></span><span class="door-post" aria-hidden="true"><span class="door-hinge"></span><span class="door-hinge low"></span></span><span class="visually-hidden">Swing the counter gate</span></button><div><p class="eyebrow">Keep in touch</p><h2 id="contact-title">Say hello.</h2><p>If you have a project in mind, or just want to talk, send me an email.</p></div><div class="contact-links"><a href="mailto:michaelhtran333@gmail.com">michaelhtran333@gmail.com <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/mhtranse/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/mhtran3">GitHub <span aria-hidden="true">↗</span></a><a href="Michael_Tran_Resume.pdf" type="application/pdf">Resume (PDF) <span aria-hidden="true">↗</span></a></div></div>
+        <div class="board-hello">
+          <h2 id="contact-title">Say hello.</h2>
+          <p>If you have a project in mind, or just want to talk, send me an email.</p>
+          <p>Outside of this work I cook and bake, hang out with my dog, and think a lot about what makes games interesting.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:michaelhtran333@gmail.com">michaelhtran333@gmail.com <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/mhtranse/">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/mhtran3">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="Michael_Tran_Resume.pdf" type="application/pdf">Resume (PDF) <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
       <p class="visually-hidden" id="cafe-status" aria-live="polite"></p>
     </section>
     <footer class="site-footer">
-      <span>© 2026 Michael Tran</span><span>Art, education, and technology.</span><a href="colophon.html">How this site is built</a><a href="https://github.com/mhtran3/mhtran3.github.io">Source</a><a href="#">Back to the top ↑</a>
-      <details class="design-note">
-        <summary>A note on the design</summary>
-        <p>The page is a corner of The Leaf Café in Đà Nẵng, drawn from my own photographs: a dark ceiling with small downlights, a plaster wall, a table under jacaranda and bougainvillea, and a serving counter at the bottom. My work lies on the table as separate papers, some folded like pamphlets, spread out the way you would to look through them. <a href="https://thecupscoffee.vn/the-leaf-cafe/">See the café.</a></p>
-        <p>The light follows your clock, from dawn through golden hour to night, and the slider lets you move through the day yourself. The lamp on the wall is a trombone slide turned into a light; pull its cord. The drinks on the counter can be sipped, and the espresso machine pulls a shot. The Eye candy switch stops the moving branches and light.</p>
-        <p>Almost everything is set in Bricolage Grotesque. I picked it partly because its designer, Mathieu Triay, connects its mixed influences to migration and belonging. A few quieter spots use Fraunces. The jacaranda is cut from my own photo of the café’s skylight; the bougainvillea and the leaf shapes in the light come from AI-generated paintings, so those are decoration, not my artwork. <a href="colophon.html">How this site is built.</a></p>
-      </details>
-      <details class="design-note personal-note">
-        <summary>Beyond this collection</summary>
-        <p>Outside of this work I cook and bake, hang out with my dog, and think a lot about what makes games interesting.</p>
-      </details>
+      <span>© 2026 Michael Tran</span><span>Art, education, and technology.</span><a href="#design-story" data-story="design-story">A note on the design</a><a href="colophon.html">How this site is built</a><a href="https://github.com/mhtran3/mhtran3.github.io">Source</a><a href="#">Back to the top ↑</a>
     </footer>
 
     <section class="story-library" aria-label="More about the work">
@@ -826,6 +825,13 @@
         <p>A skateboard design study with a wave pattern. The sheet has the board, my reference image, and the separate wave drawings.</p>
         <p class="story-credit">The reference print is Katsushika Hokusai’s <em>The Great Wave off Kanagawa</em>.</p>
         <a class="story-return" href="#work">Back to the collection ↑</a>
+      </article>
+      <article id="design-story" class="story">
+        <h2>A note on the design</h2>
+        <p>The page is a corner of The Leaf Café in Đà Nẵng, drawn from my own photographs: a dark ceiling with small downlights, a plaster wall, a table under jacaranda and bougainvillea, and a serving counter at the bottom. My work lies on the table as separate papers, some folded like pamphlets, spread out the way you would to look through them. <a href="https://thecupscoffee.vn/the-leaf-cafe/">See the café.</a></p>
+        <p>The light follows your clock, from dawn through golden hour to night, and the slider lets you move through the day yourself. The lamp on the wall is a trombone slide turned into a light; pull its cord. The drinks on the counter can be sipped, and the espresso machine pulls a shot. The Eye candy switch stops the moving branches and light.</p>
+        <p>Almost everything is set in Bricolage Grotesque. I picked it partly because its designer, Mathieu Triay, connects its mixed influences to migration and belonging. A few quieter spots use Fraunces. The jacaranda is cut from my own photo of the café’s skylight; the bougainvillea and the leaf shapes in the light come from AI-generated paintings, so those are decoration, not my artwork. <a href="colophon.html">How this site is built.</a></p>
+        <a class="story-return" href="#contact">Back to the counter ↑</a>
       </article>
     </section>
   </main>

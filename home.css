@@ -24,12 +24,6 @@ img{max-width:100%;height:auto;display:block}
 .eyebrow{margin:0 0 9px;text-transform:uppercase;color:var(--muted);font-weight:600}
 .welcome h1{font:normal clamp(30px,3.6vw,47px)/1.15 var(--serif);letter-spacing:-1.7px;margin:0}
 .welcome-copy{font-size:16px;line-height:1.8;margin:0;max-width:580px}
-.contact{border-top:1px solid var(--line);padding:44px 0;display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact h2{font:normal 39px/1.1 var(--serif);margin:0;letter-spacing:-1px}
-.contact p:not(.eyebrow){font-size:13px;color:var(--muted);margin:13px 0 0}
-.contact-links{display:flex;flex-direction:column;align-items:stretch;justify-content:center;max-width:400px;width:100%;justify-self:end}
-.contact-links a{display:flex;justify-content:space-between;gap:20px;font-size:14px;text-decoration:none;border-bottom:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
-.contact-links a:hover{color:var(--red)}
 .site-footer{border-top:1px solid var(--line);padding:19px 0 25px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px;letter-spacing:0}
 .site-footer a{text-decoration:none}
 .story-library{border-top:1px solid var(--line)}
@@ -53,7 +47,7 @@ dialog::backdrop{background:rgba(24,32,28,.68)}
 .dialog-content .story-return{display:none}
 body.dialog-open{overflow:hidden}
 @media(max-width:1050px){.wrap{width:calc(100% - 56px)}.welcome{grid-template-columns:1fr 1.25fr}.welcome-copy{font-size:14px}}
-@media(max-width:640px){.wrap{width:calc(100% - 36px)}.site-header{padding:20px 0;gap:12px}.identity{font-size:13px;gap:12px}.monogram{font-size:28px}.monogram span{font-size:17px}.site-header nav{gap:16px;font-size:12px}.site-header nav a:first-child{display:none}.welcome{display:block;padding:32px 0 29px}.welcome h1{font-size:38px}.welcome-copy{margin-top:17px;font-size:15px}.contact{grid-template-columns:1fr;gap:23px;padding:32px 0}.contact-links{justify-self:start;max-width:none}.contact-links a{font-size:14px;min-height:45px}.site-footer{flex-wrap:wrap;gap:10px}.site-footer>span:nth-child(2){order:3;flex-basis:100%}.dialog-bar{padding:12px 18px}.dialog-content{padding:23px}.dialog-content p{font-size:15px}}
+@media(max-width:640px){.wrap{width:calc(100% - 36px)}.site-header{padding:20px 0;gap:12px}.identity{font-size:13px;gap:12px}.monogram{font-size:28px}.monogram span{font-size:17px}.site-header nav{gap:16px;font-size:12px}.site-header nav a:first-child{display:none}.welcome{display:block;padding:32px 0 29px}.welcome h1{font-size:38px}.welcome-copy{margin-top:17px;font-size:15px}.site-footer{flex-wrap:wrap;gap:10px}.site-footer>span:nth-child(2){order:3;flex-basis:100%}.dialog-bar{padding:12px 18px}.dialog-content{padding:23px}.dialog-content p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 /* On touch screens, small footer and index links get a taller hit area (at least 24px); the padding is
    cancelled by an equal negative margin, so nothing moves. */
