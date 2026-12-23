@@ -14,7 +14,8 @@ Live at https://mhtran3.github.io.
 - `home.js`: turns the papers on the table, opens project stories as dialogs, plays the silent loops when they're in view, and runs the seal before-and-after
 - `lighting.js`: the time-of-day light, the time slider and the Eye candy switch
 - `cafe.js`: the things you can touch: the lamps, the espresso machine, the drinks and the counter gate
-- `tarot.js`, `tarot.css`: something hidden on the counter. They load only once it's found
+- `tarot.js`, `tarot-lines.js`, `tarot.css`: something hidden on the counter. They load only once it's found. The words are all in `tarot-lines.js`
+- `assets/tarot/`: its pictures, numbered 00 to 21. To replace one, save the new picture as a WebP under the same number. Any size works, and about 720 by 1290 pixels looks sharp on every screen
 - `scripts/check-site.py`: checks local links, IDs and file sizes before I publish
 - `scripts/stamp-assets.py`: tags each stylesheet and script link with a hash of its contents, so a new page never loads an old cached file
 - `scripts/light/build-light.py`: builds the leaf-light images in `assets/` from the original shapes in `scripts/light/source/`, varying the sun spots and softening edges by leaf height

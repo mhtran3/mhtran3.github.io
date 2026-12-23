@@ -65,22 +65,32 @@
   position: absolute; inset: 0; display: block; width: 100%; height: 100%; font-size: calc(var(--card) * .1);
   border-radius: calc(var(--card) * .05); -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-.tarot-face { background: #cfc5b2; transform: rotateY(180deg); }
+.tarot-face { object-fit: cover; background: #cfc5b2; transform: rotateY(180deg); }
 .tarot-face.is-reversed { transform: rotateY(180deg) rotate(180deg); }
 .tarot-face.is-missing { object-position: -999px 0; }
 
 /* The space is held from the start, so the cards don't jump when the reading arrives. */
-.tarot-words { width: min(100%, 36em); min-height: 10em; margin-top: 16px; font: 400 17px/1.55 var(--sans); }
+.tarot-words { width: min(100%, 36em); min-height: 18em; margin-top: 16px; font: 400 17px/1.55 var(--sans); }
 .tarot-words p { margin: 0 0 .7em; text-wrap: pretty; }
 .tarot-hint { text-align: center; color: #dcc6a8; }
-.tarot-reading { animation: tarot-in .8s .45s ease backwards; }
-.tarot-reading + .tarot-reading { animation-delay: .75s; }
-.tarot-reading + .tarot-reading + .tarot-reading { animation-delay: 1.05s; }
+.tarot-reading { animation: tarot-in .8s calc(.45s + var(--turn) * .3s) ease backwards; }
+.tarot-reading:nth-child(3) { font-weight: 600; }
 .tarot-again[hidden] { display: block; visibility: hidden; }
 .tarot-credit { margin: 18px 0 0; font-size: 13px; text-align: center; color: #dcc6a8; }
 @media (max-width: 640px) {
   .tarot { padding-top: 68px; }
-  .tarot-words { min-height: 17em; font-size: 16px; }
+  .tarot-words { min-height: 21em; font-size: 16px; }
+}
+/* With room to spare, the reading sits beside the cards. */
+@media (min-width: 1080px) {
+  .tarot { --card: min(190px, max(110px, 40dvh)); }
+  .tarot[open] { grid-template: 'title title' auto 'cards words' auto 'cards again' auto 'credit credit' auto / auto minmax(0, 480px); column-gap: 60px; }
+  .tarot h2 { grid-area: title; margin-bottom: 30px; }
+  .tarot-spread { grid-area: cards; gap: 34px; }
+  .tarot-words { grid-area: words; min-height: 0; margin-top: 24px; font-size: 18px; }
+  .tarot-hint { text-align: left; }
+  .tarot-again { grid-area: again; place-self: start; margin-top: 6px; }
+  .tarot-credit { grid-area: credit; margin-top: 30px; }
 }
 @media (max-width: 760px), (max-height: 480px) { .tarot-name { min-height: 2.6em; margin-inline: -6px; } }
 @media (max-width: 370px) { .tarot-where { display: grid; align-content: end; min-height: 2.6em; white-space: normal; } }
