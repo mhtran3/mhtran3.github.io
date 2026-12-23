@@ -84,7 +84,8 @@
   .kieu-couplet span:first-child { padding-left: .8em; }
   .kieu-answer { border-radius: 0 0 4px 4px; background: #fbf4e4; }
 }
-@media (max-width: 370px) { .kieu .kieu-couplet, .kieu .kieu-couplet.is-yours { font-size: 12px; } .kieu-poem { padding-inline: 12px; } }
+@media (max-width: 480px) { .kieu .kieu-couplet { font-size: 13px; } .kieu .kieu-couplet.is-yours { font-size: 14px; } }
+@media (max-width: 370px) { .kieu .kieu-couplet, .kieu .kieu-couplet.is-yours { font-size: 11.5px; } .kieu-poem { padding-inline: 12px; } }
 
 .still :is(.kieu-small, .kieu, .kieu-gap, .kieu-spread) { animation: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { .kieu-small, .kieu[open], .kieu-gap, .kieu-spread { animation: none; transition: none; } }
