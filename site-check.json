@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T20:11:50+00:00",
+  "generated_at_utc": "2026-12-23T20:12:25+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 176,
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 70254,
+      "bytes": 70257,
       "budget_bytes": 73728
     },
     "bricolage_fonts": {
