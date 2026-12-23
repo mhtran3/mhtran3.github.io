@@ -392,7 +392,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 
 /* ——— The counter ———
    Table lamp, espresso machine, room for the dog, drinks, and a lift-up flap over the gate. */
-.cafe-interior .contact.counter { display: block; border-top: 0; padding: 0; margin-top: 64px; position: relative; isolation: isolate; }
+.cafe-interior .contact.counter { margin-top: 64px; position: relative; isolation: isolate; }
 .counter { --gate: 124px; }
 .counter-top { position: relative; height: 196px; }
 .counter-ledge {
@@ -462,9 +462,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 
 /* The counter front: vertical slats lit from just under the countertop. */
 .counter-front {
-  --ink: #fff3e2; --muted: #e8d6bd; --line: #8a6d5266; --red: #fff3e2;
-  position: relative; color: var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
-  padding: 46px calc(var(--gate) + 36px) 50px 0;
+  position: relative; padding: 52px calc(var(--gate) + 44px) 60px 0;
 }
 .counter-front::before {
   content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc((100% - 100cqw) / 2); right: 0;
@@ -479,10 +477,27 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   content: ''; position: absolute; z-index: -1; top: -16px; bottom: 0; left: 100%; width: calc((100cqw - 100%) / 2);
   background: radial-gradient(ellipse 120% 70% at 0 30%, #5a3a2244, transparent 70%), #1c1510;
 }
-.counter-front h2 { margin: 0; }
-.counter-front p:not(.eyebrow) { color: var(--muted); }
-.cafe-interior .contact-links a:hover { background: #ffffff14; }
-.cafe-interior .contact :is(a, button):focus-visible { outline-color: #fff3e2; }
+/* Notes taped to the counter, lit from the strip above. */
+.counter-papers { --ink: #261d14; --muted: #392d20; color: var(--ink);
+  display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 34px clamp(28px, 5vw, 72px); align-items: start; }
+.counter-papers .pp-surface::before { content: ''; position: absolute; inset: 0; background: linear-gradient(#ffd08a, #ffd08a00 85%); opacity: calc(.2 + .45 * var(--dark)); }
+.pp > .pp-tape { inset: -9px auto auto 50%; z-index: 2; width: 62px; height: 19px; translate: -50% 0; rotate: -3deg; background: rgb(236 226 200 / .62); }
+.pp--hello { grid-row: 1 / 3; }
+.pp--hello .pp-ring { right: -70px; }
+.pp--hello h2 { margin: 8px 0 14px; font: 500 clamp(38px, 4.6vw, 56px)/1 var(--display); letter-spacing: -.02em; }
+.pp .hello-mail { margin: 22px 0 0; font-size: clamp(16px, 1.7vw, 20px); font-weight: 500; overflow-wrap: anywhere; }
+.hello-mail a { text-underline-offset: .2em; }
+.pp--links a:hover { text-decoration: underline; }
+.pp--links { width: min(100%, 280px); }
+.pp--links .pp-content { padding: 20px 24px 14px; }
+.pp--links a { display: flex; justify-content: space-between; padding: 9px 0; font-size: 16px; text-decoration: none; }
+.pp--links a + a { border-top: 1px dashed rgb(40 28 16 / .35); }
+.pp--beyond { grid-area: 2 / 2 / 4; margin-left: -18px; }
+.pp--beyond .pp-content { padding: 24px 26px 14px; }
+.pp--beyond .kicker { margin-bottom: 8px; }
+.pp--about { width: fit-content; margin-left: 34px; }
+.counter-papers a:not(.pp-link):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.cafe-interior .contact button:focus-visible { outline-color: #fff3e2; }
 
 /* The gate swings both ways from the counter's end post. */
 .counter-door {
@@ -518,11 +533,11 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 /* Floor: dark polished concrete under the footer. */
 .cafe-interior .site-footer {
   --ink: #f2e4cf; --muted: #d9c7ad; --line: #5a4a3d; --red: #f2e4cf;
-  position: relative; color: var(--ink); border-top: 0; padding-top: 26px;
+  position: relative; color: var(--ink); border-top: 0; padding-block: 30px 26px; justify-content: flex-start; gap: 10px 28px; font-size: 13px;
 }
 .cafe-interior .site-footer::before {
   content: ''; position: absolute; z-index: -1; top: 0; bottom: -40px; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2);
-  background: radial-gradient(ellipse 60% 120% at 50% 0, #ffffff0a, transparent), #221d19;
+  background: linear-gradient(#0d0906d9, transparent 26px), url('assets/plaster.svg') 0 0 / 320px 320px, #41372f; background-blend-mode: normal, multiply;
 }
 
 
@@ -612,8 +627,13 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .lamp-pool { width: 220px; height: 320px; }
   .counter-top { height: 150px; }
   .counter { --gate: 0px; }
-  .counter-ledge, .counter-front::before { right: calc((100% - 100cqw) / 2); }
-  .counter-front { grid-template-columns: 1fr; gap: 22px; padding: 34px 0 38px; }
+  .counter-ledge, .counter-glow, .counter-front::before { right: calc((100% - 100cqw) / 2); }
+  .counter-front { padding: 38px 0 46px; }
+  .counter-papers { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .pp--links { justify-self: end; }
+  .counter-papers > .pp { grid-area: auto; }
+  .pp--beyond { margin-left: 0; }
+  .pp--about { margin-left: 14px; }
   .counter-front::after { display: none; }
   /* Too tall for a believable gate on phones; leave it out. */
   .counter-door, .counter-flap { display: none; }
@@ -687,7 +707,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .still .counter-cub img { transition: none; }
 @media (max-width: 640px) { .counter-cub { display: none; } }
 @media (prefers-reduced-motion: reduce) { .counter-cub img { transition: none; } }
-@media (prefers-contrast: more), (forced-colors: active), print { .pp-ring, .pp-pencil, .pp-clip, .counter-cub { display: none; } }
+@media (prefers-contrast: more), (forced-colors: active), print { .pp-ring, .pp-pencil, .pp-clip, .pp-tape, .counter-papers .pp-surface::before, .counter-cub { display: none; } }
 
 /* ——— Touch targets ———
    On touch screens, the small controls get a hit area of about 44px. Padding is cancelled by an equal
@@ -696,8 +716,8 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .role-links a { padding: 10px 3px; margin: -5px -3px; }
   .welcome-links a { padding-block: 11px; margin-block: -4px; }
   .lighting-control input[type="range"] { height: 32px; margin-block: -8px; }
-  .lighting-control .eye-candy, .design-note summary { position: relative; }
-  .lighting-control .eye-candy::before, .design-note summary::before { content: ''; position: absolute; inset: -5px 0; }
+  .lighting-control .eye-candy{ position: relative; }
+  .lighting-control .eye-candy::before { content: ''; position: absolute; inset: -5px 0; }
   .cord-pull { width: 44px; }
   .counter .table-lamp::after, :is(.sip, .pull-shot)::before { content: ''; position: absolute; inset: 0 -4px; }
 }
