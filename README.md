@@ -31,7 +31,7 @@ It's plain HTML, CSS and JavaScript with no build step. To preview it, serve the
 - Class of 2023 jacket photo: Denise Applewhite, Princeton University Office of Communications.
 - The game footage uses third-party sprites and environment art. The hotpot illustration depicts characters from Zenless Zone Zero.
 - Tarot cards: drawn by Pamela Colman Smith for the 1909 Rider-Waite-Smith deck, in the public domain in the US and UK. The cleaned-up scans are from the [Geldard set on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)), marked public domain there, by way of [TarotCards](https://github.com/mixvlad/TarotCards).
-- The jacaranda over the table is cut from my own photo of the café's skylight. The bougainvillea and the leaf shapes in the sunlight come from AI-generated paintings, and the wood grain, paper texture and light patterns are generated in code. They're decoration, not my artwork. I built the site with AI assistance for code and writing.
+- The fern over the table is cut from my own photo of the café's skylight. The bougainvillea and the leaf shapes in the sunlight come from AI-generated paintings, and the wood grain, paper texture and light patterns are generated in code. They're decoration, not my artwork. I built the site with AI assistance for code and writing.
 
 ## License
 
