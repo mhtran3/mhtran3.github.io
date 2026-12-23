@@ -1011,8 +1011,8 @@ window.tarotLines = {
     },
     // One card the other way up from the rest, by where it landed: where you are, in the way, to try.
     oneReversed: [
-      ['{card}’s the only one upside down, and that’s you. Everything else here is standing up fine.', 'Two cards on their feet and you’re the one on your head. Go easy.'],
-      ['{card}’s in the way and it’s upside down. So the trouble’s mostly in your head, which is a bad place for it.', 'The thing in the way is upside down. It’s got a worse grip than it’s letting on.'],
+      ['{card} is the only one upside down, and that’s you. Everything else here is standing up fine.', 'Two cards on their feet and you’re the one on your head. Go easy.'],
+      ['{card} is in the way and it’s upside down. So the trouble’s mostly in your head, which is a bad place for it.', 'The thing in the way is upside down. It’s got a worse grip than it’s letting on.'],
       ['The advice came up on its head. You’re not going to like the advice.', 'Two fine, and the advice upside down. You’ve been doing the exact opposite, haven’t you.'],
     ],
     oneUpright: [
