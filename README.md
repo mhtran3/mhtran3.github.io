@@ -13,7 +13,7 @@ Live at https://mhtran3.github.io.
 - `home.css`, `gallery.css`, `cafe.css`: base layout; fonts and stories; the café itself
 - `home.js`: turns the papers on the table, opens project stories as dialogs, plays the silent loops when they're in view, and runs the seal before-and-after
 - `lighting.js`: the time-of-day light, the time slider and the Eye candy switch
-- `cafe.js`: the things you can touch: the lamps, the espresso machine, the drinks and the counter gate
+- `cafe.js`: the things you can touch: the lamps, the espresso machine and the drinks
 - `tarot.js`, `tarot-lines.js`, `tarot.css`: something hidden on the counter. They load only once it's found. The words are all in `tarot-lines.js`. A few of them describe what's drawn on the cards, so check `looks` there if the pictures change
 - `assets/tarot/`: its pictures, numbered 00 to 21. To replace one, save the new picture as a WebP under the same number. Any size works, and about 570 by 980 pixels looks sharp on every screen. `wear.webp` is the light wear laid over them, made by `scripts/tarot/build-tarot.py`
 - `scripts/check-site.py`: checks local links, IDs and file sizes before I publish
