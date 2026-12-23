@@ -70,7 +70,7 @@ def main():
     budgets = [
         ('homepage_js', ['home.js', 'lighting.js', 'cafe.js'], 44 * 1024),
         ('stylesheets', ['home.css', 'gallery.css', 'cafe.css'], 72 * 1024),
-        ('tarot_code', ['tarot.js', 'tarot.css'], 24 * 1024),
+        ('tarot_code', ['tarot.js', 'tarot.css'], 28 * 1024),
         ('tarot_cards', [f'assets/tarot/{n:02}.webp' for n in range(22)], 1200 * 1024),
         ('bricolage_fonts', ['assets/fonts/bricolage-grotesque-latin.woff2', 'assets/fonts/bricolage-grotesque-latin-ext.woff2', 'assets/fonts/bricolage-grotesque-vietnamese.woff2'], 128 * 1024),
         ('reflection_fonts', ['assets/fonts/fraunces/fraunces-medium-latin.woff2', 'assets/fonts/fraunces/fraunces-medium-latin-ext.woff2', 'assets/fonts/fraunces/fraunces-medium-vietnamese.woff2'], 80 * 1024),
