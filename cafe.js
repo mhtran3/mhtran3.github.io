@@ -149,8 +149,13 @@
         sip: coffee.classList.contains('cooled') ? 'A sip of egg coffee. It has gone a little cold.' : 'A sip of egg coffee.',
         low: 'A sip of egg coffee, mostly coffee now.', last: 'The last of the egg coffee.', refill: 'A fresh egg coffee, warm again.' });
     });
-    document.querySelector('.sip-che')?.addEventListener('click', () => take('che', che, drawChe, null,
-      { sip: 'A spoonful of chè: pandan jelly and coconut milk.', low: 'A spoonful of chè. Nearly gone.', last: 'The last spoonful of chè.', refill: 'Another glass of chè.' }));
+    document.querySelector('.sip-che')?.addEventListener('click', () => {
+      take('che', che, drawChe, null,
+        { sip: 'A spoonful of chè: pandan jelly and coconut milk.', low: 'A spoonful of chè. Nearly gone.', last: 'The last spoonful of chè.', refill: 'Another glass of chè.' });
+      // Something is hidden behind the glass too. Its files load when it's empty, not with the page.
+      const book = document.querySelector('#behind-the-che');
+      if (book && sips.che === full.che) { document.head.append(book.content.cloneNode(true)); book.remove(); }
+    });
     drawMatcha(); drawCoffee(); drawChe(); warmUp(); chill();
   }
 

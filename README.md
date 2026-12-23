@@ -14,6 +14,7 @@ Live at https://mhtran3.github.io.
 - `home.js`: turns the papers on the table, opens project stories as dialogs, plays the silent loops when they're in view, and runs the seal before-and-after
 - `lighting.js`: the time-of-day light, the time slider and the Eye candy switch
 - `cafe.js`: the things you can touch: the lamps, the espresso machine, the drinks and the counter gate
+- `kieu.js`, `kieu.css`: something else hidden on the counter. They load only once it's found
 - `scripts/check-site.py`: checks local links, IDs and file sizes before I publish
 - `scripts/stamp-assets.py`: tags each stylesheet and script link with a hash of its contents, so a new page never loads an old cached file
 - `scripts/light/build-light.py`: builds the leaf-light images in `assets/` from the original shapes in `scripts/light/source/`, varying the sun spots and softening edges by leaf height
@@ -28,6 +29,7 @@ It's plain HTML, CSS and JavaScript with no build step. To preview it, serve the
 - Fonts: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, and [Fraunces](https://fraunces.undercase.xyz/) by Phaedra Charles and Flavia Zimbardi, both under the SIL Open Font License (see `assets/fonts/`).
 - Class of 2023 jacket photo: Denise Applewhite, Princeton University Office of Communications.
 - The game footage uses third-party sprites and environment art. The hotpot illustration depicts characters from Zenless Zone Zero.
+- The poem in `kieu.js` is *Truyện Kiều* by Nguyễn Du (1765–1820), which is in the public domain.
 - The jacaranda over the table is cut from my own photo of the café's skylight. The bougainvillea and the leaf shapes in the sunlight come from AI-generated paintings, and the wood grain, paper texture and light patterns are generated in code. They're decoration, not my artwork. I built the site with AI assistance for code and writing.
 
 ## License
