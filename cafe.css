@@ -586,7 +586,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .cafe-interior .contact.counter { padding-top: 60px; }
   .counter-ledge { left: -8px; right: -8px; }
   .counter-front { grid-template-columns: minmax(0, 1fr); border-width: 0 9px 9px; padding: 40px 24px 34px; }
-  .contact-links a { font-size: clamp(14px, 4.3vw, 17px); }
+  .contact-links a { font-size: clamp(13px, 4.1vw, 17px); }
   .counter-front::before { inset: 12px 10px 10px 11px; }
   .counter .table-lamp { width: 38px; height: 60px; left: -2px; }
   .counter-espresso { left: 40px; width: 112px; }
