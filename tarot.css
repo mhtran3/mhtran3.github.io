@@ -146,8 +146,7 @@ p > .tarot-label { display: block; }
   .tarot[open] { grid-template: 'title words' max-content 'cards words' max-content 'again words' max-content 'credit words' 1fr / auto minmax(0, 440px); column-gap: 58px; }
   .tarot h2 { grid-area: title; justify-self: start; margin: 0 0 26px 14px; }
   .tarot-spread { grid-area: cards; }
-  .tarot-paper { grid-area: words; margin-top: 44px; align-self: start; }
-  .tarot[data-look='print'] .tarot-paper { margin-top: 26px; }
+  .tarot-paper { grid-area: words; margin-top: 66px; align-self: start; }
   .tarot-words { min-height: 25em; }
   .tarot-again { grid-area: again; justify-self: start; margin-left: 22px; }
   .tarot-credit { grid-area: credit; place-self: start; margin-left: 22px !important; }
