@@ -31,8 +31,7 @@
 }
 
 /* ——— The draw ———
-   Two looks share this layout: `table` puts worn cards on the café table, and `print` is a cheap
-   two-ink print. tarot.js picks one from data-tarot on <html>, and `table` is the default. */
+   Dealt onto the café's own table (tarot.js moves it in here), with the reading on a torn page. */
 .tarot {
   --card: min(27vw, 190px, max(96px, 23dvh)); --ink: #261d14; --tag: #e4d7bf;
   inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; box-shadow: none;
@@ -41,24 +40,21 @@
 .tarot::backdrop { background: #170e07; }
 .tarot[open] { display: grid; grid-auto-rows: max-content; place-content: start center; justify-items: center; animation: tarot-in .3s ease; }
 @keyframes tarot-in { from { opacity: 0; } }
-.tarot h2 { margin: 0 0 22px; font: 500 clamp(24px, 3vw, 31px)/1.1 var(--display); letter-spacing: -.012em; color: var(--ink); background: var(--tag); padding: 11px 20px 12px; rotate: -1.6deg; }
 .tarot-close, .tarot-again { min-height: 44px; padding: 8px 18px; font: 500 15px/1.3 var(--sans); cursor: pointer; border: 0; color: var(--ink); background: var(--tag); }
 .tarot-close { position: fixed; z-index: 2; top: 12px; right: 16px; rotate: 1.4deg; }
-.tarot-again { margin-top: 22px; rotate: -1.2deg; }
+.tarot-again { margin-top: 26px; rotate: -1.2deg; }
 :is(.tarot-close, .tarot-again):hover { translate: 0 -2px; }
 .tarot button:focus-visible { outline: 3px solid #fff3e2; outline-offset: 4px; }
 
 .tarot-spread { display: flex; gap: clamp(9px, 3vw, 30px); }
 .tarot-spot { width: var(--card); text-align: center; perspective: 1000px; }
 .tarot-where { position: relative; z-index: 1; width: fit-content; margin: 0 auto -7px; padding: 4px 9px 5px; font: 500 clamp(12.5px, 1.5vw, 15px)/1.25 var(--sans); color: var(--ink); background: var(--tag); white-space: nowrap; rotate: var(--lean); }
-.tarot-name { min-height: 1.3em; margin: 15px -8px 0; font: 500 clamp(14px, 1.8vw, 16px)/1.3 var(--sans); text-wrap: balance; }
-.tarot-way { font-weight: 400; }
 .tarot-card {
   display: block; width: var(--card); aspect-ratio: 7 / 12; padding: 0; border: 0; background: none; border-radius: calc(var(--card) * .05);
   cursor: pointer; rotate: var(--lean); translate: 0 var(--drop); transition: translate .2s ease;
   animation: tarot-deal .38s var(--wait) cubic-bezier(.2, .8, .3, 1) backwards;
 }
-@keyframes tarot-deal { from { opacity: 0; transform: translate(calc(var(--place) * -40px - 60px), 46vh) rotate(calc(var(--lean) * -5 - 14deg)); } 60% { opacity: 1; } }
+@keyframes tarot-deal { from { opacity: 0; transform: translate(calc(var(--place) * -40px - 60px), 46vh) rotate(-7deg); } 60% { opacity: 1; } }
 .tarot-card:not(.is-turned):is(:hover, :focus-visible) { translate: 0 calc(var(--drop) - 7px); }
 .tarot-card.is-turned { cursor: default; }
 .tarot-turn { display: block; position: relative; width: 100%; height: 100%; border-radius: inherit; box-shadow: 0 1px 2px rgb(10 5 2 / .6), -3px 9px 14px rgb(10 5 2 / .5); transform-style: preserve-3d; transition: transform .55s cubic-bezier(.35, .1, .2, 1.18); }
@@ -76,86 +72,49 @@
 .tarot-paper { position: relative; width: min(100%, 33em); margin-top: 20px; color: var(--ink); rotate: var(--lean); }
 .tarot-words { min-height: 17em; padding: 24px 24px 30px; font: 400 17px/1.5 var(--sans); }
 .tarot-words p { margin: 0 0 .75em; text-wrap: pretty; }
-.tarot-label { font-size: 14px; line-height: 1.4; }
-p > .tarot-label { display: block; }
 .tarot-line { animation: tarot-in .3s .5s ease backwards; }
 .tarot-together { margin-top: 1.1em; padding-top: .9em; animation: tarot-in .3s 1.3s ease backwards; }
-.tarot-together > .tarot-label { margin-bottom: .2em; }
-.tarot-together p:not(.tarot-label) { animation: tarot-in .3s calc(1.5s + var(--turn) * .8s + var(--turn) * var(--turn) * .25s) ease backwards; }
-.tarot-words .tarot-question { margin-bottom: 0; }
+.tarot-together p { animation: tarot-in .3s calc(1.5s + var(--turn) * .8s + var(--turn) * var(--turn) * .25s) ease backwards; }
+.tarot-words .tarot-question { margin-bottom: 0; font-weight: 600; }
 .tarot-again[hidden] { display: block; visibility: hidden; }
 .tarot-credit { margin: 18px 0 0; font-size: 13px; text-align: center; text-wrap: balance; }
 
 /* ——— Table: the café's own wood and light, cards that have been through a few hands, and a scrap of paper ——— */
-.tarot[data-look='table'] { isolation: isolate; text-shadow: none; }
-.tarot[data-look='table'] :is(h2, .tarot-where, .tarot-close, .tarot-again, .tarot-paper) { box-shadow: -1px 2px 3px rgb(10 5 2 / .45); }
-.tarot[data-look='table'] :is(h2, .tarot-close, .tarot-again) { background: var(--tag) url('assets/paper-do.svg') 0 0 / 384px; }
-.tarot[data-look='table'] :is(.tarot-name, .tarot-credit) { width: fit-content; margin-inline: auto; padding: 1px 7px; background: #1a120bcc; color: #fff3e2; }
-.tarot[data-look='table'] .tarot-name:empty { visibility: hidden; }
-.tarot[data-look='table'] .tarot-way { color: #f0cf9c; }
-.tarot[data-look='table'] :is(.tarot-front, .tarot-turn > .tarot-back)::before { content: ''; position: absolute; inset: 0; background: url('assets/tarot/wear.webp') center / 100% 100%; transform: scale(var(--wear, 1, 1)); }
-/* Torn off a pad: the bottom edge is ragged, and someone put a cup down on it. */
-.tarot[data-look='table'] .tarot-paper { box-shadow: none; filter: drop-shadow(-3px 7px 7px rgb(10 5 2 / .5)); }
-.tarot[data-look='table'] .tarot-paper::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; background: url('assets/paper-do.svg') 0 0 / 384px, #e2d3b4;
+.tarot { isolation: isolate; text-shadow: none; }
+.tarot :is(.tarot-where, .tarot-close, .tarot-again, .tarot-paper) { box-shadow: -1px 2px 3px rgb(10 5 2 / .45); }
+.tarot :is(.tarot-close, .tarot-again) { background: var(--tag) url('assets/paper-do.svg') 0 0 / 384px; }
+.tarot .tarot-credit { width: fit-content; margin-inline: auto; padding: 1px 7px; background: #1a120bcc; color: #fff3e2; }
+.tarot :is(.tarot-front, .tarot-turn > .tarot-back)::before { content: ''; position: absolute; inset: 0; background: url('assets/tarot/wear.webp') center / 100% 100%; transform: scale(var(--wear, 1, 1)); opacity: .34; }
+.tarot-words b { font-weight: 700; }
+/* Torn off a green order pad: the bottom edge is ragged, and someone put a cup down on it. */
+.tarot .tarot-paper { box-shadow: none; filter: drop-shadow(-3px 7px 7px rgb(10 5 2 / .5)); }
+.tarot .tarot-paper::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: url('assets/paper-do.svg') 0 0 / 384px, #d3dfc6;
   clip-path: polygon(0 .4%, 31% 0, 68% .5%, 100% .1%, 99.6% 38%, 100% 97.6%, 96% 98.9%, 92.5% 98%, 88% 99.4%, 83% 98.6%, 77% 99.8%, 71% 98.4%, 66% 99.2%, 59% 98.3%, 54% 99.7%, 47% 98.9%, 41% 99.5%, 36% 98.2%, 29% 99.3%, 23% 98.5%, 17% 99.9%, 11% 98.6%, 6% 99.4%, 0 98.1%, .5% 60%);
 }
-.tarot[data-look='table'] .tarot-paper::after { content: ''; position: absolute; z-index: -1; right: -26px; top: -34px; width: 150px; height: 150px; background: url('assets/coffee-ring.svg') center / contain; opacity: .5; rotate: 70deg; pointer-events: none; }
-.tarot[data-look='table'] .tarot-words { font: 500 18px/1.45 var(--reflection); }
-.tarot[data-look='table'] .tarot-label { font: 500 13.5px/1.4 var(--sans); color: #6a3a1c; }
+.tarot .tarot-paper::after { content: ''; position: absolute; z-index: -1; right: -26px; top: -34px; width: 150px; height: 150px; background: url('assets/coffee-ring.svg') center / contain; opacity: .5; rotate: 70deg; pointer-events: none; }
+.tarot .tarot-words { font: 450 17.5px/1.48 var(--sans); }
 /* Pencil: a rule ruled by hand, and a line under the question. */
-.tarot[data-look='table'] .tarot-together { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C60 2 118 6 190 3.6S330 6 397 2.5' fill='none' stroke='%23473526' stroke-width='1.3' opacity='.7'/%3E%3C/svg%3E") 0 0 / 100% 8px no-repeat; }
-.tarot[data-look='table'] .tarot-question span { padding-bottom: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M2 4.500C40 2 92 5 140 3S250 5 297 2.500M297 2.500C220 7 130 5 36 8' fill='none' stroke='%23a3341c' stroke-width='1.7'/%3E%3C/svg%3E") 0 100% / 100% 8px no-repeat; }
-
-/* ——— Print: black and one other ink on whatever paper was cheap, cut out and stuck down ——— */
-.tarot[data-look='print'] { --ink: #16120e; --tag: #f3e6c8; --hot: #eb4828; color: var(--ink);
-  background: #eb4828; isolation: isolate; }
-/* The dots fade in toward one corner, where the ink ran heavy. */
-.tarot[data-look='print']::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 50%, #16120e 0 2.6px, transparent 3.2px) 0 0 / 10px 10px; rotate: 15deg; scale: 1.7; -webkit-mask-image: linear-gradient(25deg, #000, #0008 26%, transparent 52%, transparent 86%, #0007); mask-image: linear-gradient(25deg, #000, #0008 26%, transparent 52%, transparent 86%, #0007); }
-.tarot[data-look='print'] h2 { font-weight: 800; font-size: clamp(32px, 5.4vw, 58px); line-height: .95; letter-spacing: -.035em; padding: 6px 16px 11px; clip-path: polygon(0 6%, 22% 0, 61% 4%, 100% 1%, 99% 52%, 100% 94%, 58% 100%, 27% 95%, .8% 99%); }
-.tarot[data-look='print'] .tarot-where { font-weight: 700; color: var(--tag); background: var(--ink); clip-path: polygon(0 8%, 48% 0, 100% 6%, 98% 100%, 40% 93%, 2% 98%); }
-.tarot[data-look='print'] .tarot-name { width: fit-content; margin-inline: auto; padding: 1px 8px 2px; font-weight: 700; background: var(--tag); }
-.tarot[data-look='print'] .tarot-name:empty { visibility: hidden; }
-.tarot[data-look='print'] :is(.tarot-turn, .tarot-side) { border-radius: 0; }
-.tarot[data-look='print'] .tarot-turn { box-shadow: 5px 6px 0 var(--ink); transition: transform .42s steps(5, jump-end); }
-.tarot[data-look='print'] .tarot-front { background: var(--tag); }
-.tarot[data-look='print'] .tarot-turn > .tarot-back { background: radial-gradient(circle at 50% 50%, #eb4828 0 22%, #16120e 22.5% 25%, transparent 25.5%), repeating-linear-gradient(45deg, #16120e 0 3px, transparent 3px 9px), repeating-linear-gradient(-45deg, #16120e 0 3px, transparent 3px 9px), #f3e6c8; box-shadow: inset 0 0 0 .5em #f3e6c8, inset 0 0 0 .66em #16120e; }
-.tarot[data-look='print'] .tarot-turn > .tarot-back::after { color: var(--tag); font-weight: 800; font-size: 3em; translate: .04em .03em; }
-.tarot[data-look='print'] .tarot-card { animation-timing-function: steps(5, jump-end); }
-.tarot[data-look='print'] .tarot-paper { rotate: none; }
-.tarot[data-look='print'] .tarot-words { padding: 10px 4px 10px; font: 600 18px/1.32 var(--sans); letter-spacing: -.008em; }
-/* Every line is its own strip of paper. */
-.tarot[data-look='print'] :is(.tarot-line, .tarot-hint, .tarot-together p) { position: relative; width: fit-content; margin: 0 0 9px; padding: 8px 14px 10px; background: var(--tag); rotate: var(--lean); clip-path: polygon(0 3%, 34% 0, 71% 4%, 100% 0, 99.3% 47%, 100% 97%, 63% 100%, 29% 96%, .5% 100%, 0 51%); animation-timing-function: step-end; }
-.tarot[data-look='print'] .tarot-line:nth-child(2) { margin-left: 5%; }
-.tarot[data-look='print'] p > .tarot-label { font-weight: 800; color: #b52a10; }
-.tarot[data-look='print'] .tarot-together { margin-top: 4px; padding-top: 0; }
-.tarot[data-look='print'] .tarot-together > .tarot-label { margin: 0 0 -3px -4px; padding: 4px 12px 5px; z-index: 1; font-weight: 800; color: var(--tag); background: var(--ink); rotate: -1.5deg; }
-.tarot[data-look='print'] .tarot-together p:nth-child(3) { margin-left: 4%; }
-.tarot[data-look='print'] .tarot-together .tarot-question { padding: 11px 18px 14px; font-weight: 800; font-size: 1.5em; line-height: 1.08; letter-spacing: -.025em; color: var(--tag); background: var(--ink); text-wrap: balance; }
-.tarot[data-look='print'] :is(.tarot-close, .tarot-again) { font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
-.tarot[data-look='print'] .tarot-credit { padding: 3px 9px; font-weight: 600; background: var(--tag); }
-.tarot[data-look='print'] button:focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 4px var(--tag); }
+.tarot .tarot-together { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C60 2 118 6 190 3.6S330 6 397 2.5' fill='none' stroke='%23473526' stroke-width='1.3' opacity='.7'/%3E%3C/svg%3E") 0 0 / 100% 8px no-repeat; }
+.tarot .tarot-question span { padding-bottom: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M2 4.500C40 2 92 5 140 3S250 5 297 2.500M297 2.500C220 7 130 5 36 8' fill='none' stroke='%232c5236' stroke-width='1.8'/%3E%3C/svg%3E") 0 100% / 100% 8px no-repeat; }
 
 @media (max-width: 640px) {
   .tarot-words { min-height: 19em; padding-inline: 18px; }
-  .tarot[data-look='table'] .tarot-words { font-size: 17px; }
+  .tarot .tarot-words { font-size: 16.5px; }
 }
 /* With room to spare, the reading sits beside the cards and a little lower, like someone slid it over. */
 @media (min-width: 1080px) {
-  .tarot { --card: min(212px, max(110px, 43dvh)); padding-top: clamp(26px, 6dvh, 90px); }
-  .tarot[open] { grid-template: 'title words' max-content 'cards words' max-content 'again words' max-content 'credit words' 1fr / auto minmax(0, 440px); column-gap: 58px; }
-  .tarot h2 { grid-area: title; justify-self: start; margin: 0 0 26px 14px; }
-  .tarot-spread { grid-area: cards; }
-  .tarot-paper { grid-area: words; margin-top: 66px; align-self: start; }
+  .tarot { --card: min(212px, max(110px, 43dvh)); padding-top: clamp(30px, 7dvh, 110px); }
+  .tarot[open] { grid-template: 'cards words' max-content 'again words' max-content 'credit words' 1fr / auto minmax(0, 440px); column-gap: 58px; }
+  .tarot-spread { grid-area: cards; margin-top: 44px; }
+  .tarot-paper { grid-area: words; margin-top: 40px; align-self: start; }
   .tarot-words { min-height: 25em; }
   .tarot-again { grid-area: again; justify-self: start; margin-left: 22px; }
   .tarot-credit { grid-area: credit; place-self: start; margin-left: 22px !important; }
 }
-/* Names can take two lines here, so hold the room for both without stretching a short name's tag. */
-@media (max-width: 760px), (max-height: 480px) { .tarot-spot { padding-bottom: 1.5em; } }
 @media (max-width: 370px) { .tarot-where { margin-inline: -2px; padding-inline: 3px; font-size: 11px; letter-spacing: -.02em; } }
 
 .still :is(.tarot-slip, .tarot, .tarot-card, .tarot-turn, .tarot-line, .tarot-together, .tarot-together p) { animation: none; transition: none; }
-@media (prefers-reduced-motion: reduce) { .tarot-slip, .tarot[open], .tarot-card, .tarot-turn, .tarot-line, .tarot-together, .tarot-together p:not(.tarot-label) { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tarot-slip, .tarot[open], .tarot-card, .tarot-turn, .tarot-line, .tarot-together, .tarot-together p { animation: none; transition: none; } }
 @media (forced-colors: active) { .tarot-back, .tarot-slip { border: 2px solid ButtonText; } }
 @media print { .tarot-slip, .tarot-find, .tarot { display: none; } }

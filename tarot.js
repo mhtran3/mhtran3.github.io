@@ -13,8 +13,7 @@
 
     // Any picture shaped roughly like a card works here, at any size: it's cropped to fit. Drop in a
     // sharper scan or a new drawing under the same number and nothing else has to change.
-    const LOOK = document.documentElement.dataset.tarot || 'table';
-    const picture = index => `assets/tarot/${LOOK === 'print' ? 'print-' : ''}${String(index).padStart(2, '0')}.webp`;
+    const picture = index => `assets/tarot/${String(index).padStart(2, '0')}.webp`;
 
     const { cards: CARDS, pairs: PAIRS, ...LINES } = window.tarotLines;
     const any = list => list[Math.floor(Math.random() * list.length)];
@@ -69,9 +68,9 @@
       const paired = memory.said['look-neighbors'] === memory.said.draws;
       const fitting = keys(pairs.filter(cards => !paired || cards[1].index - cards[0].index > 1).filter(cards => !cards.some(card => card.reversed) || !LINES.goodNews.includes(keys([cards])[0])));
       const key = rested(fitting.length ? fitting : keys(pairs));
-      // The line doesn't always name its two cards, so they go above it.
+      // The line doesn't always name its two cards, so they lead into it.
       const [first, second] = key.split('-').map(index => called({ index }));
-      return { about: `${first} and ${second}`.replace(/^./, letter => letter.toUpperCase()), text: PAIRS[key] };
+      return { about: `${first} and ${second}.`.replace(/^./, letter => letter.toUpperCase()), text: PAIRS[key] };
     }
 
     // A card's name in a sentence: "the Fool", "Strength", "the Wheel of Fortune".
@@ -188,11 +187,10 @@
 
     // ——— The draw ———
     const dialog = make('dialog', 'tarot');
-    dialog.dataset.look = LOOK;
     dialog.setAttribute('aria-labelledby', 'tarot-title');
     const close = make('button', 'tarot-close', 'Close');
     close.type = 'button';
-    const title = make('h2', '', 'Turn them over');
+    const title = make('h2', 'visually-hidden', 'Turn over three cards');
     title.id = 'tarot-title';
     const spread = make('div', 'tarot-spread');
     const words = make('div', 'tarot-words');
@@ -228,8 +226,8 @@
       const button = make('button', 'tarot-card');
       button.type = 'button';
       button.style.setProperty('--place', place - 1);
-      askew(button, 4.5);
-      button.style.setProperty('--drop', `${Math.round(Math.random() * 18 - 9)}px`);
+      askew(button, 1.1);
+      button.style.setProperty('--drop', `${Math.round(Math.random() * 6 - 3)}px`);
       // Nobody deals at an even pace.
       button.style.setProperty('--wait', `${(place * .13 + Math.random() * .12).toFixed(2)}s`);
       button.setAttribute('aria-label', `${SPOTS[place]}: card face down`);
@@ -242,12 +240,11 @@
       // The same creases, turned a different way on each card.
       front.style.setProperty('--wear', any(['1, 1', '-1, 1', '1, -1', '-1, -1']));
       front.append(face);
-      // If a picture can't load, the card turns over blank and its name still shows underneath.
+      // If a picture can't load, the card turns over blank and the reading still names it.
       face.addEventListener('error', () => face.classList.add('is-missing'));
       turn.append(make('span', 'tarot-side tarot-back'), front);
       button.append(turn);
-      const label = make('p', 'tarot-name');
-      spot.append(askew(make('p', 'tarot-where', SPOTS[place]), 2.5), button, label);
+      spot.append(askew(make('p', 'tarot-where', SPOTS[place]), 1.2), button);
 
       button.addEventListener('click', async () => {
         if (card.turned) return;
@@ -258,13 +255,11 @@
         button.classList.add('is-turned');
         button.setAttribute('aria-disabled', 'true');
         button.setAttribute('aria-label', `${SPOTS[place]}: ${name}${card.reversed ? ', reversed' : ''}`);
-        label.textContent = name;
-        if (card.reversed) label.append(make('span', 'tarot-way', ' reversed'));
         card.shown = true;
         // Its line goes where it belongs in the reading, whichever card was turned first.
         const line = askew(make('p', 'tarot-line'), .9);
         line.dataset.place = place;
-        line.append(make('span', 'tarot-label', SPOTS[place]), make('span', 'visually-hidden', `, ${name}${card.reversed ? ' reversed' : ''}: `), says(card, place));
+        line.append(make('span', 'visually-hidden', `${SPOTS[place]}: `), make('b', '', `${name}${card.reversed ? ', reversed' : ''}.`), ` ${says(card, place)}`);
         const after = [...words.querySelectorAll('.tarot-line')].find(other => other.dataset.place > place);
         words.insertBefore(line, after || words.querySelector('.tarot-hint'));
         const left = hand.filter(other => !other.shown).length;
@@ -277,9 +272,9 @@
 
     function read(hand) {
       const whole = make('div', 'tarot-together');
-      whole.append(make('p', 'tarot-label', 'All together'), ...together(hand).map((said, i) => {
+      whole.append(make('p', 'visually-hidden', 'All together:'), ...together(hand).map((said, i) => {
         const line = askew(make('p', i === 2 ? 'tarot-question' : ''), .9);
-        if (said.about) line.append(make('span', 'tarot-label', said.about));
+        if (said.about) line.append(make('b', '', said.about), ' ');
         line.append(make('span', '', said.text || said));
         line.style.setProperty('--turn', i);
         return line;
@@ -293,7 +288,7 @@
     const start = () => { deal(); dialog.scrollTop = 0; spread.querySelector('button').focus(); };
     again.addEventListener('click', start);
     // The café table itself comes along, with whatever light is on it, and goes back when the cards are put away.
-    const table = LOOK === 'table' && document.querySelector('.cafe-table');
+    const table = document.querySelector('.cafe-table');
     const home = table && document.createComment('table');
     find.addEventListener('click', () => {
       if (table) { table.before(home); dialog.prepend(table); }
