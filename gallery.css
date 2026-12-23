@@ -93,7 +93,6 @@ body{
   --red: #fff1dc;
   color: var(--ink);
 }
-.cafe-interior .monogram{ color: #fff1dc; }
 .cafe-interior .welcome::before{ display: none; }
 .cafe-interior .contact-links a:hover{ background: #4b3c2f; }
 .cafe-interior .story-library{
@@ -103,7 +102,6 @@ body{
 .lighting-control{ display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; }
 ::selection{ background: #d4dec5; color: #253a30; }
 .site-header{ border-bottom-color: var(--line); flex-wrap: wrap; }
-.monogram{ color: var(--wood); }
 .site-header nav a{ padding-block: 8px; }
 .welcome{ padding: 52px 0 44px; isolation: isolate; }
 .welcome::before{
@@ -189,7 +187,7 @@ dialog::backdrop{ background: #2d271ee0; }
 video:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
 .pp-media video { aspect-ratio: 16 / 9; background: #192028; border-radius: 1px; box-shadow: 0 0 0 1px rgb(40 28 16 / .16); }
 .story .featured-art, .dialog-content .featured-art{ width: 100%; max-height: none; background: transparent; }
-.story-asterisk{ color: var(--red); font-size: .8em; }
+.story-facts{ margin: -14px 0 22px; font-size: 14px; color: var(--muted); }
 .media-figure{ margin: 25px 0 32px; }
 .media-figure video{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #192028; }
 .media-figure figcaption{ margin-top: 12px; font-size: 14px; line-height: 1.7; }
@@ -231,14 +229,12 @@ video:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
   .cafe-interior :is(.site-header, .welcome, .contact, .site-footer){
     --ink: CanvasText; --muted: CanvasText; --red: Highlight; --line: CanvasText;
   }
-  .cafe-interior .monogram{ color: CanvasText; }
 }
 @media print{
   .cafe-interior{ background: white; --paper: white; --cream: white; }
   .cafe-interior :is(.site-header, .welcome, .contact, .site-footer){
     --ink: #222; --muted: #444; --red: #222; --line: #777;
   }
-  .cafe-interior .monogram{ color: #222; }
   .lighting-control{ display: none; }
 }
 /* A series shown side by side: the tigers for each major, and the reunion set. */

@@ -20,9 +20,9 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="home.css?v=946e9bce">
-  <link rel="stylesheet" href="gallery.css?v=fd546465">
-  <link rel="stylesheet" href="cafe.css?v=d1db7bf5">
+  <link rel="stylesheet" href="home.css?v=19bab5eb">
+  <link rel="stylesheet" href="gallery.css?v=55cdf798">
+  <link rel="stylesheet" href="cafe.css?v=fd120a9b">
   <script src="home.js?v=baed95e9" defer></script>
   <script src="lighting.js?v=d10f49cf" defer></script>
   <script src="cafe.js?v=ed63f4f6" defer></script>
@@ -42,9 +42,8 @@
   <div class="cafe-ceiling">
   <span class="downlight" style="--x: 9%"></span><span class="downlight" style="--x: 37%"></span><span class="downlight" style="--x: 63%"></span><span class="downlight" style="--x: 91%"></span>
   <header class="site-header wrap">
-    <a class="identity" href="#"><span class="monogram" aria-hidden="true">mt<span>✳</span></span><span>Michael Tran</span></a>
     <button type="button" class="light-toggle" aria-expanded="false" aria-controls="lighting-panel" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.6V8l2.3 1.5"/></svg><span class="visually-hidden">Time of day: </span><span class="light-toggle-time">12:00 PM</span></button>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#graphics">Design</a><a href="#contact">Say hello <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#graphics">Design</a><a href="#contact">Say hello</a></nav>
     <div class="lighting-control" id="lighting-panel" hidden><label for="cafe-time">Time of day</label><input type="range" id="cafe-time" min="0" max="1439" step="1" value="720" aria-describedby="cafe-time-label"><output id="cafe-time-label" for="cafe-time">12:00 PM</output><span class="time-slot"><span class="time-live">your time</span><button type="button" id="cafe-now">Back to now</button></span><button type="button" class="eye-candy" aria-pressed="true" hidden>Eye candy</button></div>
   </header>
   </div>
@@ -82,7 +81,6 @@
               <span class="pp-lift" aria-hidden="true"><span></span></span>
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"><span class="pp-ring"></span></span><span class="pp-skin"></span></span>
               <div class="pp-content">
-                <p class="kicker">Teaching, tutoring &amp; mentoring</p>
                 <h3 id="teaching-title"><a class="pp-link" href="#teaching-story" data-story="teaching-story">Everyone deserves access to quality education.</a></h3>
                 <p>I tutor math, SAT prep, and academic writing. I care more about how a student learns than about the next test. Before that, I coordinated 144 volunteer tutors for families who couldn’t afford tutoring, mentored first-generation students, and designed an intro CS curriculum with them in mind.</p>
                 <ul class="meta pp-roles">
@@ -91,7 +89,7 @@
                   <li>Scholars Institute Fellows Program: fellow, then head fellow</li>
                   <li>Princeton Computer Science: an intro Java and Python curriculum</li>
                 </ul>
-                <p class="pp-more" aria-hidden="true">✳ Why access matters to me</p>
+                <p class="pp-more" aria-hidden="true">Why access matters to me</p>
               </div>
             </article>
             <article class="pp pp--folio" style="--tilt: .6deg" id="engineer-work" aria-labelledby="game-title">
@@ -105,17 +103,10 @@
                   <video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" poster="assets/dungeon-heatmap.webp" aria-label="Dungeon combat positioning heatmap demonstration"><source src="assets/media/dungeon-heatmap.mp4" type="video/mp4"><a href="assets/media/dungeon-heatmap.mp4">Open the heatmap video</a></video>
                   <figcaption>Silent clip from my working prototype. Sprites and environment art are third-party.</figcaption>
                 </figure>
-                <div class="pp-split">
-                  <div>
-                    <p class="kicker">Combat AI in Godot 4</p>
-                    <p class="meta">Prototype, August–November 2026, built with AI-assisted development</p>
-                  </div>
-                  <div>
-                    <h3 id="game-title"><a class="pp-link" href="#game-story" data-story="game-story">Making movement decisions visible</a></h3>
-                    <p>The auto-battler genre felt stagnant to me, so I built a proof of concept for fighting AI that feels alive. Overlays show where a unit wants to stand and how it gets through the dungeon.</p>
-                    <p class="pp-more" aria-hidden="true">✳ Watch the footage</p>
-                  </div>
-                </div>
+                <h3 id="game-title"><a class="pp-link" href="#game-story" data-story="game-story">Making movement decisions visible</a></h3>
+                <p class="meta">Godot 4 prototype, August–&#8288;November 2026, built with AI&#8209;assisted development</p>
+                <p>The auto-battler genre felt stagnant to me, so I built a proof of concept for fighting AI that feels alive. Overlays show where a unit wants to stand and how it gets through the dungeon.</p>
+                <p class="pp-more" aria-hidden="true">Watch the footage</p>
               </div>
             </article>
           </div>
@@ -127,10 +118,9 @@
               <span class="pp-lift" aria-hidden="true"><span></span></span>
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
               <div class="pp-content">
-                <p class="kicker">A reflection</p>
                 <h3 id="perspective-title"><a class="pp-link" href="#ai-story" data-story="ai-story">Okay, we have AI. Now&nbsp;what?</a></h3>
                 <p class="pp-dek">I’ll use it for the tedious parts. I won’t let it replace my curiosity.</p>
-                <p class="pp-more" aria-hidden="true">✳ Read the reflection</p>
+                <p class="pp-more" aria-hidden="true">Read the reflection</p>
               </div>
             </article>
             <article class="pp pp--card" style="--tilt: -.8deg" aria-labelledby="a11y-title">
@@ -138,11 +128,10 @@
               <span class="pp-contact" aria-hidden="true"><span></span></span>
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
               <div class="pp-content">
-                <p class="kicker">Rubrik</p>
-                <p class="meta">Software engineering intern, June–August 2022</p>
                 <h3 id="a11y-title"><a class="pp-link" href="#accessibility-story" data-story="accessibility-story">Making a production app more accessible</a></h3>
+                <p class="meta">Software engineering internship at Rubrik, June–&#8288;August 2022</p>
                 <p>I audited Rubrik’s web product for accessibility, logged the issues, fixed many of them myself, and presented my findings to the whole company.</p>
-                <p class="pp-more" aria-hidden="true">✳ The work and my role</p>
+                <p class="pp-more" aria-hidden="true">The work and my role</p>
               </div>
             </article>
             <article class="pp pp--card pp--small" style="--tilt: 1deg" aria-labelledby="rwkv-title">
@@ -150,10 +139,9 @@
               <span class="pp-contact" aria-hidden="true"><span></span></span>
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
               <div class="pp-content">
-                <p class="kicker">An early experiment</p>
                 <h3 id="rwkv-title"><a class="pp-link" href="#rwkv-story" data-story="rwkv-story">Useful AI, at what cost?</a></h3>
                 <p>I worry about what AI costs, so I tried running RWKV, a model that handles memory differently, on my own computer.</p>
-                <p class="pp-more" aria-hidden="true">✳ Read about the experiment</p>
+                <p class="pp-more" aria-hidden="true">Read about the experiment</p>
               </div>
             </article>
           </div>
@@ -195,13 +183,11 @@
               </figure>
               <div class="pp-words">
                 <div>
-                  <p class="kicker">Whig–Clio</p>
-                  <p class="meta">Historical research, restoration, and vector graphics</p>
                   <h3 id="seals-title"><a class="pp-link" href="#seals-story" data-story="seals-story">Recovering the detail in Whig–Clio’s seals</a></h3>
                 </div>
                 <div>
                   <p>Whig–Clio’s only images of its seals were badly degraded. I worked with librarians to find the archival originals, then redrew every line by hand to recover the lost detail, and made vector versions for gear and prints.</p>
-                  <p class="pp-more" aria-hidden="true">✳ The source and the restoration</p>
+                  <p class="pp-more" aria-hidden="true">The source and the restoration</p>
                 </div>
               </div>
             </div>
@@ -220,17 +206,10 @@
                   <img src="assets/jackets-class-day.webp" alt="Class of 2023 jackets draped over chairs at Class Day, showing orange tiger linework, ivy, diagonal stripes, and the back design." width="1200" height="759" loading="lazy">
                   <figcaption>Jackets at Class Day, May 2023. Photo: Denise Applewhite, Princeton University Office of Communications.</figcaption>
                 </figure>
-                <div class="pp-split">
-                  <div>
-                    <p class="kicker">Princeton Class of 2023</p>
-                    <p class="meta">Senior jacket, worn at Reunions</p>
-                  </div>
-                  <div>
-                    <h3 id="jacket-title"><a class="pp-link" href="#jacket-story" data-story="jacket-story">A jacket for a graduating class</a></h3>
-                    <p>I designed our class jacket to use the whole garment, sleeves included, and pushed for the embroidery that made it possible. It won the class vote by a large majority.</p>
-                    <p class="pp-more" aria-hidden="true">✳ The jacket and its story</p>
-                  </div>
-                </div>
+                <h3 id="jacket-title"><a class="pp-link" href="#jacket-story" data-story="jacket-story">A jacket for a graduating class</a></h3>
+                <p class="meta">Princeton Class of 2023, worn at Reunions</p>
+                <p>I designed our class jacket to use the whole garment, sleeves included, and pushed for the embroidery that made it possible. It won the class vote by a large majority.</p>
+                <p class="pp-more" aria-hidden="true">The jacket and its story</p>
               </div>
             </article>
             <article class="pp pp--folio" style="--tilt: -.5deg" aria-labelledby="reunion-title">
@@ -244,17 +223,10 @@
                   <figure><span class="pp-clip" aria-hidden="true"></span><img src="assets/reunion-painted.webp" srcset="assets/reunion-painted-480.webp 480w, assets/reunion-painted.webp 1100w" sizes="auto, 100vw" alt="The committee’s hand-painted logo: an interlocking 76 in black and orange, gold-outlined lettering, and green ivy." width="1100" height="825" loading="lazy"><figcaption>The committee’s painting</figcaption></figure>
                   <figure><img src="assets/reunion-logo.webp" alt="The vector logo: the interlocking 76 in navy and orange, ringed by ivy, with “1976’s 50th Reunion,” “Spirit of,” “2026,” and “So Happy Together.”" width="760" height="760" loading="lazy"><figcaption>My vector version</figcaption></figure>
                 </div>
-                <div class="pp-split">
-                  <div>
-                    <p class="kicker">Princeton Class of 1976</p>
-                    <p class="meta">50th reunion logo and print files</p>
-                  </div>
-                  <div>
-                    <h3 id="reunion-title"><a class="pp-link" href="#reunion-story" data-story="reunion-story">A logo for a 50th reunion</a></h3>
-                    <p>The reunion committee gave me a hand-painted design. I turned it into vector artwork for banners, name tags, and signs, then made templates for jacket buttons.</p>
-                    <p class="pp-more" aria-hidden="true">✳ From painting to print</p>
-                  </div>
-                </div>
+                <h3 id="reunion-title"><a class="pp-link" href="#reunion-story" data-story="reunion-story">A logo for a 50th reunion</a></h3>
+                <p class="meta">Princeton Class of 1976</p>
+                <p>The reunion committee gave me a hand-painted design. I turned it into vector artwork for banners, name tags, and signs, then made templates for jacket buttons.</p>
+                <p class="pp-more" aria-hidden="true">From painting to print</p>
               </div>
             </article>
           </div>
@@ -271,11 +243,10 @@
                   <img src="assets/tiger-mae.webp" srcset="assets/tiger-mae-240.webp 240w, assets/tiger-mae.webp 576w" sizes="auto, 100vw" alt="MAE: a tiger lifted by a bunch of balloons, drawn in teal line on black." width="576" height="720" loading="lazy">
                   <img src="assets/mol-shirt.webp" srcset="assets/mol-shirt-360.webp 360w, assets/mol-shirt.webp 800w" sizes="auto, 100vw" alt="MOL: the printed design, a tiger in a lab coat marked MOL21 with mice beside it, drawn in black on orange." width="800" height="1000" loading="lazy">
                 </div>
-                <p class="kicker">Princeton departments</p>
-                <p class="meta">Shirt designs for majors</p>
                 <h3 id="apparel-title"><a class="pp-link" href="#apparel-story" data-story="apparel-story">A tiger for every major</a></h3>
+                <p class="meta">Shirts for Princeton departments</p>
                 <p>During COVID quarantine, I drew a shirt concept for COS. It gave our scattered community something to be excited about, so I kept going with other majors, anonymously. Then I was asked to design the official Molecular Biology Class of 2021 shirt, which was printed for that year’s cohort.</p>
-                <p class="pp-more" aria-hidden="true">✳ The series and the commission</p>
+                <p class="pp-more" aria-hidden="true">The series and the commission</p>
               </div>
             </article>
             <article class="pp pp--card" style="--tilt: 1.2deg" aria-labelledby="scully-title">
@@ -287,11 +258,10 @@
                   <img src="assets/scully-cranes.webp" srcset="assets/scully-cranes-360.webp 360w, assets/scully-cranes.webp 1100w" sizes="auto, 100vw" alt="The Scully co-op artwork: pink origami cranes and lettering." width="1100" height="1100" loading="lazy">
                   <img src="assets/scully-printed.webp" srcset="assets/scully-printed-360.webp 360w, assets/scully-printed.webp 990w" sizes="auto, 100vw" alt="The crane design printed across a dark sweatshirt." width="990" height="1000" loading="lazy">
                 </div>
-                <p class="kicker">Scully co-op</p>
-                <p class="meta">Sweatshirt artwork</p>
                 <h3 id="scully-title"><a class="pp-link" href="#scully-story" data-story="scully-story">Cranes for the co‑op I called home</a></h3>
+                <p class="meta">Sweatshirt for Scully co-op</p>
                 <p>The cranes come from the paper ones past members left hanging in our shared space. I loved cooking and baking for the house, birthday cakes included.</p>
-                <p class="pp-more" aria-hidden="true">✳ The artwork and the sweatshirt</p>
+                <p class="pp-more" aria-hidden="true">The artwork and the sweatshirt</p>
               </div>
             </article>
           </div>
@@ -308,11 +278,9 @@
                 <img src="assets/sifp-laurel.webp" srcset="assets/sifp-laurel-360.webp 360w, assets/sifp-laurel.webp 720w" sizes="auto, 100vw" alt="A tiger cub tumbling on its back inside an orange laurel wreath, beneath the letters SIFP." width="720" height="720" loading="lazy">
               </div>
               <div>
-                <p class="kicker">Scholars Institute Fellows Program</p>
-                <p class="meta">Graphics made as a head fellow</p>
                 <h3 id="sifp-title"><a class="pp-link" href="#sifp-story" data-story="sifp-story">Tigers for SIFP</a></h3>
                 <p>As a head fellow, I drew graphics for SIFP, Princeton’s program for first-generation and lower-income students. The tiger is Princeton’s mascot, and the chicks are for SIFPeeps.</p>
-                <p class="pp-more" aria-hidden="true">✳ The three graphics</p>
+                <p class="pp-more" aria-hidden="true">The three graphics</p>
               </div>
             </div>
           </article>
@@ -325,8 +293,6 @@
                 <img src="assets/tigers-77.webp" srcset="assets/tigers-77-380.webp 380w, assets/tigers-77.webp 760w, assets/tigers-77-1140.webp 1140w" sizes="auto, 100vw" alt="The pattern repeated: orange sevens stacked in a zigzag on black, with sketched tigers sitting and lying on their ledges." width="760" height="380" loading="lazy">
               </div>
               <div>
-                <p class="kicker">Pattern design</p>
-                <p class="meta">Test pattern</p>
                 <h3 id="pattern-title">A repeating 7, with tigers</h3>
                 <p>Sevens stacked in a zigzag, with tigers I sketched resting on their ledges. I learned how a repeat works by making it. The sevens, the number of tigers, and the tile size all have to line up before the seam disappears.</p>
               </div>
@@ -357,17 +323,9 @@
                   <img src="assets/hotpot.webp" alt="Game characters share hotpot around a crowded table, framed by warm light and a detailed night-time street." width="1280" height="802" loading="lazy">
                   <figcaption>Characters from Zenless Zone Zero.</figcaption>
                 </figure>
-                <div class="pp-split">
-                  <div>
-                    <p class="kicker">Illustration</p>
-                    <p class="meta">ZZZ 2025 Art Fest</p>
-                  </div>
-                  <div>
-                    <h3 id="hotpot-title"><a class="pp-link" href="#hotpot-story" data-story="hotpot-story">A shared table</a></h3>
-                    <p>I drew this for the ZZZ 2025 Art Fest: the cast sharing hotpot on a busy street at night. Inside are frames from my timelapse, working notes and all.</p>
-                    <p class="pp-more" aria-hidden="true">✳ See it come together</p>
-                  </div>
-                </div>
+                <h3 id="hotpot-title"><a class="pp-link" href="#hotpot-story" data-story="hotpot-story">A shared table</a></h3>
+                <p>I drew this for the ZZZ 2025 Art Fest: the cast sharing hotpot on a busy street at night. Inside are frames from my timelapse, working notes and all.</p>
+                <p class="pp-more" aria-hidden="true">See it come together</p>
               </div>
             </article>
           </div>
@@ -381,11 +339,10 @@
                   <video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" poster="assets/bloom-clearing-loop.webp" aria-label="Bloom: an orange flower and small flying insects in a painted forest clearing"><source src="assets/media/bloom-clearing.mp4" type="video/mp4"><a href="assets/media/bloom-clearing.mp4">Open the video</a></video>
                   <figcaption>Silent loop from 1:48 in the final film.</figcaption>
                 </figure>
-                <p class="kicker">Animation</p>
-                <p class="meta">Visual artwork, animation, and compositing</p>
                 <h3 id="bloom-title"><a class="pp-link" href="#bloom-story" data-story="bloom-story">A clearing in <em>Bloom</em></a></h3>
+                <p class="meta">Visual artwork, animation, and compositing</p>
                 <p>A short scene from my animated film, with a bright flower and small insects flying around a dark clearing.</p>
-                <p class="pp-more" aria-hidden="true">✳ More scenes</p>
+                <p class="pp-more" aria-hidden="true">More scenes</p>
               </div>
             </article>
             <article class="pp pp--slip" style="--tilt: 2deg" aria-labelledby="sketch-title">
@@ -394,8 +351,8 @@
               <span class="pp-contact" aria-hidden="true"><span></span></span>
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
               <div class="pp-content">
-                <p class="kicker">From the sketchbook</p>
                 <h3 id="sketch-title"><a class="pp-link" href="#illustration-story" data-story="illustration-story">Waves on a board</a></h3>
+                <p class="meta">From my sketchbook</p>
               </div>
             </article>
           </div>
@@ -447,7 +404,7 @@
             <circle cx="66" cy="95" r="1.6" fill="#2a2420"/>
             <!-- nameplate -->
             <rect x="48" y="122" width="36" height="16" rx="2.5" fill="url(#e-brass)"/>
-            <text x="66" y="134" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#4a3826" letter-spacing="-1">mt✳</text>
+            <text x="66" y="134" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#4a3826" letter-spacing="-1">mt</text>
             <!-- steam wand and knob on the left -->
             <circle cx="40" cy="80" r="5" fill="url(#e-brass)"/>
             <path d="M32 92C24 96 22 106 22 120V156" fill="none" stroke="url(#e-chrome)" stroke-width="4.4" stroke-linecap="round"/>
@@ -633,7 +590,7 @@
 
     <section class="story-library" aria-label="More about the work">
       <article id="ai-story" class="story">
-        <p class="eyebrow">Perspective / technology & human judgment</p><h2 class="reflection-title">Okay, we have AI. Now what?</h2>
+        <h2 class="reflection-title">Okay, we have AI. Now what?</h2>
         <p>I use AI, and I want to keep learning how it can take care of tedious work. I draw the line where it starts to get in the way of our curiosity and learning.</p>
         <h3>Why I still draw</h3>
         <p>I won’t use AI to generate my art. I think we’re losing the skill of really looking at things, along with our patience for nuance. Working out why something is the way it is is part of making art, and I don’t want to hand that to a tool. I’d stop growing.</p>
@@ -643,7 +600,7 @@
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="teaching-story" class="story">
-        <p class="eyebrow">Education & community access</p><h2>Everyone deserves access to quality education.</h2>
+        <h2>Everyone deserves access to quality education.</h2>
         <p class="reflection-lead">I want to be the helping hand I once didn’t know I needed.</p>
         <h3>Why access matters to me</h3>
         <p>I came from a small, under-resourced high school in rural Texas. Classes came easily to me, and I assumed that students who struggled simply weren’t working hard enough. At Princeton I saw how much preparation, resources, and guidance differ from person to person, and I stopped believing that.</p>
@@ -667,7 +624,8 @@
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="accessibility-story" class="story">
-        <p class="eyebrow">Rubrik / software engineering intern / June–August 2022</p><h2>Accessibility in a production web application</h2>
+        <h2>Accessibility in a production web application</h2>
+        <p class="story-facts">Software engineering internship at Rubrik, June–&#8288;August 2022</p>
         <p>I was brought on to fix accessibility issues in Rubrik’s web product. I had to learn the accessibility standards myself, and the work turned into a full audit of the front end.</p>
         <h3>What I found</h3><p>Keyboard focus indicators were off, many elements weren’t labeled correctly, there was no color-blind mode, and a lot of components didn’t meet accessibility guidelines (WCAG). I logged every issue, wrote tickets with suggested fixes, and made many of the changes myself in React and TypeScript.</p>
         <h3>My role</h3><p>I ended up doing consulting, QA testing, front-end development, and scrum master work. I also left documentation and an action plan so the team could keep going after I left.</p>
@@ -676,7 +634,8 @@
         <a class="story-return" href="#work">Back to education & engineering ↑</a>
       </article>
       <article id="game-story" class="story">
-        <p class="eyebrow">Development / Godot 4 / August–November 2026</p><h2>Balancing combat AI and playability</h2>
+        <h2>Balancing combat AI and playability</h2>
+        <p class="story-facts">Godot 4, August–&#8288;November 2026</p>
         <p>This is a prototype of a combat system where training a unit changes how it makes decisions, and players build skillsets that work together.</p>
         <h3>Why I started</h3>
         <p>I started this because the auto-battler genre felt stagnant to me. I wanted to prove that complex fighting AI is hard but doable. Units read a positioning heatmap and score their options instead of following a decision tree. The hardest part was making them feel alive. They lean toward certain behaviors without being guaranteed to follow them, which plays very differently from a complicated finite state machine.</p>
@@ -703,7 +662,7 @@
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="rwkv-story" class="story">
-        <p class="eyebrow">AI / values / an early local experiment</p><h2>Useful AI, at what cost?</h2>
+        <h2>Useful AI, at what cost?</h2>
         <p>I’m interested in what AI makes possible, and I’m worried about its environmental costs and what it means for well-being, privacy, and jobs. Using it doesn’t make those worries go away.</p>
         <h3>Why RWKV</h3>
         <p>That’s how I ended up looking at RWKV-type models. RWKV-7 keeps a fixed-size recurrent state while it runs, and I wanted to see what that would let me do on the hardware I had. <a href="https://arxiv.org/abs/2503.14456">Read the RWKV-7 paper.</a></p>
@@ -715,7 +674,7 @@
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="seals-story" class="story">
-        <p class="eyebrow">Whig–Clio / restoration & vector graphics</p><h2>Recovering the detail in Whig–Clio’s seals</h2>
+        <h2>Recovering the detail in Whig–Clio’s seals</h2>
         <p>Whig–Clio wanted to make gear and prints with its seals, but the images it had were badly degraded from repeated compression. The person helping with the gear reached out to me because the work was outside their expertise. A quick cleanup wouldn’t have been enough, so I treated it like restoring a piece of historical art.</p>
         <h3>The source image</h3><figure class="seal-source"><img src="assets/seals-source.webp" width="625" height="625" alt="Low-resolution source showing the seated Clio figure on the left and the Whig bird on the right, with faint and degraded details." loading="lazy"><figcaption>Before: the supplied image of both seals.</figcaption></figure><h3>The restored seals</h3><div class="comparison-detail"><figure><img src="assets/clio-restored.webp" width="1000" height="1000" alt="Restored seated Clio figure with an open book, chair, drapery, and surrounding lettering." loading="lazy"><figcaption>After: the Clio seal, with the seated figure.</figcaption></figure><figure><img src="assets/whig-eagle-restored.webp" width="999" height="1000" alt="Restored Whig bird with wing feathers, ribbons, branches, and surrounding lettering." loading="lazy"><figcaption>After: the Whig seal, with the bird.</figcaption></figure></div>
         <h3>Finding the originals</h3><p>I spent time searching for the original seals, contacting libraries along the way, and found them thanks to a Princeton librarian. Working from the archival originals, I redrew every line by hand to restore details that had been lost over time.</p><h3>Vector files</h3><p>I also made vector files, so the seals can be printed at any size from now on.</p>
@@ -723,7 +682,7 @@
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
       </article>
       <article id="apparel-story" class="story">
-        <p class="eyebrow">Graphic design / shirt designs</p><h2>A tiger for every major</h2>
+        <h2>A tiger for every major</h2>
         <p>During COVID quarantine, I drew a shirt concept for COS. It gave our scattered community something to be excited about, so I kept going and made designs for other majors, anonymously.</p>
         <div class="tiger-series">
           <figure><img src="assets/tiger-cos.webp" alt="A tiger asleep across an open laptop, beside a steaming mug marked COS." width="720" height="720" loading="lazy"><figcaption><strong>COS</strong>Asleep on a laptop.</figcaption></figure>
@@ -747,7 +706,7 @@
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
       </article>
       <article id="reunion-story" class="story">
-        <p class="eyebrow">Graphic design / Princeton Class of 1976</p><h2>A logo for a 50th reunion</h2>
+        <h2>A logo for a 50th reunion</h2>
         <p>For the Class of 1976’s 50th reunion in May 2026, the reunion committee gave me a hand-painted logo. I translated it into vector artwork that could be printed cleanly at any size.</p>
         <div class="comparison-detail"><figure class="painted-photo"><img src="assets/reunion-painted.webp" alt="The committee’s hand-painted logo: the interlocking 76 in black and orange, gold-outlined lettering, and green ivy." width="1100" height="825" loading="lazy"><figcaption>The committee’s painting.</figcaption></figure><figure><img src="assets/reunion-logo.webp" alt="The vector logo: the interlocking 76 in navy and orange, ringed by ivy, with the year and the reunion wording." width="760" height="760" loading="lazy"><figcaption>My vector version.</figcaption></figure></div>
         <h3>Across the reunion</h3>
@@ -762,7 +721,7 @@
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
       </article>
       <article id="sifp-story" class="story">
-        <p class="eyebrow">Graphic design / Scholars Institute Fellows Program</p><h2>Tigers for SIFP</h2>
+        <h2>Tigers for SIFP</h2>
         <p>In the Scholars Institute Fellows Program (SIFP, now EBCAO), I mentored first-generation, lower-income underclassmen, first as a fellow and then as a head fellow. As a head fellow, I also made graphics for the program.</p>
         <p>The tiger is Princeton’s mascot. The chicks are for SIFPeeps: peeps for people, and for the marshmallow chicks.</p>
         <div class="reunion-set sifp-set">
@@ -774,7 +733,7 @@
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
       </article>
       <article id="jacket-story" class="story">
-        <p class="eyebrow">Princeton Class of 2023 / senior jacket</p><h2>A jacket for a graduating class</h2>
+        <h2>A jacket for a graduating class</h2>
         <p>I designed the Class of 2023 senior jacket, worn by classmates during Reunions. Orange tiger linework, ivy, and asymmetrical stripes connect the front, sleeves, and back.</p>
         <figure class="jacket-photo"><img src="assets/jackets-class-day.webp" alt="Finished Class of 2023 jackets on chairs at Class Day, with the back and sleeves visible." width="1200" height="759" loading="lazy"><figcaption>Jackets at Class Day, May 2023. Photo: Denise Applewhite, Princeton University Office of Communications. <a href="https://www.princeton.edu/news/2023/05/29/us-rep-terri-sewell-86-princeton-seniors-class-day-spread-seeds-service-wherever">View the original coverage.</a></figcaption></figure>
         <h3>Outside the box</h3><p>I wanted our year’s jacket to stand out instead of following the formula from previous years. The contest rules didn’t allow intricate sleeve designs or anything within an inch or two of the seams. I designed for the whole jacket anyway, with an intricate tiger down the sleeve, and drew it on my iPad while asking classmates for feedback as it developed.</p><p>I pushed for the sleeve to be embroidered, since it wouldn’t look good as a screen print. It became the first jacket the committee embroidered at that scale, and it won the class vote by a large majority.</p>
@@ -785,7 +744,7 @@
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
       </article>
       <article id="bloom-story" class="story">
-        <p class="eyebrow">Animation / painted environments</p><h2>A clearing in <em>Bloom</em></h2>
+        <h2>A clearing in <em>Bloom</em></h2>
         <p>A short scene from my animated film. A bright flower sits in a dark clearing with small insects flying around it.</p>
         <figure class="media-figure"><video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" data-poster="assets/bloom-clearing-loop.webp" aria-label="Bloom: an orange flower and small flying insects in a painted forest clearing"><source src="assets/media/bloom-clearing.mp4" type="video/mp4"><a href="assets/media/bloom-clearing.mp4">Open the video</a></video><figcaption>Six seconds from 1:48–1:54 in the final film.</figcaption></figure>
         <h3>A closer look</h3>
@@ -800,11 +759,11 @@
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="hotpot-story" class="story">
-        <p class="eyebrow">Illustration / ZZZ 2025 Art Fest</p><h2>A shared table</h2>
+        <h2>A shared table</h2>
         <p>I drew this for the ZZZ 2025 Art Fest: the cast sharing hotpot on a busy street at night.</p>
         <h3>Why Zenless Zone Zero</h3><p>In its early days, Zenless Zone Zero felt very artistic and pushed past conventional design. Its art contest, trailers, and event art felt like a love letter to artists, and at times they inspired me to keep going with my own art.</p>
         <img class="featured-art" src="assets/hotpot.webp" alt="The finished hotpot illustration: an ensemble of game characters gathered around food in a warmly lit street setting." width="1280" height="802" loading="lazy">
-        <h3>How it developed <span class="story-asterisk" aria-hidden="true">✳</span></h3>
+        <h3>How it developed</h3>
         <p>These frames come from my drawing timelapse. You can see the figures, flat colors, background, and lighting come in, along with the notes I left myself on the canvas.</p>
         <div class="process-grid"><figure><img src="assets/hotpot-drawing.webp" alt="Line drawing of the characters arranged around the table, with handwritten working notes." width="960" height="540" loading="lazy"><figcaption><strong>Figure drawing</strong>Working out the poses and the table in line.</figcaption></figure><figure><img src="assets/hotpot-color.webp" alt="Characters and food filled with flat colors over the initial drawing, with visible working notes." width="960" height="540" loading="lazy"><figcaption><strong>Color blocking</strong>Flat colors for the characters and food, before any rendering.</figcaption></figure><figure><img src="assets/hotpot-rendering.webp" alt="The hotpot, characters, and street environment with painted color, form, and detail." width="960" height="540" loading="lazy"><figcaption><strong>Rendering the scene</strong>Adding detail and volume to the street, food, and figures.</figcaption></figure><figure><img src="assets/hotpot-lighting.webp" alt="The completed gathering with warm highlights, rim light, and atmospheric glow." width="960" height="540" loading="lazy"><figcaption><strong>Light and atmosphere</strong>Warm highlights and glow to pull everything together.</figcaption></figure></div>
         <h3>From drawing to color</h3>
@@ -813,7 +772,7 @@
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="scully-story" class="story">
-        <p class="eyebrow">Graphic design / Scully co-op</p><h2>Cranes for the co-op I called home</h2>
+        <h2>Cranes for the co-op I called home</h2>
         <p>Sweatshirt artwork for Scully, the Princeton co-op where I served as co-president. The cranes come from the paper ones that past members left hanging in our shared space.</p>
         <h3>Cooking for the house</h3><p>Cooking for others was basically my hobby in university. I learned to bake new things for members and made cakes for their birthdays so they felt remembered. It was my break, and a way to support a community I loved.</p>
         <h3>The hard parts</h3><p>Co-op life also meant learning what it takes to keep a shared home running. Some weeks I took on extra chores or filled gaps when things fell behind. Fewer people noticed that than the sweatshirt or the birthday cakes, but it was for the same people.</p>
@@ -821,7 +780,7 @@
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
       </article>
       <article id="illustration-story" class="story">
-        <p class="eyebrow">Drawing & applied design</p><h2>Waves on a board</h2>
+        <h2>Waves on a board</h2>
         <img class="board-study" src="assets/wave-board.webp" alt="Full skateboard design study: repeating blue waves and shark silhouettes on a white deck with teal wheels, beside a reference to The Great Wave and separate wave drawings." width="1100" height="1375" loading="lazy">
         <p>A skateboard design study with a wave pattern. The sheet has the board, my reference image, and the separate wave drawings.</p>
         <p class="story-credit">The reference print is Katsushika Hokusai’s <em>The Great Wave off Kanagawa</em>.</p>
