@@ -2,7 +2,8 @@
 //
 // Each card has three spots: where you are, what's in the way, what to try. Each spot has lines for
 // the card upright and reversed, and the draw alternates between them. Add as many as you like.
-// A reading runs its lines straight through, so each one has to make sense next to any other.
+// A line shows up when its card is turned over. Once all three are up, the reading looks at them
+// together: one thing to notice (`looks`), a line about two of the cards (`pairs`), and a question.
 //
 // `pairs` holds one line for every two cards that can turn up together, keyed by their numbers with
 // the lower one first: '1-8' is the Magician and Strength.
@@ -968,29 +969,99 @@ window.tarotLines = {
     '19-21': 'The Sun and the World are the two happiest cards here, and you got both. Don’t look for the catch. Tell someone.',
     '20-21': 'Judgement comes right before the World, so you’re one step from the end. Answer it and go finish.',
   },
-  // Said only when all three land the same way up.
-  allReversed: [
-    'All three cards came up reversed. Most of this is happening on the inside, so be easy on yourself.',
-    'Every card is upside down. Things probably look calmer from the outside than they feel.',
-    'Three reversed cards. Try turning the whole question around and asking it again.',
+  // One question to leave with, about the card that's in the way. They work whichever way up it is.
+  questions: [
+    ['What are you hoping nobody asks you about the plan?', 'If it went badly, what would you actually lose?'],
+    ['What have you already got that you keep forgetting to count?', 'Who are you trying to impress?'],
+    ['What would you say if you knew nobody would argue?', 'What do you already know that you’re pretending to wonder about?'],
+    ['Who’s looking after you while you do all this?', 'How much would be enough?'],
+    ['What happens if you’re not in charge of this for a week?', 'Which part of the plan is really just worry?'],
+    ['Whose voice is that, telling you how it should be done?', 'Would you still do it this way if nobody had shown you how?'],
+    ['Which one would you miss?', 'What are you hoping somebody else will decide for you?'],
+    ['Where were you going when you started?', 'What would you notice if you went half as fast?'],
+    ['What are you being patient about that you shouldn’t have to be?', 'Who would you let see you tired?'],
+    ['Who would you call, if you were going to call someone?', 'What did you go off by yourself to work out?'],
+    ['Which part of this was ever up to you?', 'What would you do if your luck stayed exactly the same?'],
+    ['What would fair look like, if you got to say?', 'Which part of the story do you tell a bit too fast?'],
+    ['What are you waiting for, exactly?', 'Did anyone ask you to give that up?'],
+    ['What would you have room for if this were over?', 'What are you keeping that you’ve already finished with?'],
+    ['What would half as much look like?', 'What are you smoothing over?'],
+    ['What do you get out of it? There’s usually something.', 'If you could stop tomorrow, would you want to?'],
+    ['Which part did you already know was shaky?', 'What’s still standing?'],
+    ['When did you last feel hopeful about this, and where were you?', 'What would you wish for if you weren’t being reasonable?'],
+    ['Which parts do you know for sure, and which are you filling in?', 'What would this look like after a night’s sleep?'],
+    ['What’s going well that you haven’t told anybody?', 'When did you last do something only because it was fun?'],
+    ['What do you keep getting called back to?', 'What would you tell a friend who’d done the same thing?'],
+    ['How will you know when you’re done?', 'What do you want to be doing the week after this ends?'],
   ],
-  allUpright: [
-    'All three cards came up the right way. This is out in the open and it’s moving, so let it.',
-    'Nothing’s upside down. What you see is pretty much what’s going on.',
-    'Three upright cards. You don’t need to dig for a hidden meaning in this one.',
-  ],
+  // Pair lines that say things are going well. They wait for a draw where both cards are upright.
+  goodNews: ['0-19', '2-21', '3-17', '3-19', '3-21', '4-21', '5-21', '6-19', '7-21', '8-19', '8-21', '10-17', '10-19', '11-21', '12-19', '13-19', '14-19', '14-21', '16-19', '17-21', '19-21'],
+  // The first thing to notice about all three together. tarot.js works out which of these are true of a
+  // draw and says one. {card}, {first} and {second} become names, and {count} becomes "two" or "all three".
+  //
+  // `facing` and the last five depend on what's drawn on the 1909 cards. If the art changes, check them.
+  looks: {
+    // Upright cards that face left or right: what they're heading for, or what they've turned away from.
+    facing: {
+      0: { way: -1, toward: 'The Fool is strolling toward {card} with his chin up, and he hasn’t noticed it yet.', away: 'The Fool has his back to the other two and he’s on his way out. Part of you would like to go with him.' },
+      9: { way: -1, toward: 'The Hermit is holding his lantern out toward {card}. Look there first.', away: 'The Hermit has his back to the other two. There’s a part of this you’ll need to think about alone.' },
+      13: { way: 1, toward: 'Death is riding toward {card}. Whatever that one’s about won’t stay the way it is.', away: 'Death is riding away from the other two. The worst of it may already be behind you.' },
+      19: { way: 1, toward: 'The kid in the Sun is riding straight at {card} with both arms out. That’s the part to feel good about.', away: 'The kid in the Sun is already riding off ahead of the other two. You can enjoy yourself before the rest is sorted out.' },
+      21: { way: -1, toward: 'The dancer in the World is looking back at {card}. You’re further past that than you think.', away: 'The dancer in the World is looking the other way from the rest. You may be more finished with this than you’ve let on.' },
+    },
+    // One card the other way up from the rest, by where it landed: where you are, in the way, to try.
+    oneReversed: [
+      ['Only {card} is upside down, and it’s the one about you. The rest of this is steadier than you feel.', 'Two of these are upright, and you’re the one who’s been turned over. That’s the part to be gentle with.'],
+      ['Only {card} is upside down, and it’s the one in the way. A lot of the trouble is on the inside.', 'The card in the way is the only one upside down. It has less of a grip than it seems to.'],
+      ['Only {card} is upside down, and it’s the advice. That’ll be the hard part.', 'You’ve got two cards standing up and the advice on its head. You may have been doing the opposite.'],
+    ],
+    oneUpright: [
+      ['Only {card} is the right way up, and it’s where you’re standing. You’re on better ground than it looks.', 'The other two are upside down and you’re not. Start from that.'],
+      ['Only {card} is the right way up, and it’s the one in the way. At least you can see it clearly.', 'The thing in the way is the one card standing up straight. It’s real, so you can stop wondering if you made it up.'],
+      ['Two cards upside down, then {card} standing up straight at the end. There’s a way through this, and it’s a plain one.', 'Only the advice is the right way up. When the rest gets confusing, go back to that.'],
+    ],
+    allReversed: [
+      'All three cards came up reversed. Most of this is happening on the inside, so be easy on yourself.',
+      'Every card is upside down. Things probably look calmer from the outside than they feel.',
+      'Three reversed cards. Try turning the whole question around and asking it again.',
+    ],
+    allUpright: [
+      'All three cards came up the right way. This is out in the open and it’s moving, so let it.',
+      'Nothing’s upside down. What you see is pretty much what’s going on.',
+      'Three upright cards. You don’t need to dig for a hidden meaning in this one.',
+    ],
+    // The numbers on the cards.
+    rising: ['These came up in the same order they sit in the deck. One thing leads to the next here, so don’t skip ahead.', 'The numbers go up from left to right. This is already moving forward, even if it’s slow.'],
+    falling: ['These run backwards through the deck. You may have to go back for something before you can go on.', 'The numbers count down from left to right. Something’s getting simpler.'],
+    neighbors: ['{first} and {second} sit side by side in the deck. Treat those two as one thing.', '{first}, then {second}. They’re next to each other in the deck, and you’re somewhere between the two.'],
+    // Which third of the deck they're from: 1 to 7, 8 to 14, 15 to 21.
+    early: ['All three are from the start of the deck, where everyone’s busy finding their place. This one’s about work and other people.'],
+    middle: ['All three are from the middle of the deck, where it goes quiet and people start asking themselves things. Most of this is between you and you.'],
+    late: ['All three are from the end of the deck, where the weather gets big. It’s all right if this feels like a lot.'],
+    oneOfEach: ['You got one card from each part of the deck. This has crept into more of your life than you’ve admitted.', 'One early card, one from the middle and one late. It’s been going on for a while, and you’ve changed along the way.'],
+    // A hard card and a kind one.
+    hardThenKind: ['{first} comes before {second}. The hard part is first, and there’s something good after it.', '{first} is a rough card to see, but look what comes after it.'],
+    kindThenHard: ['{first} comes before {second}. Keep hold of the first one while you deal with the other.', '{first} got here ahead of {second}. You’re in better shape for this than you’d expect.'],
+    twoHard: ['{first} and {second} are cards people dread. They look worse than they are, and mostly they mean something’s being cleared out.'],
+    // What's in the pictures.
+    angels: ['There’s an angel in {count} of these. Someone’s trying to get your attention, and they mean well.'],
+    animals: ['There’s an animal in {count} of these. Your gut has probably worked this out already.'],
+    seated: ['{Count} of these are sitting very still. Nobody here is in a hurry, except maybe you.'],
+    suns: ['There’s a sun in {count} of these. You’ve got more light to see by than you think.'],
+    water: ['There’s water in {count} of these. This is more about how you feel than what you do.'],
+  },
   // Said when a card comes back in a later draw. {card} becomes its name.
   cameBack: [
-    '{card} was in your last draw too. It isn’t finished with you.',
-    '{card} came back. Read that line twice.',
+    'You drew {card} last time too. There must be more to say about it.',
+    'You’ve got {card} two draws running. Read that line twice.',
     '{card} again. Same card, new company.',
   ],
   cameBackTurned: [
-    '{card} was in your last draw too, and it’s the other way up now. Something’s moved.',
-    '{card} has turned over since last time.',
+    'You drew {card} last time too, and it’s the other way up now. Something’s moved.',
+    'You had {card} last time, facing the other way. Compare the two.',
   ],
   keepsComing: [
-    '{card} keeps turning up. That’s {count} of your last {draws} draws, for what it’s worth.',
+    'You keep drawing {card}. That’s {count} of your last {draws}, for what it’s worth.',
     '{card} again, for the {nth} time lately. You could just ask it what it wants.',
   ],
 };
