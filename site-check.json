@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-23T20:10:07+00:00",
+  "generated_at_utc": "2026-12-23T20:27:14+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
-  "local_references_checked": 174,
+  "local_references_checked": 173,
   "file_sizes": {
     "homepage_js": {
       "files": [
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 73683,
+      "bytes": 72962,
       "budget_bytes": 73728
     },
     "tarot_code": {
