@@ -1,4 +1,4 @@
-/* The book behind the chè, and the page it opens to. Loaded with kieu.js, only once it's found. */
+/* The book behind the chè, and what happens when it opens. Loaded with kieu.js, only once it's found. */
 
 /* On the counter: a small stitched book that slides out and leans beside the glass. */
 .kieu-small, .kieu-find { position: absolute; left: 86.5%; bottom: 3px; width: 40px; height: 56px; }
@@ -22,72 +22,104 @@
   .kieu-find::before { inset: -4px -8px -2px -3px; }
 }
 
-/* The reading. */
+/* ——— The reading ———
+   On the café's own table (kieu.js moves it in here), like the tarot. */
 .kieu {
+  --ink: #261d14; --tag: #e4d7bf; --print: 'Times New Roman', Times, 'Noto Serif', serif;
   inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; box-shadow: none;
-  padding: 64px 16px 24px; overflow: auto; color: #fff3e2;
-  background: radial-gradient(circle at 50% 38%, #6a2f22 0, #381811 45%, #180a07 88%);
+  padding: 72px 16px 24px; overflow: hidden auto; isolation: isolate; text-shadow: none; color: #fff3e2; background: #1d150e;
 }
-.kieu::backdrop { background: #180a07; }
-.kieu[open] { display: grid; place-content: safe center; justify-items: center; animation: kieu-in .35s ease; }
+.kieu::backdrop { background: #170e07; }
+.kieu[open] { display: grid; grid-auto-rows: max-content; place-content: safe center; justify-items: center; animation: kieu-in .3s ease; }
 @keyframes kieu-in { from { opacity: 0; } }
-.kieu h2 { margin: 0 0 14px; font: 500 clamp(28px, 4vw, 38px)/1.1 var(--display); letter-spacing: -.012em; text-align: center; }
-.kieu-close, .kieu-again { min-height: 44px; padding: 8px 18px; font: 500 15px/1.3 var(--sans); color: inherit; background: none; border: 1px solid #c08a72; border-radius: 99px; cursor: pointer; }
-.kieu-close { position: fixed; z-index: 1; top: 14px; right: 18px; background: #2b110bcc; }
-:is(.kieu-close, .kieu-again):hover { background: #fff3e21f; }
-.kieu :is(button, .kieu-spread):focus-visible { outline: 3px solid #fff3e2; outline-offset: 4px; }
-.kieu-again { margin-top: 22px; }
-.kieu-again[hidden] { display: none; }
-.kieu-stage { display: grid; justify-items: center; width: min(100vw - 32px, 860px); }
 .kieu p { margin: 0; text-wrap: pretty; }
-.kieu .kieu-how { max-width: 27em; margin-bottom: 26px; font: 400 17px/1.5 var(--sans); text-align: center; }
-.kieu .kieu-words { max-width: 34em; margin-top: 26px; font: 400 14px/1.5 var(--sans); text-align: center; color: #e6c4b0; }
-.kieu-bow { display: block; margin-bottom: 4px; font: 500 17px/1.4 var(--reflection); text-wrap: balance; color: #fff3e2; }
-.kieu .kieu-credit { max-width: 40em; margin-top: 16px; font: 400 13px/1.5 var(--sans); text-align: center; color: #e6c4b0; }
+.kieu :is(.kieu-close, .kieu-again) {
+  min-height: 44px; padding: 8px 18px; font: 500 15px/1.3 var(--sans); cursor: pointer; border: 0; color: var(--ink);
+  background: var(--tag) url('assets/paper-do.svg') 0 0 / 384px; box-shadow: -1px 2px 3px rgb(10 5 2 / .45);
+}
+.kieu .kieu-close { position: fixed; z-index: 2; top: 12px; right: 16px; rotate: 1.4deg; }
+.kieu .kieu-again { margin-top: 28px; rotate: -1.2deg; }
+.kieu .kieu-again[hidden] { display: none; }
+:is(.kieu-close, .kieu-again):hover { translate: 0 -2px; }
+.kieu button:focus-visible { outline: 3px solid #fff3e2; outline-offset: 4px; }
+.kieu-answer:focus { outline: none; }
+.kieu .kieu-credit { width: fit-content; margin: 18px auto 0; padding: 1px 7px; font: 400 13px/1.5 var(--sans); text-align: center; background: #1a120bcc; }
+.kieu-stage { display: grid; justify-items: center; gap: 30px; width: min(100vw - 32px, 440px); }
+.kieu-stage.is-open { width: min(100vw - 32px, 640px); }
 
-/* Closed: a thick book seen from the open side, a cover at each end and all its pages between. */
+/* Closed: a thick paperback seen from the open side, its middle pages gone brown from being thumbed. */
 .kieu-book {
-  --at: .5; position: relative; width: min(100%, 440px); height: clamp(130px, 28dvh, 210px); padding: 0; border: 0; cursor: pointer; overflow: hidden;
-  touch-action: pan-y; border-radius: 5px; box-shadow: 0 16px 34px rgb(10 3 1 / .55);
+  --at: .5; position: relative; width: 100%; height: clamp(130px, 27dvh, 200px); padding: 0; border: 0; cursor: pointer; overflow: hidden;
+  rotate: var(--lean); touch-action: pan-y; border-radius: 3px 4px 4px 2px; box-shadow: 0 1px 2px rgb(10 5 2 / .6), -5px 13px 18px rgb(10 5 2 / .55);
   background:
-    linear-gradient(90deg, #7d2e22 0 11px, #4a1710 11px 14px, transparent 14px calc(100% - 14px), #4a1710 calc(100% - 14px) calc(100% - 11px), #7d2e22 calc(100% - 11px)),
-    linear-gradient(#0003, transparent 14% 84%, #0004),
-    repeating-linear-gradient(90deg, #8a6d4838 0 1px, transparent 1px 3px, #8a6d4822 3px 4px, transparent 4px 7px),
-    #e9dcc0;
+    linear-gradient(90deg, #7d2e22 0 12px, #35110b 12px 16px, transparent 16px calc(100% - 15px), #35110b calc(100% - 15px) calc(100% - 11px), #8a3627 calc(100% - 11px)),
+    radial-gradient(ellipse 34% 46% at 56% 54%, #7a552c66, transparent),
+    linear-gradient(#2a180a59, transparent 9% 88%, #2a180a70),
+    repeating-linear-gradient(90deg, #6e522f52 0 1px, transparent 1px 4px, #6e522f2b 4px 5px, transparent 5px 11px, #6e522f3d 11px 12px, transparent 12px 17px),
+    url('assets/paper-do.svg') 0 0 / 384px, #d9c59c;
 }
 .kieu-gap {
-  position: absolute; inset: 0 auto 0 calc(14px + (100% - 28px) * var(--at)); width: 10px; margin-left: -5px; opacity: 0;
-  background: linear-gradient(90deg, #fdf6e6, #5b3a22 45% 55%, #fdf6e6); transition: opacity .15s ease;
+  position: absolute; inset: 0 auto 0 calc(16px + (100% - 32px) * var(--at)); width: 12px; margin-left: -6px; opacity: 0;
+  background: linear-gradient(90deg, #efe0bb, #a98a58 26%, #2b190c 46% 56%, #a98a58 76%, #efe0bb); transition: opacity .12s ease;
 }
 .is-parted .kieu-gap { opacity: 1; }
-.is-opening .kieu-gap { background: #fbf4e4; transform: scaleX(95); transition: transform .48s cubic-bezier(.5, 0, .3, 1); }
+.is-opening .kieu-gap { background: #eadcb9; transform: scaleX(80); transition: transform .38s cubic-bezier(.6, 0, .3, 1); }
 
-/* Open: the poem on the left, what it says to you on the right. */
-.kieu-spread { display: grid; grid-template-columns: 1.1fr 1fr; width: 100%; color: #2b1c12; border-radius: 5px; box-shadow: 0 0 0 7px #7d2e22, 0 20px 40px 6px rgb(10 3 1 / .55); animation: kieu-in .4s ease; }
-.kieu-page { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 3.4vw, 38px) clamp(18px, 3vw, 34px); background: #fbf4e4; }
-.kieu-poem { border-radius: 4px 0 0 4px; background: linear-gradient(90deg, transparent 86%, #a5845a55), #f7eedb; }
-.kieu-answer { border-radius: 0 4px 4px 0; background: linear-gradient(270deg, transparent 90%, #a5845a44), #fbf4e4; }
-.kieu .kieu-couplet { margin: 0 -10px; padding: 6px 10px; font: 500 clamp(14px, 1.75vw, 16px)/1.5 var(--reflection); color: #705d48; }
-.kieu-couplet span { display: block; }
-.kieu-couplet span:first-child { padding-left: 1.4em; }
-.kieu .kieu-couplet.is-yours { margin-block: 6px; padding-block: 10px; color: #6b1d12; background: #f0cf9a; border-radius: 4px; font-size: clamp(14.5px, 1.9vw, 18px); }
-.kieu .kieu-number { margin-top: 14px; font: 400 13px/1.4 var(--sans); color: #6d5943; }
-.kieu .kieu-english { font: 500 clamp(19px, 2.3vw, 22px)/1.35 var(--reflection); color: #6b1d12; }
-.kieu-english span { display: block; padding-left: 1em; text-indent: -1em; }
-.kieu .kieu-reading { margin-top: 18px; font: 400 17px/1.55 var(--sans); }
-.kieu .kieu-story { margin-top: 20px; padding-top: 14px; border-top: 1px solid #cdb78f; font: 400 14px/1.5 var(--sans); color: #5c4936; }
-.kieu-story strong { font-weight: 600; }
-@media (max-width: 700px) {
-  .kieu-spread { grid-template-columns: 1fr; width: calc(100% - 14px); }
-  .kieu-poem { border-radius: 4px 4px 0 0; background: linear-gradient(transparent 90%, #a5845a44), #f7eedb; }
-  .kieu-poem { padding-inline: 16px; }
-  .kieu-couplet span:first-child { padding-left: .8em; }
-  .kieu-answer { border-radius: 0 0 4px 4px; background: #fbf4e4; }
+/* What to do, on the back of an order slip. */
+.kieu-note { padding: 18px 22px 20px; font: 450 16.5px/1.48 var(--sans); color: var(--ink); background: url('assets/paper-do.svg') 0 0 / 384px, var(--tag); box-shadow: -3px 7px 9px rgb(10 5 2 / .5); rotate: var(--lean); }
+.kieu-note p + p { margin-top: .7em; }
+
+/* Open: ten lines to a page, and a pencil mark next to yours. */
+.kieu-answer { display: grid; justify-items: center; gap: 26px; width: 100%; }
+.kieu-spread {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; width: calc(100% - 26px); color: #33271a; rotate: var(--lean);
+  background: #7d2e22; box-shadow: 0 0 0 7px #7d2e22, 0 1px 3px 7px rgb(10 5 2 / .6), -6px 16px 20px 6px rgb(10 5 2 / .5); border-radius: 1px; animation: kieu-in .25s ease;
 }
-@media (max-width: 480px) { .kieu .kieu-couplet { font-size: 13px; } .kieu .kieu-couplet.is-yours { font-size: 14px; } }
-@media (max-width: 370px) { .kieu .kieu-couplet, .kieu .kieu-couplet.is-yours { font-size: 11.5px; } .kieu-poem { padding-inline: 12px; } }
+.kieu-spread::before, .kieu-spread::after { content: ''; position: absolute; inset-block: 1px -3px; background: repeating-linear-gradient(90deg, #cdb88d 0 1.5px, #927a51 1.5px 2.5px); }
+.kieu-spread::before { right: 100%; width: calc(1px + 5px * var(--read)); }
+.kieu-spread::after { left: 100%; width: calc(6px - 5px * var(--read)); }
+.kieu-page { display: flex; flex-direction: column; min-height: 338px; padding: 28px 14px 12px 24px; background: linear-gradient(270deg, #5b3f1f80, #5b3f1f21 7%, transparent 20%), url('assets/paper-do.svg') 0 0 / 384px, #e6d6b2; }
+.kieu-page + .kieu-page { padding-inline: 26px 12px; background: linear-gradient(90deg, #5b3f1f8c, #5b3f1f26 6%, transparent 17%), url('assets/paper-do.svg') 120px 60px / 384px, #e8d9b6; }
+.kieu .kieu-couplet { position: relative; padding-block: 3px; font: 400 14.5px/1.5 var(--print); }
+.kieu-couplet span { display: block; white-space: nowrap; }
+.kieu-couplet span:first-child { padding-left: 1.3em; }
+.kieu .is-yours { font-weight: 700; color: #1d140b; }
+.is-yours::before {
+  content: ''; position: absolute; left: -15px; top: -1px; bottom: -1px; width: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 50' preserveAspectRatio='none'%3E%3Cpath d='M8 1.500C3 3 3.500 14 3.200 24S2.500 45 8.500 48.500M6.500 6C5 18 5.800 34 5 44' fill='none' stroke='%23a3281a' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.is-yours span:last-child { padding-bottom: 5px; margin-bottom: -5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5C40 2.500 92 6 140 3.500S230 5 262 3' fill='none' stroke='%23a3281a' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") 0 100% / 100% 7px no-repeat; }
+.kieu .kieu-folio { margin-top: auto; padding-top: 10px; font: 400 13px/1.3 var(--print); text-align: center; }
 
-.still :is(.kieu-small, .kieu, .kieu-gap, .kieu-spread) { animation: none; transition: none; }
-@media (prefers-reduced-motion: reduce) { .kieu-small, .kieu[open], .kieu-gap, .kieu-spread { animation: none; transition: none; } }
+/* Today's page off a block calendar: thin paper, torn along the top. */
+.kieu-leaf { position: relative; width: min(100%, 25em); padding: 34px 24px 26px; color: var(--ink); rotate: var(--lean); filter: drop-shadow(-3px 7px 7px rgb(10 5 2 / .5)); animation: kieu-in .3s .3s ease backwards; }
+.kieu-leaf::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: url('assets/paper-do.svg') 0 0 / 384px, #efeade;
+  clip-path: polygon(0 2.2%, 5% 1%, 11% 2.4%, 18% .8%, 24% 1.9%, 31% .4%, 37% 2.1%, 45% 1.1%, 52% 2.5%, 60% .7%, 66% 1.8%, 74% .3%, 81% 2%, 88% .9%, 94% 2.3%, 100% 1.2%, 99.7% 50%, 100% 100%, 48% 99.7%, 0 100%);
+}
+.kieu .kieu-day { float: right; margin: -6px 0 6px 16px; text-align: center; font: 500 13px/1.2 var(--sans); color: #2a241b; }
+.kieu-day b { display: block; font: 700 62px/.95 var(--sans); letter-spacing: -.04em; }
+.kieu .kieu-day[data-day="0"] { color: #b3271c; }
+.kieu .kieu-day[data-day="6"] { color: #24693c; }
+.kieu .kieu-english { font: 400 italic 18.5px/1.38 var(--print); }
+.kieu-english span { display: block; }
+.kieu .kieu-reading { clear: both; margin-top: 16px; font: 600 19px/1.4 var(--sans); }
+.kieu .kieu-story { margin-top: 16px; padding-top: 17px; font: 450 15px/1.5 var(--sans); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C60 2 118 6 190 3.6S330 6 397 2.5' fill='none' stroke='%23473526' stroke-width='1.3' opacity='.7'/%3E%3C/svg%3E") 0 0 / 100% 8px no-repeat; }
+
+/* A phone has room for one page, so it's the one you landed on. */
+@media (max-width: 660px) {
+  .kieu-spread { grid-template-columns: 1fr; }
+  .kieu-page:not(.has-yours) { display: none; }
+  .kieu-page.has-yours { min-height: 0; padding-inline: 26px 10px; }
+  .kieu .kieu-couplet { font-size: clamp(13px, 4.1vw, 15.5px); }
+}
+@media (min-width: 1080px) {
+  .kieu-stage.is-open { width: 1030px; }
+  .kieu-answer { grid-template-columns: minmax(0, 620px) minmax(0, 360px); gap: 50px; align-items: start; }
+  .kieu-leaf { margin-top: 34px; }
+}
+
+.still :is(.kieu-small, .kieu, .kieu-gap, .kieu-spread, .kieu-leaf) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .kieu-small, .kieu[open], .kieu-gap, .kieu-spread, .kieu-leaf { animation: none; transition: none; } }
 @media (forced-colors: active) { .kieu-small, .kieu-book, .is-yours { border: 2px solid ButtonText; } }
 @media print { .kieu-small, .kieu-find, .kieu { display: none; } }

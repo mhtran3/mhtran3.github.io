@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-23T18:26:31+00:00",
+  "generated_at_utc": "2026-12-24T00:43:33+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
-  "local_references_checked": 173,
+  "local_references_checked": 176,
   "file_sizes": {
     "homepage_js": {
       "files": [
@@ -10,7 +10,7 @@
         "lighting.js",
         "cafe.js"
       ],
-      "bytes": 44301,
+      "bytes": 44588,
       "budget_bytes": 45056
     },
     "stylesheets": {
@@ -19,8 +19,51 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 73683,
+      "bytes": 72952,
       "budget_bytes": 73728
+    },
+    "tarot_code": {
+      "files": [
+        "tarot.js",
+        "tarot.css"
+      ],
+      "bytes": 25927,
+      "budget_bytes": 28672
+    },
+    "tarot_lines": {
+      "files": [
+        "tarot-lines.js"
+      ],
+      "bytes": 56558,
+      "budget_bytes": 98304
+    },
+    "tarot_cards": {
+      "files": [
+        "assets/tarot/00.webp",
+        "assets/tarot/01.webp",
+        "assets/tarot/02.webp",
+        "assets/tarot/03.webp",
+        "assets/tarot/04.webp",
+        "assets/tarot/05.webp",
+        "assets/tarot/06.webp",
+        "assets/tarot/07.webp",
+        "assets/tarot/08.webp",
+        "assets/tarot/09.webp",
+        "assets/tarot/10.webp",
+        "assets/tarot/11.webp",
+        "assets/tarot/12.webp",
+        "assets/tarot/13.webp",
+        "assets/tarot/14.webp",
+        "assets/tarot/15.webp",
+        "assets/tarot/16.webp",
+        "assets/tarot/17.webp",
+        "assets/tarot/18.webp",
+        "assets/tarot/19.webp",
+        "assets/tarot/20.webp",
+        "assets/tarot/21.webp"
+      ],
+      "bytes": 3242680,
+      "budget_bytes": 4505600
     },
     "bricolage_fonts": {
       "files": [
@@ -43,10 +86,11 @@
     "kieu_code": {
       "files": [
         "kieu.js",
+        "kieu-lines.js",
         "kieu.css"
       ],
-      "bytes": 44507,
-      "budget_bytes": 49152
+      "bytes": 57850,
+      "budget_bytes": 73728
     },
     "cafe_table": {
       "files": [
@@ -62,10 +106,10 @@
     },
     "branches": {
       "files": [
-        "assets/canopy-jacaranda.webp",
+        "assets/canopy-fern.webp",
         "assets/canopy-bougainvillea.webp"
       ],
-      "bytes": 204552,
+      "bytes": 218138,
       "budget_bytes": 221184
     },
     "seal_comparison": {

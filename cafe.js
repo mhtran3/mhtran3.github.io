@@ -148,6 +148,9 @@
       take('coffee', coffee, drawCoffee, warmUp, {
         sip: coffee.classList.contains('cooled') ? 'A sip of egg coffee. It has gone a little cold.' : 'A sip of egg coffee.',
         low: 'A sip of egg coffee, mostly coffee now.', last: 'The last of the egg coffee.', refill: 'A fresh egg coffee, warm again.' });
+      // An empty cup turns up something hidden under the bowl. Its files load now, not with the page.
+      const extra = document.querySelector('#under-the-bowl');
+      if (extra && sips.coffee === full.coffee) { document.head.append(extra.content.cloneNode(true)); extra.remove(); }
     });
     document.querySelector('.sip-che')?.addEventListener('click', () => {
       take('che', che, drawChe, null,
