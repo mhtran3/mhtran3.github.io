@@ -1132,7 +1132,7 @@ window.tarotLines = {
   minds: {
     work: {
       label: 'work or school',
-      lead: 'About that work.',
+      lead: 'About work.',
       lines: [
         ['Raise your hand for the thing you’re not qualified for. The qualified people didn’t read the email.', 'Don’t quit on a Friday afternoon. See how it looks on Monday with coffee.'],
         ['Show them the rough version. They’ve been nodding at the word “soon” for a while.', 'You don’t have to sound like you know. Say “I’ll find out” and watch everyone relax.'],
@@ -1188,7 +1188,7 @@ window.tarotLines = {
     },
     choice: {
       label: 'a decision',
-      lead: 'About that decision.',
+      lead: 'About the decision.',
       lines: [
         ['Pick the one that scares you a little and makes you want to pack.', 'Don’t do it because you’re bored. Go for a walk, have a sandwich, then look at it again.'],
         ['Stop collecting options. Pick one and try it for a week.', 'Read the part nobody’s excited to talk about. It’s near the bottom.'],
