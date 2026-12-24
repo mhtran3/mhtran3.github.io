@@ -45,11 +45,12 @@
     };
 
     // ——— What the three say together ———
-    // One thing to notice about all of them, one line about two of them, and a question to leave with.
+    // One thing to notice about all of them, one line about two of them, something about what's on the
+    // visitor's mind if they said, and a question to leave with.
     function together(hand) {
       memory.said.draws = (memory.said.draws || 0) + 1;
       const opening = comeback(hand) || look(hand);
-      return [opening, pair(hand), fresh(`question-${hand[1].index}`, LINES.questions[hand[1].index])];
+      return [opening, pair(hand), ...about(hand[2]), fresh(`question-${hand[1].index}`, LINES.questions[hand[1].index])];
     }
 
     // Out of several choices, one that hasn't been used for the longest.
@@ -72,6 +73,10 @@
       const [first, second] = key.split('-').map(index => called({ index }));
       return { about: `${first} and ${second}.`.replace(/^./, letter => letter.toUpperCase()), text: PAIRS[key] };
     }
+
+    // What the visitor picked, if anything. It's kept for the next draw but never stored.
+    let mind = '';
+    const about = ({ index, reversed }) => mind ? [{ about: LINES.minds[mind].lead, text: LINES.minds[mind].lines[index][Number(reversed)] }] : [];
 
     // A card's name in a sentence: "the Fool", "Strength", "the Wheel of Fortune".
     const called = ({ index }) => CARDS[index].name.replace(/^The /, 'the ').replace(/^Wheel/, 'the Wheel');
@@ -216,8 +221,41 @@
         index: deck.splice(Math.floor(Math.random() * deck.length), 1)[0], reversed: Math.random() < .5, turned: false,
       }));
       again.hidden = true;
-      words.replaceChildren(make('p', 'tarot-hint', 'Think of something that’s been on your mind. Then turn them over, in any order.'));
+      words.replaceChildren(make('p', 'tarot-hint', `${hint()} Then turn the cards over, in any order.`), ask());
       spread.replaceChildren(...hand.map((card, place) => lay(card, place, hand)));
+    }
+
+    let today = 0;
+    function hint() {
+      const now = new Date(), hour = now.getHours(), day = now.getDay();
+      today += 1;
+      if (today > 3) return LINES.hints.many;
+      if (hour < 5) return LINES.hints.late;
+      if (hour < 7) return LINES.hints.early;
+      if (day === 1 && hour < 12) return LINES.hints.monday;
+      if (day === 0 && hour > 17) return LINES.hints.sunday;
+      return LINES.hints.usual;
+    }
+
+    // Saying what it's about is up to them. The cards turn over either way.
+    function ask() {
+      const choices = make('div', 'tarot-ask');
+      choices.setAttribute('role', 'group');
+      const label = make('p', '', 'You can say what it’s about, if you like:');
+      label.id = 'tarot-about';
+      choices.setAttribute('aria-labelledby', label.id);
+      const buttons = Object.entries(LINES.minds).map(([kind, { label: text }]) => {
+        const button = make('button', '', text);
+        button.type = 'button';
+        button.setAttribute('aria-pressed', mind === kind);
+        button.addEventListener('click', () => {
+          mind = mind === kind ? '' : kind;
+          for (const other of buttons) other.setAttribute('aria-pressed', other === button && mind === kind);
+        });
+        return button;
+      });
+      choices.append(label, ...buttons);
+      return choices;
     }
 
     function lay(card, place, hand) {
@@ -249,6 +287,7 @@
       button.addEventListener('click', async () => {
         if (card.turned) return;
         card.turned = true;
+        words.querySelector('.tarot-ask')?.remove();
         // Give a slow picture a moment so the card doesn't turn over blank.
         await Promise.race([face.decode().catch(() => {}), new Promise(done => setTimeout(done, 2500))]);
         if (!button.isConnected) return;
@@ -272,8 +311,8 @@
 
     function read(hand) {
       const whole = make('div', 'tarot-together');
-      whole.append(make('p', 'visually-hidden', 'All together:'), ...together(hand).map((said, i) => {
-        const line = askew(make('p', i === 2 ? 'tarot-question' : ''), .9);
+      whole.append(make('p', 'visually-hidden', 'All together:'), ...together(hand).map((said, i, all) => {
+        const line = askew(make('p', i === all.length - 1 ? 'tarot-question' : ''), .9);
         if (said.about) line.append(make('b', '', said.about), ' ');
         line.append(make('span', '', said.text || said));
         line.style.setProperty('--turn', i);
