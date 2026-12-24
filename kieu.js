@@ -8,7 +8,7 @@
     const drinks = document.querySelector('.counter-drinks');
     const che = document.querySelector('.sip-che');
     if (!drinks || !che || typeof HTMLDialogElement !== 'function') return;
-    const { verses: VERSES, openings: OPENINGS } = window.kieuLines;
+    const { verses: VERSES, openings: OPENINGS, sources: SOURCES, about: ABOUT } = window.kieuLines;
 
     const make = (tag, className, text) => {
       const el = document.createElement(tag);
@@ -17,6 +17,26 @@
       return el;
     };
     const vietnamese = el => { el.lang = 'vi'; return el; };
+    // Puts text into a paragraph, with [words](key) as links to the sources and *words* in italics.
+    const written = text => {
+      const p = make('p');
+      text.split(/(\[[^\]]+\]\(\w+\)|\*[^*]+\*)/).forEach(part => {
+        const link = part.match(/^\[(.+)\]\((\w+)\)$/);
+        if (link) {
+          const a = make('a', '', link[1]);
+          a.href = SOURCES[link[2]];
+          a.target = '_blank';
+          a.rel = 'noopener';
+          p.append(a);
+        } else p.append(/^\*.+\*$/.test(part) ? make('cite', '', part.slice(1, -1)) : part);
+      });
+      return p;
+    };
+    const more = (className, label, ...inside) => {
+      const details = make('details', className);
+      details.append(make('summary', '', label), ...inside);
+      return details;
+    };
     // Turns something a little, a different amount every time, so nothing sits quite straight.
     const askew = (el, most) => {
       const lean = (.35 + Math.random() * .65) * most;
@@ -47,7 +67,9 @@
     again.type = 'button';
     const credit = make('p', 'kieu-credit', 'Just for fun. The book is ');
     credit.append(vietnamese(make('cite', '', 'Truyện Kiều')), ', by Nguyễn Du (1765–1820).');
-    dialog.append(close, title, stage, again, credit);
+    const about = more('kieu-about', 'More about bói Kiều', ...ABOUT.map(written));
+    about.addEventListener('toggle', () => { if (about.open) about.scrollIntoView({ block: 'nearest' }); });
+    dialog.append(close, title, stage, again, about, credit);
     document.body.append(dialog);
 
     const seen = [];
@@ -65,6 +87,7 @@
     function closed() {
       stage.className = 'kieu-stage';
       again.hidden = true;
+      about.open = false;
       const book = askew(make('button', 'kieu-book'), 1.4);
       book.type = 'button';
       book.append(make('span', 'kieu-gap'), make('span', 'visually-hidden', 'Open the book'));
@@ -94,7 +117,7 @@
       return book;
     }
 
-    function opened([line, one, two, reading, story]) {
+    function opened([line, one, two, reading, story, why, sources]) {
       stage.className = 'kieu-stage is-open';
       const opening = Math.floor((line - 1) / 20);
       const lines = OPENINGS[opening].split('|');
@@ -127,7 +150,8 @@
       day.append(make('b', '', String(today.getDate())), vietnamese(make('span', '', ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][today.getDay()])));
       const english = make('p', 'kieu-english');
       english.append(make('span', '', one), ' ', make('span', '', two));
-      leaf.append(day, english, make('p', 'kieu-reading', reading), make('p', 'kieu-story', story));
+      leaf.append(day, english, make('p', 'kieu-reading', reading), make('p', 'kieu-story', story),
+        more('kieu-why', 'Why it says that', written(why), written(sources)));
 
       const answer = make('div', 'kieu-answer');
       answer.tabIndex = -1;
