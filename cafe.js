@@ -79,22 +79,28 @@
     say(on ? 'Table lamp on.' : 'Table lamp off.');
   });
 
-  // ——— The tarot cards ———
-  // Press the deck and it asks first. The draw's files load on the first yes, not with the page.
-  const deck = document.querySelector('.deck'), ask = document.querySelector('.deck-ask');
-  if (deck && ask) {
-    const show = open => { ask.hidden = !open; deck.setAttribute('aria-expanded', open); };
-    deck.addEventListener('click', () => { show(ask.hidden); if (!ask.hidden) say('Want a tarot reading?'); });
-    ask.querySelector('.deck-yes').addEventListener('click', () => {
+  // ——— The tarot cards and the little book ———
+  // Press one and it asks first. Its files load on the first yes, not with the page.
+  document.querySelectorAll('.counter-offer').forEach(spot => {
+    const draw = spot.dataset.draw, item = spot.querySelector('button'), offer = spot.querySelector('.offer');
+    const show = open => { offer.hidden = !open; item.setAttribute('aria-expanded', open); };
+    const no = () => { show(false); item.focus(); };
+    item.addEventListener('click', () => { show(offer.hidden); if (!offer.hidden) say(offer.firstChild.textContent); });
+    offer.querySelector('.offer-yes').addEventListener('click', () => {
       show(false);
-      const files = document.querySelector('#in-the-deck');
-      if (files) { document.head.append(files.content.cloneNode(true)); files.remove(); }
-      else deck.dispatchEvent(new Event('tarot:open'));
+      const files = document.querySelector(`#${draw}-files`);
+      if (files) {
+        // Styles first, so nothing flashes up bare.
+        const css = files.content.querySelector('link');
+        files.remove();
+        css.onload = css.onerror = () => document.head.append(document.importNode(files.content, true));
+        document.head.append(css);
+      } else item.dispatchEvent(new Event(`${draw}:open`));
     });
-    ask.querySelector('.deck-no').addEventListener('click', () => { show(false); deck.focus(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ask.hidden) { show(false); deck.focus(); } });
-    document.addEventListener('pointerdown', e => { if (!e.target.closest('.counter-deck')) show(false); });
-  }
+    offer.querySelector('.offer-no').addEventListener('click', no);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !offer.hidden) no(); });
+    document.addEventListener('pointerdown', e => { if (!spot.contains(e.target)) show(false); });
+  });
 
   // ——— Drinks ———
   const drinks = document.querySelector('.counter-drinks .drinks');
@@ -158,14 +164,11 @@
     document.querySelector('.sip-che')?.addEventListener('click', () => {
       take('che', che, drawChe, null,
         { sip: 'A spoonful of chè: pandan jelly and coconut milk.', low: 'A spoonful of chè. Nearly gone.', last: 'The last spoonful of chè.', refill: 'Another glass of chè.' });
-      // Something is hidden behind the glass. Its files load when it's empty, not with the page.
-      const book = document.querySelector('#behind-the-che');
-      if (book && sips.che === full.che) { document.head.append(book.content.cloneNode(true)); book.remove(); }
     });
     drawMatcha(); drawCoffee(); drawChe(); warmUp(); chill();
   }
 
-  // ——— Espresso: pull a shot. The lever comes down, the needle climbs, the cup fills. ———
+  // ——— Espresso: pull a shot. The lever comes down and the cup fills. ———
   const machine = document.querySelector('.counter-espresso .espresso');
   const pullShot = document.querySelector('.pull-shot');
   if (machine && pullShot) {

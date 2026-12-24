@@ -1,13 +1,12 @@
-// The book behind the chè. cafe.js loads this file, its words (kieu-lines.js) and kieu.css when someone
-// finishes the glass. It's bói Kiều: ask a question, open Truyện Kiều anywhere, and read where you land.
+// The little red book on the counter. cafe.js loads this file, its words (kieu-lines.js) and kieu.css when
+// someone says yes to it. It's bói Kiều: ask a question, open Truyện Kiều anywhere, and read where you land.
 (() => {
   // Whichever script arrives second starts things off.
   if (window.kieuLines) begin(); else addEventListener('kieu:lines', begin, { once: true });
 
   function begin() {
-    const drinks = document.querySelector('.counter-drinks');
-    const che = document.querySelector('.sip-che');
-    if (!drinks || !che || typeof HTMLDialogElement !== 'function') return;
+    const small = document.querySelector('.little-book');
+    if (!small || typeof HTMLDialogElement !== 'function') return;
     const { verses: VERSES, openings: OPENINGS, sources: SOURCES, about: ABOUT } = window.kieuLines;
 
     const make = (tag, className, text) => {
@@ -43,17 +42,6 @@
       el.style.setProperty('--lean', `${(Math.random() < .5 ? -lean : lean).toFixed(2)}deg`);
       return el;
     };
-
-    // ——— The book on the counter ———
-    // The picture sits behind the glass and the button in front, so nothing covers the place you press.
-    const find = make('button', 'kieu-find');
-    find.type = 'button';
-    find.append(make('span', 'visually-hidden', 'Pick up the book behind the chè'));
-    const small = make('span', 'kieu-small');
-    small.setAttribute('aria-hidden', 'true');
-    che.after(find, small);
-    const status = document.querySelector('#cafe-status');
-    setTimeout(() => { if (status) status.textContent = 'The glass is empty. There’s a small book behind it.'; }, 1200);
 
     // ——— The reading ———
     const dialog = make('dialog', 'kieu');
@@ -166,19 +154,21 @@
     // The café table itself comes along, with whatever light is on it, and goes back when the book is put away.
     const table = document.querySelector('.cafe-table');
     const home = table && document.createComment('table');
-    find.addEventListener('click', () => {
+    const open = () => {
       if (table) { table.before(home); dialog.prepend(table); }
       document.body.classList.add('dialog-open');
       const book = closed();
       dialog.showModal();
       book.focus({ preventScroll: true });
-    });
+    };
+    small.addEventListener('kieu:open', open);
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
       document.body.classList.remove('dialog-open');
       if (table) home.replaceWith(table);
-      find.focus({ preventScroll: true });
+      small.focus({ preventScroll: true });
     });
+    open();
   }
 })();

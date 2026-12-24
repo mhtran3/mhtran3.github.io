@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-24T20:58:10+00:00",
+  "generated_at_utc": "2026-12-24T21:48:44+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
-  "local_references_checked": 190,
+  "local_references_checked": 191,
   "file_sizes": {
     "homepage_js": {
       "files": [
@@ -10,7 +10,7 @@
         "lighting.js",
         "cafe.js"
       ],
-      "bytes": 45045,
+      "bytes": 45042,
       "budget_bytes": 45056
     },
     "stylesheets": {
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 73155,
+      "bytes": 73513,
       "budget_bytes": 73728
     },
     "tarot_code": {
@@ -80,7 +80,7 @@
         "kieu-lines.js",
         "kieu.css"
       ],
-      "bytes": 90336,
+      "bytes": 88244,
       "budget_bytes": 98304
     },
     "cafe_table": {
@@ -130,12 +130,13 @@
         "assets/counter/espresso-group.webp",
         "assets/counter/espresso-lever.webp",
         "assets/counter/espresso-tray.webp",
+        "assets/counter/little-book.webp",
         "assets/counter/matcha-straw.webp",
         "assets/counter/matcha.webp",
         "assets/counter/table-lamp.webp",
         "assets/counter/till.webp"
       ],
-      "bytes": 89072,
+      "bytes": 84506,
       "budget_bytes": 114688
     },
     "paper_texture": {
