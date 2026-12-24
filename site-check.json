@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T03:59:00+00:00",
+  "generated_at_utc": "2026-12-24T07:09:16+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 176,
@@ -89,7 +89,7 @@
         "kieu-lines.js",
         "kieu.css"
       ],
-      "bytes": 76440,
+      "bytes": 80141,
       "budget_bytes": 90112
     },
     "cafe_table": {

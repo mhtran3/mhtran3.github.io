@@ -66,8 +66,8 @@
     const again = make('button', 'kieu-again', 'Ask something else');
     again.type = 'button';
     const credit = make('p', 'kieu-credit', 'Just for fun. The book is ');
-    credit.append(vietnamese(make('cite', '', 'Truyện Kiều')), ', by Nguyễn Du (1765–1820).');
-    const about = more('kieu-about', 'More about bói Kiều', ...ABOUT.map(written));
+    credit.append(vietnamese(make('cite', '', 'Truyện Kiều')), ' (The Tale of Kiều), by Nguyễn Du (1765–1820).');
+    const about = more('kieu-about', 'About this custom', ...ABOUT.map(written));
     about.addEventListener('toggle', () => { if (about.open) about.scrollIntoView({ block: 'nearest' }); });
     dialog.append(close, title, stage, again, about, credit);
     document.body.append(dialog);
@@ -109,10 +109,8 @@
         setTimeout(() => { if (book.isConnected && dialog.open) opened(verse); }, still ? 0 : 380);
       });
       const note = askew(make('div', 'kieu-note'), 1.1);
-      const greeting = make('p', '', 'Some people greet it first: ');
-      greeting.append(vietnamese(make('i', '', 'Lạy vua Từ Hải, lạy vãi Giác Duyên, lạy tiên Thúy Kiều.')), ' That’s a rebel king, a nun and Kiều herself.');
-      note.append(make('p', '', 'Tell the book your name and what you want to know. Not out loud. Then open it anywhere.'),
-        greeting, make('p', '', 'Whatever you land on is about you. Never mind the plot.'));
+      note.append(written('This is *The Tale of Kiều*, a long poem that people in Vietnam open at random when they want advice.'),
+        make('p', '', 'Think of a question, then open the book anywhere. You’ll get two lines from the poem, in Vietnamese and in English, and what they could mean for your question.'));
       stage.replaceChildren(book, note);
       return book;
     }
@@ -147,10 +145,10 @@
       const day = make('p', 'kieu-day');
       day.setAttribute('aria-hidden', 'true');
       day.dataset.day = today.getDay();
-      day.append(make('b', '', String(today.getDate())), vietnamese(make('span', '', ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'][today.getDay()])));
+      day.append(make('b', '', String(today.getDate())), make('span', '', today.toLocaleDateString('en-US', { weekday: 'long' })));
       const english = make('p', 'kieu-english');
       english.append(make('span', '', one), ' ', make('span', '', two));
-      leaf.append(day, english, make('p', 'kieu-reading', reading), make('p', 'kieu-story', story),
+      leaf.append(day, english, make('p', 'kieu-story', story), make('p', 'kieu-reading', reading),
         more('kieu-why', 'Why it says that', written(why), written(sources)));
 
       const answer = make('div', 'kieu-answer');
