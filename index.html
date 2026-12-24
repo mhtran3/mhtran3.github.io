@@ -21,11 +21,11 @@
   <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="home.css?v=33f11b98">
-  <link rel="stylesheet" href="gallery.css?v=2b44e9e4">
-  <link rel="stylesheet" href="cafe.css?v=05674fd5">
+  <link rel="stylesheet" href="gallery.css?v=2f32d886">
+  <link rel="stylesheet" href="cafe.css?v=1936e384">
   <script src="home.js?v=d38deca7" defer></script>
   <script src="lighting.js?v=d10f49cf" defer></script>
-  <script src="cafe.js?v=84a3aab4" defer></script>
+  <script src="cafe.js?v=c103210d" defer></script>
 </head>
 <body class="cafe-interior" data-light="day">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -383,7 +383,7 @@
             <ellipse class="shot-crema" cx="174" cy="168.5" rx="8.8" ry="1.6" fill="#b57a45" opacity="0"/>
             <circle class="ready-light" cx="147" cy="65" r="3" fill="#ffb24d"/>
           </svg>
-          <button type="button" class="pull-shot"><span class="visually-hidden">Pull a shot of espresso</span></button>
+          <button type="button" class="pull-shot" data-price="3.00"><span class="visually-hidden">Pull a shot of espresso</span></button>
         </div>
         <div class="counter-drinks">
           <svg class="drinks" viewBox="0 0 430 210" aria-hidden="true">
@@ -460,9 +460,9 @@
               <path d="M299 92A31 5.6 0 0 0 361 92" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.4"/>
             </g>
           </svg>
-          <button type="button" class="sip sip-matcha"><span class="visually-hidden">Sip the iced matcha latte</span></button>
-          <button type="button" class="sip sip-coffee"><span class="visually-hidden">Sip the egg coffee</span></button>
-          <button type="button" class="sip sip-che"><span class="visually-hidden">Take a spoonful of chè</span></button>
+          <button type="button" class="sip sip-matcha" data-price="5.50"><span class="visually-hidden">Sip the iced matcha latte</span></button>
+          <button type="button" class="sip sip-coffee" data-price="5.00"><span class="visually-hidden">Sip the egg coffee</span></button>
+          <button type="button" class="sip sip-che" data-price="4.50"><span class="visually-hidden">Take a spoonful of chè</span></button>
         </div>
         <div class="counter-offer counter-deck" data-draw="tarot">
           <button type="button" class="deck" aria-expanded="false" aria-controls="deck-offer"><img src="assets/counter/card-stack.webp" alt="" width="246" height="166"><span class="visually-hidden">Tarot cards</span></button>
@@ -472,7 +472,9 @@
           <button type="button" class="little-book" aria-expanded="false" aria-controls="book-offer"><img src="assets/counter/little-book.webp" alt="" width="100" height="144"><span class="visually-hidden">A small red book, The Tale of Kiều</span></button>
           <div class="offer" id="book-offer" hidden><p>Want to ask <cite>The Tale of Kiều</cite> a question?</p><button type="button" class="offer-yes">Yes</button><button type="button" class="offer-no">No thanks</button></div>
         </div>
-        <img class="counter-till" loading="lazy" src="assets/counter/till.webp" alt="" width="314" height="292">
+        <!-- The tab. Prices are the data-price on each drink's button, in dollars. The till shows the total; a note on the wall does where the till doesn't fit. -->
+        <span class="counter-till" aria-hidden="true"><img loading="lazy" src="assets/counter/till.webp" alt="" width="314" height="292"><span class="bill">0.00</span></span>
+        <p class="counter-tab" hidden>Your tab: $<span class="bill">0.00</span></p>
         <span class="counter-ledge" aria-hidden="true"></span>
       </div>
       <span class="counter-light" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span></span></span>

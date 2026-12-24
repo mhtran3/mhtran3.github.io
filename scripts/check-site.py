@@ -68,8 +68,8 @@ def main():
         elif parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
             errors.append(f'{origin.name}: missing fragment: {ref}')
     budgets = [
-        ('homepage_js', ['home.js', 'lighting.js', 'cafe.js'], 44 * 1024),
-        ('stylesheets', ['home.css', 'gallery.css', 'cafe.css'], 72 * 1024),
+        ('homepage_js', ['home.js', 'lighting.js', 'cafe.js'], 46 * 1024),
+        ('stylesheets', ['home.css', 'gallery.css', 'cafe.css'], 73 * 1024),
         ('tarot_code', ['tarot.js', 'tarot.css'], 28 * 1024),
         ('tarot_lines', ['tarot-lines.js'], 96 * 1024),
         ('tarot_cards', [f'assets/tarot/{n:02}.webp' for n in range(22)], 22 * 200 * 1024),

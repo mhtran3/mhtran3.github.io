@@ -102,6 +102,16 @@
     document.addEventListener('pointerdown', e => { if (!spot.contains(e.target)) show(false); });
   });
 
+  // ——— The tab ———
+  // A drink goes on it at the first sip, at each refill, and for each shot of espresso.
+  let bill = 0;
+  const charge = button => {
+    bill += Number(button.dataset.price);
+    document.querySelectorAll('.bill').forEach(el => { el.textContent = bill.toFixed(2); });
+    document.querySelector('.counter-tab').hidden = false;
+    return ` Your tab is $${bill.toFixed(2)}.`;
+  };
+
   // ——— Drinks ———
   const drinks = document.querySelector('.counter-drinks .drinks');
   if (drinks) {
@@ -112,6 +122,7 @@
     const cubes = [...drinks.querySelectorAll('.che .jelly rect, .che .rubies rect')].reverse();
     const sips = { matcha: 0, coffee: 0, che: 0 };
     const full = { matcha: 5, coffee: 3, che: 4 };
+    const started = {}; // the first glass of each is charged at its first sip
 
     function bob(el) {
       if (still()) return;
@@ -149,10 +160,13 @@
       sweating = setTimeout(() => { sweat.style.opacity = .8; }, 3 * 60e3);
     }
     function take(name, el, draw, refresh, lines) {
-      if (sips[name] >= full[name]) { sips[name] = 0; draw(); refresh?.(); say(lines.refill); return; }
+      const button = document.querySelector(`.sip-${name}`);
+      if (sips[name] >= full[name]) { sips[name] = 0; draw(); refresh?.(); say(lines.refill + charge(button)); return; }
+      const cost = started[name] ? '' : charge(button);
+      started[name] = true;
       sips[name]++; draw(); bob(el);
       const left = full[name] - sips[name];
-      say(left === 0 ? lines.last : left <= 1 ? lines.low : lines.sip);
+      say((left === 0 ? lines.last : left <= 1 ? lines.low : lines.sip) + cost);
     }
     document.querySelector('.sip-matcha')?.addEventListener('click', () => take('matcha', matcha, drawMatcha, chill,
       { sip: 'A sip of iced matcha latte.', low: 'A sip of matcha. Not much left.', last: 'The last sip of matcha. Just ice left.', refill: 'A fresh iced matcha latte.' }));
@@ -176,12 +190,13 @@
     pullShot.addEventListener('click', () => {
       if (busy) return;
       busy = true;
+      const cost = charge(pullShot);
       // A fresh cup each time: empty it instantly, then pull.
       machine.classList.add('reset'); machine.classList.remove('pulled'); void machine.getBoundingClientRect();
       machine.classList.remove('reset');
       requestAnimationFrame(() => {
         machine.classList.add('pulling');
-        say('Pulling a shot of espresso.');
+        say('Pulling a shot of espresso.' + cost);
         setTimeout(() => {
           machine.classList.remove('pulling'); machine.classList.add('pulled');
           say('A shot of espresso, with crema.');

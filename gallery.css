@@ -89,8 +89,8 @@ body{
 .welcome-links a{ padding-block: 7px; }
 .eyebrow{ letter-spacing: normal; text-transform: none; font-weight: 400; }
 
-.lamp-glow{ position: absolute; inset: -60px -110px -5px; background: radial-gradient(ellipse at 50% 48%, #f6bd6e85, #d8974933 40%, transparent 70%); opacity: var(--lamp-light); transition: opacity 1.6s ease; }
-.lamp-bulb{ position: absolute; z-index: 1; top: 40%; left: 16%; width: 68%; height: 8%; border-radius: 50%; background: #ffe7a8; box-shadow: 0 8px 25px #ffd18c77; opacity: var(--lamp-light); transition: opacity 1.6s ease; }
+.lamp-glow{ position: absolute; inset: -48% -95% -6%; background: radial-gradient(ellipse at 50% 48%, #f6bd6e85, #d8974933 40%, transparent 70%); opacity: var(--table-lamp); transition: opacity .3s ease; }
+.lamp-bulb{ position: absolute; z-index: 1; top: 40%; left: 16%; width: 68%; height: 8%; border-radius: 50%; background: #ffe7a8; box-shadow: 0 8px 25px #ffd18c77; opacity: var(--table-lamp); transition: opacity .3s ease; }
 
 .site-footer{ align-items: center; flex-wrap: wrap; }
 .dialog-content{ background: var(--paper); }
@@ -176,7 +176,6 @@ video:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
 .seal-source figcaption{ font-size: 13px; color: var(--muted); margin-top: 10px; }
 .jacket-photo{ margin: 24px 0; }
 .jacket-photo img{ margin: 0; }
-.story .apparel-art, .dialog-content .apparel-art{ max-height: 540px; width: 100%; background: transparent; }
 @media (max-width:640px){
   .comparison-detail{ grid-template-columns: 1fr; }
 }
