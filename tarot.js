@@ -59,7 +59,7 @@
       const lines = [{ about: `${called(here)} and ${called(snag)}.`, text: fresh(`together-${stage}-${kind}`, LINES.together[stage][kind]) }];
       if (mind) lines.push({ about: LINES.minds[mind].lead, text: fresh(`topic-${kind}`, LINES.minds[mind].lines[kind]) });
       lines.push({ about: `${called(advice)}.`, text: after });
-      if (ask) lines.push({ text: ask, asks: true });
+      if (ask) lines.push({ text: ask });
       const before = memory.hands.at(-1) || [];
       const back = hand.findIndex((card, place) => before[place]?.[0] === card.index);
       if (back >= 0) lines.unshift(capital(LINES.again[back].replace('{card}', called(hand[back]))));
@@ -212,7 +212,7 @@
     function read(hand) {
       const whole = make('div', 'tarot-together');
       whole.append(make('p', 'visually-hidden', 'All together:'), ...together(hand, hand.plan).map((said, i) => {
-        const line = askew(make('p', said.asks ? 'tarot-question' : ''), .9);
+        const line = askew(make('p'), .9);
         if (said.about) line.append(make('b', '', said.about), ' ');
         line.append(make('span', '', said.text || said));
         line.style.setProperty('--turn', i);

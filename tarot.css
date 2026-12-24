@@ -82,7 +82,6 @@
 .tarot-line { animation: tarot-in .3s .5s ease backwards; }
 .tarot-together { margin-top: 1.1em; padding-top: .9em; animation: tarot-in .3s 1.3s ease backwards; }
 .tarot-together p { animation: tarot-in .3s calc(1.5s + var(--turn) * 1s) ease backwards; }
-.tarot-words .tarot-question { margin-bottom: 0; font-weight: 600; }
 .tarot-again[hidden] { display: block; visibility: hidden; }
 .tarot-credit { margin: 18px 0 0; font-size: 13px; text-align: center; text-wrap: balance; }
 
@@ -103,9 +102,8 @@
 .tarot .tarot-paper::before { background: url('assets/paper-do.svg') 0 0 / 384px, #d3dfc6; }
 .tarot .tarot-paper::after { background: url('assets/coffee-ring.svg') right -72px bottom -78px / 150px no-repeat; opacity: .5; }
 .tarot .tarot-words { padding-bottom: 62px; font: 450 17.5px/1.48 var(--sans); }
-/* Pencil: a rule ruled by hand, and a line under the question. */
+/* Pencil: a rule ruled by hand. */
 .tarot .tarot-together { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5C60 2 118 6 190 3.6S330 6 397 2.5' fill='none' stroke='%23473526' stroke-width='1.3' opacity='.7'/%3E%3C/svg%3E") 0 0 / 100% 8px no-repeat; }
-.tarot .tarot-question span { padding-bottom: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 9' preserveAspectRatio='none'%3E%3Cpath d='M2 4.500C40 2 92 5 140 3S250 5 297 2.500M297 2.500C220 7 130 5 36 8' fill='none' stroke='%232c5236' stroke-width='1.8'/%3E%3C/svg%3E") 0 100% / 100% 8px no-repeat; }
 
 @media (max-width: 640px) {
   .tarot-words { min-height: 19em; padding-inline: 18px; }
