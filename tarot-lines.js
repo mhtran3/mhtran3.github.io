@@ -1197,7 +1197,7 @@ window.tarotLines = {
     },
     somebody: {
       label: 'somebody',
-      lead: 'As for them,',
+      lead: 'Since it’s about somebody,',
       lines: {
         unsaid: [
           'Tell them in person if you can, somewhere you can both sit down.',
