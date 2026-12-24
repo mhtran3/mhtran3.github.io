@@ -235,8 +235,8 @@
       dialog.showModal();
       start();
     });
+    // Only Close or Esc puts the cards away: a click that misses a card shouldn't end the reading.
     close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
       document.body.classList.remove('dialog-open');
       if (table) home.replaceWith(table);
