@@ -101,7 +101,7 @@
   if (drinks) {
     const q = s => drinks.querySelector(s);
     const matcha = q('.matcha'), level = q('.matcha-level'), ice = q('.ice'), sweat = q('.condensation');
-    const coffee = q('.coffee'), foam = q('.foam'), dome = q('.foam-dome'), dust = q('.foam-top');
+    const coffee = q('.coffee'), foam = q('.foam'), dome = q('.foam-dome');
     const che = q('.che'), cheLevel = q('.che-level');
     const cubes = [...drinks.querySelectorAll('.che .jelly rect, .che .rubies rect')].reverse();
     const sips = { matcha: 0, coffee: 0, che: 0 };
@@ -120,7 +120,7 @@
     function drawCoffee() {
       // The whipped egg goes first, then the dark coffee under it, then an empty cup.
       const t = sips.coffee / full.coffee;
-      dome.style.opacity = dust.style.opacity = t > 0 ? 0 : 1;
+      dome.style.opacity = t > 0 ? 0 : 1;
       foam.style.fill = t >= 1 ? '#e7e0d1' : t > .5 ? '#6e4429' : t > 0 ? '#c9984f' : '';
       foam.style.transform = `translateY(${t * 2}px) scale(${1 - t * .14})`;
       coffee.classList.toggle('empty', t >= 1);

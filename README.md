@@ -28,7 +28,7 @@ It's plain HTML, CSS and JavaScript with no build step. To preview it, serve the
 
 ## Credits
 
-- Fonts: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, and [Fraunces](https://fraunces.undercase.xyz/) by Phaedra Charles and Flavia Zimbardi, both under the SIL Open Font License (see `assets/fonts/`).
+- Font: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, under the SIL Open Font License (see `assets/fonts/`).
 - Class of 2023 jacket photo: Denise Applewhite, Princeton University Office of Communications.
 - The game footage uses third-party sprites and environment art. The hotpot illustration depicts characters from Zenless Zone Zero.
 - The poem in `kieu-lines.js` is *Truyện Kiều* by Nguyễn Du (1765–1820), which is in the public domain.

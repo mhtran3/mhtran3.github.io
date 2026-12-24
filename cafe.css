@@ -32,7 +32,7 @@
 /* Eye candy off: the café keeps its colour for the time of day, but the patches of sun, the rim light
    and the glow go, along with the motion. */
 body.still { --bloom: 0 !important; --rim: 0 !important; }
-.still :is(.pp-surface .sky-room, .ct-light) { display: none; }
+.still :is(.pp-surface .sky-room, .counter-light .sky-room, .ct-light) { display: none; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Usable page width without the scrollbar, for full-bleed walls and counters. */
 .portfolio-canvas { container-type: inline-size; overflow-x: clip; }
@@ -137,7 +137,7 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
     inset calc(var(--rim-x) * 26px) calc(var(--rim-y) * 26px) 26px -10px color-mix(in srgb, var(--rim-color) calc(var(--rim) * 75%), transparent); }
 .pp-surface .pool { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 66% at 50% 44%, #f3d7a6, transparent 74%); opacity: var(--pool); transition: opacity .6s ease; }
 /* Off screen, a paper's light is switched off (home.js) so only visible papers carry moving light. */
-.pp.is-away .sky-pane { display: none; }
+.is-away .sky-pane { display: none; }
 /* While a story is open the room is covered, so its moving light, branches and steam hold still. */
 body.sway-rest .fleck { animation: none; }
 body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state: paused; }
@@ -209,7 +209,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 :is(.pp--note, .pp--card, .pp--slip) h3 { font-size: clamp(21px, 1.9vw, 24px); }
 .pp--slip .meta { margin-bottom: 0; }
 .pp p { margin: 0 0 12px; font-size: 16px; line-height: 1.62; text-wrap: pretty; }
-.pp .pp-dek { font: 500 19px/1.36 var(--reflection); font-optical-sizing: auto; }
+.pp .pp-dek { font: 500 19px/1.36 var(--sans); font-optical-sizing: auto; }
 .pp-roles { margin-top: 16px !important; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
 .pp .pp-more { margin: 14px 0 0; font-size: 15px; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .pp--feature .compare { margin-bottom: clamp(22px, 3vw, 34px); padding-inline: clamp(0px, 4vw, 56px); }
@@ -293,7 +293,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 /* A note taped to the wall beside the lamp, with a hello for the time of day (home.js). It takes
    the room's paper light, so it dims and cools at night like the work on the table. */
 .cafe-interior .welcome > .wall-note { position: absolute; z-index: 2; bottom: 52px; right: 158px; margin: 0; padding: 8px 15px 9px;
-  font: 500 16px/1.35 var(--reflection); font-optical-sizing: auto; color: #2b2219; text-shadow: none; white-space: nowrap;
+  font: 500 16px/1.35 var(--sans); font-optical-sizing: auto; color: #2b2219; text-shadow: none; white-space: nowrap;
   background: var(--paper-lit); rotate: -2.5deg;
   box-shadow: calc(var(--shadow-x) * .3) calc(var(--shadow-y) * .3) 4px color-mix(in srgb, var(--shadow-ink) 30%, transparent); }
 .wall-note::before { content: ''; position: absolute; top: -8px; left: 50%; width: 40px; height: 14px; translate: -50% 0; rotate: 4deg;
@@ -388,7 +388,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 
 
 /* ——— The counter ———
-   Where you order and pick up: a stone top seen slightly from above, with the table lamp, espresso
+   Where you order and pick up: a wooden top seen slightly from above, with the table lamp, espresso
    machine, room for the dog, drinks and the till, and a tiled front that carries the menu. */
 .cafe-interior .contact.counter { margin-top: 64px; padding-top: 84px; position: relative; isolation: isolate; }
 .counter::before {
@@ -404,11 +404,19 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .counter { --stand: 34px; }
 .counter-top { position: relative; height: 230px; }
 .counter-ledge {
-  /* The top runs the width of the café: its surface, then its front edge. */
+  /* The top runs the width of the café, in the same wood as the table: its surface, then its front edge. */
   position: absolute; z-index: 1; bottom: 0; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2); height: 62px;
-  background: linear-gradient(#0003, transparent 9px 43px, #fff6 43px 45px, #0002 45px, #0000004d), url('assets/plaster.svg') 0 0 / 220px 220px;
-  background-color: color-mix(in oklab, #e6dbc6, #4c4c5c calc(var(--dark) * 62%)); background-blend-mode: normal, multiply;
+  background: linear-gradient(#0007, transparent 12px 42px, #ffe2b04d 42px 44px, #0006 44px, #000a), url('assets/table-grain.webp') 30% 46% / max(1100px, 100%) auto;
+  background-color: color-mix(in oklab, #bb824c, #3b435e calc(var(--dark) * 66%));
 }
+/* The leaf light from the table carries on over the wall, the counter and everything standing on it. One
+   layer multiplies them all: the shade first, then the same moving patches of sun as the papers. After
+   dark the shade turns to blue room light, and the table lamp keeps a warm pool. */
+.counter-light { position: absolute; z-index: 4; inset: 14px calc((100% - 100cqw) / 2) 26px; pointer-events: none; clip-path: inset(0); mix-blend-mode: multiply;
+  background: color-mix(in oklab, #988880, #a6aecb calc(var(--dark) * 100%)); }
+.counter-light .sky-room { --edge: #f2b567; --hot: #fffaf0; opacity: min(1, var(--dapple) * 1.18); }
+.counter-light::after { content: ''; position: absolute; left: calc((100% - var(--page, 1320px)) / 2 - 330px); top: -60px; width: 760px; height: 560px; opacity: calc(var(--table-lamp) * var(--dark));
+  background: radial-gradient(closest-side, #ffe3b4, #ffc98299 40%, transparent); }
 /* Room for my dog behind the counter, once I've drawn him. */
 .counter-dog { position: absolute; z-index: 0; left: 34%; bottom: 60px; width: 190px; height: 170px; }
 .counter-dog img { position: absolute; inset: auto 0 0; width: 100%; height: auto; display: none; }
@@ -418,7 +426,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   position: absolute; z-index: 2; left: 0; bottom: var(--stand); width: 60px; height: 94px;
   padding: 0; border: 0; background: none; cursor: pointer;
 }
-.counter .table-lamp img { position: relative; width: 100%; height: auto; }
+.counter .table-lamp img { position: absolute; left: 5.5%; bottom: 0; width: 88.3%; height: auto; }
 .counter .table-lamp:focus-visible { outline: 3px solid #fff3e2; outline-offset: 4px; }
 .cafe-interior .lamp-glow { inset: -70px -90px -10px; opacity: var(--table-lamp); transition: opacity .3s ease; }
 .cafe-interior .lamp-bulb { opacity: var(--table-lamp); transition: opacity .25s ease; }
@@ -427,12 +435,12 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .counter-drinks { position: absolute; z-index: 2; right: 208px; bottom: var(--stand); width: 340px; }
 .counter-till { position: absolute; z-index: 2; right: 0; bottom: 30px; width: 164px; filter: drop-shadow(0 5px 4px #0d090666); }
 /* The tarot deck, and the question it asks. */
-.counter-deck { position: absolute; z-index: 3; left: calc(8% + 226px); bottom: 27px; width: 112px; }
-.deck { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 4px 3px #0d090659); transition: translate .2s ease; }
+.counter-deck { position: absolute; left: calc(8% + 226px); bottom: 27px; width: 112px; }
+.deck { position: relative; z-index: 3; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 4px 3px #0d090659); transition: translate .2s ease; }
 .deck img { display: block; width: 100%; height: auto; }
 .deck:hover { translate: 0 -3px; }
 .deck:focus-visible { outline: 3px solid #261d14; outline-offset: 4px; box-shadow: 0 0 0 8px #fff3e2; }
-.deck-ask { position: absolute; z-index: 5; left: -16px; bottom: calc(100% + 16px); width: 212px; padding: 14px 16px 15px; border-radius: 14px; color: #261d14; background: #fbf3e2; box-shadow: 0 6px 18px #0d090666; }
+.deck-ask { position: absolute; z-index: 6; left: -16px; bottom: calc(100% + 16px); width: 212px; padding: 14px 16px 15px; border-radius: 14px; color: #261d14; background: #fbf3e2; box-shadow: 0 6px 18px #0d090666; }
 .deck-ask::after { content: ''; position: absolute; left: 34px; top: 100%; border: solid transparent; border-width: 13px 15px 0 3px; border-top-color: #fbf3e2; }
 .deck-ask p { margin: 0 0 10px; font-size: 16px; font-weight: 500; line-height: 1.3; }
 .deck-ask button { min-height: 38px; padding: 6px 15px; border: 1px solid #261d14; border-radius: 8px; font: 500 15px/1.2 var(--sans); color: #261d14; background: none; cursor: pointer; }
@@ -454,7 +462,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .drinks :is(.matcha, .coffee, .che) { transform-box: fill-box; transform-origin: 50% 100%; }
 .drinks .sipping { animation: drink-sip .5s ease; }
 @keyframes drink-sip { 40% { transform: translateY(-3px) rotate(-1.2deg); } }
-.drinks :is(.ice, .condensation, .foam-dome, .foam-top, .jelly rect, .rubies rect, .crushed-ice) { transition: opacity .6s ease; }
+.drinks :is(.ice, .condensation, .foam-dome, .jelly rect, .rubies rect) { transition: opacity .6s ease; }
 .drinks .foam { transition: fill .6s ease, transform .6s ease; transform-box: fill-box; transform-origin: 50% 50%; }
 .drinks .steam path { animation: steam 3.6s ease-in-out infinite; transform-box: fill-box; }
 .drinks .steam path + path { animation-delay: -1.7s; }
@@ -478,15 +486,15 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 /* The front: glazed tile down to a brass foot rail, with the menu mounted on it. */
 .counter-front { --ink: #261d14; --muted: #392d20; position: relative; max-width: 1000px; margin-inline: auto; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px); padding: 44px 0 112px; }
 .counter-front::before, .counter-front::after { content: ''; position: absolute; z-index: -1; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2); }
-.counter-front::before { inset-block: 0 26px; background: linear-gradient(#0009, transparent 26px), url('assets/counter-tile.svg') 50% 0; background-color: color-mix(in oklab, #744a37, #1f1c2b calc(var(--dark) * 52%)); }
+.counter-front::before { inset-block: 0 26px; background: linear-gradient(#0009, transparent 26px), url('assets/counter-tile.svg') 50% 0, url('assets/plaster.svg') 60px 40px / 520px 520px; background-blend-mode: normal, normal, multiply; background-color: color-mix(in oklab, #96603f, #1f1c2b calc(var(--dark) * 52%)); }
 /* The rail, and the dark recess behind it for your toes. */
 .counter-front::after { bottom: 0; height: 62px; background: linear-gradient(transparent 6px, #7d6039 6px, #f0d9a6 9px, #a98650 12px, #5e4627 15px, #0006 15px, transparent 24px 36px, #15100c 36px); }
-.panel { position: relative; padding: clamp(28px, 3vw, 40px) clamp(22px, 3vw, 40px); background: color-mix(in oklab, var(--paper-lit) 55%, var(--paper-shade)); border-radius: 2px;
-  box-shadow: calc(var(--shadow-x) * .4) 7px 16px color-mix(in srgb, var(--shadow-ink) 42%, transparent), 0 1px 2px #0d090666; }
-/* After dark, warm light falls down the panels from under the top. */
-.panel::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#ffcf8a, #ffcf8a59 55%, #ffcf8a1f); opacity: calc(var(--dark) * .72);
-  box-shadow: inset 0 10px 12px -10px #0006; }
-.panel > * { position: relative; z-index: 1; }
+/* The panels are printed on the same paper as the work above, and the same light crosses them. */
+.panel { position: relative; z-index: 5; --clip: inset(0); padding: clamp(28px, 3vw, 40px) clamp(22px, 3vw, 40px);
+  box-shadow: calc(var(--shadow-x) * .6) 9px 18px color-mix(in srgb, var(--shadow-ink) 62%, transparent), 0 1px 2px #0d0906b3; }
+.panel > .pp-surface { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.panel--links .pp-grain { background-position: 137px 211px; }
+.panel > :not(.pp-surface) { position: relative; z-index: 1; }
 .panel h2 { margin: 0 0 16px; font: 500 clamp(40px, 4.6vw, 56px)/1 var(--display); letter-spacing: -.022em; }
 .panel p { max-width: 38ch; margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: var(--muted); }
 .panel-mail { font-size: clamp(16px, 1.7vw, 20px); font-weight: 500; text-underline-offset: .22em; overflow-wrap: anywhere; }
@@ -608,7 +616,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .lighting-control .eye-candy { display: none; }
 }
 @media (prefers-contrast: more), (forced-colors: active), print {
-  .ct-sun, .ct-light, .ct-pool, .pp .sky-pane, .pp-grain, .pp-skin, .pp-cast, .pp-back, .pp-lift, .canopy, .lamp-pool, .lamp-shadow, .downlight, .lighting-control .eye-candy { display: none; }
+  .ct-sun, .ct-light, .ct-pool, .counter-light, .sky-pane, .pp-grain, .pp-skin, .pp-cast, .pp-back, .pp-lift, .canopy, .lamp-pool, .lamp-shadow, .downlight, .lighting-control .eye-candy { display: none; }
 }
 @media (prefers-contrast: more) {
   .cafe-interior .welcome { --wall-ink: #fff8eb; --wall-muted: #fff1dc; --wall-line: #a88f72; text-shadow: none; }

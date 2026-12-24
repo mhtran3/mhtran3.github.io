@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-24T07:55:37+00:00",
+  "generated_at_utc": "2026-12-24T20:54:10+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
-  "local_references_checked": 183,
+  "local_references_checked": 190,
   "file_sizes": {
     "homepage_js": {
       "files": [
@@ -10,7 +10,7 @@
         "lighting.js",
         "cafe.js"
       ],
-      "bytes": 44737,
+      "bytes": 44849,
       "budget_bytes": 45056
     },
     "stylesheets": {
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 72793,
+      "bytes": 72371,
       "budget_bytes": 73728
     },
     "tarot_code": {
@@ -74,15 +74,6 @@
       "bytes": 119792,
       "budget_bytes": 131072
     },
-    "reflection_fonts": {
-      "files": [
-        "assets/fonts/fraunces/fraunces-medium-latin.woff2",
-        "assets/fonts/fraunces/fraunces-medium-latin-ext.woff2",
-        "assets/fonts/fraunces/fraunces-medium-vietnamese.woff2"
-      ],
-      "bytes": 76812,
-      "budget_bytes": 81920
-    },
     "kieu_code": {
       "files": [
         "kieu.js",
@@ -123,11 +114,29 @@
     "cafe_fixtures": {
       "files": [
         "assets/trombone-lamp.svg",
-        "assets/plaster.svg",
-        "assets/cafe-lamp.svg"
+        "assets/plaster.svg"
       ],
-      "bytes": 19850,
+      "bytes": 19284,
       "budget_bytes": 24576
+    },
+    "counter_paintings": {
+      "files": [
+        "assets/counter/card-stack.webp",
+        "assets/counter/che-spoon.webp",
+        "assets/counter/che.webp",
+        "assets/counter/egg-coffee.webp",
+        "assets/counter/egg-foam.webp",
+        "assets/counter/espresso-body.webp",
+        "assets/counter/espresso-group.webp",
+        "assets/counter/espresso-lever.webp",
+        "assets/counter/espresso-tray.webp",
+        "assets/counter/matcha-straw.webp",
+        "assets/counter/matcha.webp",
+        "assets/counter/table-lamp.webp",
+        "assets/counter/till.webp"
+      ],
+      "bytes": 89072,
+      "budget_bytes": 114688
     },
     "paper_texture": {
       "files": [

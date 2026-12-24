@@ -278,7 +278,8 @@ document.querySelectorAll('.compare').forEach(compare => {
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('is-away', !e.isIntersecting)),
       { rootMargin: '25% 0px' });
-    papers.forEach(pp => seen.observe(pp));
+    // The counter and its panels have leaf light of their own, so they rest out of sight too.
+    [...papers, ...document.querySelectorAll('.panel, .counter-light')].forEach(el => seen.observe(el));
   }
 })();
 
