@@ -388,8 +388,8 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 
 
 /* ——— The counter ———
-   A shelf on the plaster wall: table lamp, espresso machine, room for the dog, drinks. The menu
-   hangs under it. */
+   Where you order and pick up: a stone top seen slightly from above, with the table lamp, espresso
+   machine, room for the dog, drinks and the till, and a tiled front that carries the menu. */
 .cafe-interior .contact.counter { margin-top: 64px; padding-top: 84px; position: relative; isolation: isolate; }
 .counter::before {
   /* The wall again, past the far edge of the table. */
@@ -401,21 +401,21 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   content: ''; position: absolute; z-index: -1; top: 0; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2); height: 14px;
   background: #2b2119 url('assets/paper.svg'); box-shadow: inset 0 1px 0 #ffffff1f, 0 14px 24px -4px #0d0906a6;
 }
-/* As wide as the table's papers, so the page keeps one column from top to bottom. */
-:is(.counter-top, .counter-front) { max-width: 1000px; margin-inline: auto; }
-.counter-top { position: relative; height: 196px; }
+.counter { --stand: 34px; }
+.counter-top { position: relative; height: 230px; }
 .counter-ledge {
-  position: absolute; z-index: 1; bottom: 0; left: -14px; right: -14px; height: 18px; border-radius: 2px;
-  background: #5b4230 url('assets/paper.svg');
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sun) calc(var(--sun-strength) * 40%), #ffffff2e), 0 8px 12px -4px #0000008a;
+  /* The top runs the width of the café: its surface, then its front edge. */
+  position: absolute; z-index: 1; bottom: 0; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2); height: 62px;
+  background: linear-gradient(#0003, transparent 9px 43px, #fff6 43px 45px, #0002 45px, #0000004d), url('assets/plaster.svg') 0 0 / 220px 220px;
+  background-color: color-mix(in oklab, #e6dbc6, #4c4c5c calc(var(--dark) * 62%)); background-blend-mode: normal, multiply;
 }
 /* Room for my dog behind the counter, once I've drawn him. */
-.counter-dog { position: absolute; z-index: 0; left: 34%; bottom: 10px; width: 190px; height: 170px; }
+.counter-dog { position: absolute; z-index: 0; left: 34%; bottom: 60px; width: 190px; height: 170px; }
 .counter-dog img { position: absolute; inset: auto 0 0; width: 100%; height: auto; display: none; }
 .counter-dog[data-pose="awake"] img[data-pose="awake"], .counter-dog[data-pose="blink"] img[data-pose="blink"], .counter-dog[data-pose="nap"] img[data-pose="nap"] { display: block; }
 
 .counter .table-lamp {
-  position: absolute; z-index: 2; left: 0; bottom: 14px; width: 60px; height: 94px;
+  position: absolute; z-index: 2; left: 0; bottom: var(--stand); width: 60px; height: 94px;
   padding: 0; border: 0; background: none; cursor: pointer;
 }
 .counter .table-lamp img { position: relative; width: 100%; height: auto; }
@@ -423,8 +423,9 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .cafe-interior .lamp-glow { inset: -70px -90px -10px; opacity: var(--table-lamp); transition: opacity .3s ease; }
 .cafe-interior .lamp-bulb { opacity: var(--table-lamp); transition: opacity .25s ease; }
 
-.counter-espresso { position: absolute; z-index: 2; left: 8%; bottom: 10px; width: 214px; }
-.counter-drinks { position: absolute; z-index: 2; right: 24px; bottom: 10px; width: 340px; }
+.counter-espresso { position: absolute; z-index: 2; left: 8%; bottom: var(--stand); width: 214px; }
+.counter-drinks { position: absolute; z-index: 2; right: 208px; bottom: var(--stand); width: 340px; }
+.counter-till { position: absolute; z-index: 2; right: 0; bottom: 30px; width: 164px; filter: drop-shadow(0 5px 4px #0d090666); }
 :is(.counter-drinks, .counter-espresso) svg { display: block; width: 100%; height: auto; overflow: visible; }
 .sip, .pull-shot { position: absolute; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
 .sip-matcha { left: 7%; width: 18%; height: 92%; }
@@ -461,13 +462,15 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .espresso.pulled .shot-crema { opacity: 1; }
 .espresso .ready-light { opacity: calc(.45 + .55 * var(--dark)); filter: drop-shadow(0 0 3px #ffb24d); }
 
-/* The menu: printed panels hanging straight under the shelf, lit like the papers on the table. */
-.counter-front { --ink: #261d14; --muted: #392d20; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px); padding: 26px 0 72px; }
-.panel { position: relative; padding: clamp(28px, 3vw, 40px) clamp(22px, 3vw, 40px); background: color-mix(in oklab, var(--paper-lit) 55%, var(--paper-shade)); border-top: 7px solid #3a2a1e;
+/* The front: glazed tile down to a brass foot rail, with the menu mounted on it. */
+.counter-front { --ink: #261d14; --muted: #392d20; position: relative; max-width: 1000px; margin-inline: auto; color: var(--ink); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 32px); padding: 44px 0 112px; }
+.counter-front::before, .counter-front::after { content: ''; position: absolute; z-index: -1; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2); }
+.counter-front::before { inset-block: 0 26px; background: linear-gradient(#0009, transparent 26px), url('assets/counter-tile.svg') 50% 0; background-color: color-mix(in oklab, #744a37, #1f1c2b calc(var(--dark) * 52%)); }
+/* The rail, and the dark recess behind it for your toes. */
+.counter-front::after { bottom: 0; height: 62px; background: linear-gradient(transparent 6px, #7d6039 6px, #f0d9a6 9px, #a98650 12px, #5e4627 15px, #0006 15px, transparent 24px 36px, #15100c 36px); }
+.panel { position: relative; padding: clamp(28px, 3vw, 40px) clamp(22px, 3vw, 40px); background: color-mix(in oklab, var(--paper-lit) 55%, var(--paper-shade)); border-radius: 2px;
   box-shadow: calc(var(--shadow-x) * .4) 7px 16px color-mix(in srgb, var(--shadow-ink) 42%, transparent), 0 1px 2px #0d090666; }
-/* The two brass hangers. */
-.panel::before { content: ''; position: absolute; top: -33px; left: 14%; right: 14%; height: 29px; border: solid #a98650; border-width: 0 3px; }
-/* After dark, warm light falls down the panels from the shelf; by day, only the shelf's faint shade. */
+/* After dark, warm light falls down the panels from under the top. */
 .panel::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#ffcf8a, #ffcf8a59 55%, #ffcf8a1f); opacity: calc(var(--dark) * .72);
   box-shadow: inset 0 10px 12px -10px #0006; }
 .panel > * { position: relative; z-index: 1; }
@@ -575,10 +578,11 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .cafe-interior .welcome > .wall-note { display: inline-block; margin-top: 26px; }
   .wall-lamp { width: 64px; height: 160px; right: -2px; top: 28px; }
   .lamp-pool { width: 220px; height: 320px; }
-  .counter-top { height: 150px; }
+  .counter { --stand: 28px; }
+  .counter-top { height: 172px; }
+  .counter-till { display: none; }
   .cafe-interior .contact.counter { padding-top: 60px; }
-  .counter-ledge { left: -8px; right: -8px; }
-  .counter-front { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-bottom: 52px; }
+  .counter-front { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 30px 0 92px; }
   .panel--links { padding-block: 16px; }
   .counter .table-lamp { width: 38px; height: 60px; left: -2px; }
   .counter-espresso { left: 40px; width: 112px; }
@@ -611,7 +615,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 @media print {
   .compare-ready .cmp-line::after, .compare-ready .cmp-hint { display: none; }
   .cafe-interior :is(.site-header, .welcome, .contact, .counter-front, .site-footer) { --ink: #222; --muted: #444; --red: #222; --line: #777; text-shadow: none; color: #222; }
-  .cafe-ceiling, .welcome::before, .welcome::after, .counter::before, .counter::after, .panel, .site-footer::before { background: none !important; box-shadow: none !important; }
+  .cafe-ceiling, .welcome::before, .welcome::after, .counter::before, .counter::after, .counter-front::before, .counter-front::after, .panel, .site-footer::before { background: none !important; box-shadow: none !important; }
   .cafe-table, .wall-lamp, .counter-top, .wall-light { display: none; }
   .pp-surface { background: white; }
   .pp-contact, .pp-lift { display: none; }
@@ -642,12 +646,14 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   filter: drop-shadow(calc(var(--shadow-x) * .2) calc(var(--shadow-y) * .2) 1px color-mix(in srgb, var(--shadow-ink) 55%, transparent)); }
 
 /* ——— A tiger cub (one of my SIFP drawings) peeks over the counter, and ducks if you reach for it ——— */
-.counter-cub { position: absolute; z-index: 1; left: 45%; bottom: 10px; width: 96px; height: 78px; overflow: hidden; }
+.counter-cub { position: absolute; z-index: 1; left: 45%; bottom: 60px; width: 96px; height: 78px; overflow: hidden; }
 .counter-cub img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; translate: 0 104%; transition: translate .9s cubic-bezier(.3, .7, .3, 1); }
 .counter-cub.is-peeking img { translate: 0 16%; }
 .counter-cub.is-ducking img { translate: 0 104%; transition-duration: .22s; transition-timing-function: ease-in; }
 .still .counter-cub img { transition: none; }
-@media (max-width: 640px) { .counter-cub { display: none; } }
+@media (max-width: 1140px) { .counter-till { display: none; } .counter-drinks { right: 24px; } }
+@media (max-width: 820px) { .counter-cub { display: none; } }
+@media (max-width: 640px) { .counter-drinks { right: 0; } }
 @media (prefers-reduced-motion: reduce) { .counter-cub img { transition: none; } }
 @media (prefers-contrast: more), (forced-colors: active), print { .pp-ring, .pp-pencil, .pp-clip, .counter-cub { display: none; } }
 
