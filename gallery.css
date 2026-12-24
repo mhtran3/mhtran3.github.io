@@ -152,8 +152,6 @@ dialog::backdrop{ background: #2d271ee0; }
   max-width: 38ch;
   margin-block: 20px 30px;
 }
-.story-points{ padding-left: 22px; line-height: 1.8; }
-.story-points li + li{ margin-top: 14px; }
 .dialog-content .board-study, .story .board-study{ max-height: none; width: min(100%, 520px); }
 .colophon{ max-width: 760px; padding-block: 55px 64px; }
 .colophon h1{ font-family: var(--display); font-size: clamp(32px, 5vw, 48px); font-weight: 500; line-height: 1.15; letter-spacing: -.015em; word-spacing: -.03em; margin: 12px 0 25px; }
