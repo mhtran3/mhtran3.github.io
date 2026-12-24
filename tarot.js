@@ -45,7 +45,8 @@
     function plan([here, snag, advice]) {
       const stands = fresh(`${here.index}-here-${side(here)}`, CARDS[here.index].here[side(here)]);
       const trouble = fresh(`${snag.index}-snag-${side(snag)}`, CARDS[snag.index].snag[side(snag)]);
-      return { stands, trouble, says: [stands.say, trouble.say, CARDS[advice.index].try[side(advice)][trouble.kind]] };
+      const [tip, after] = CARDS[advice.index].try[side(advice)][trouble.kind];
+      return { stands, trouble, after, says: [stands.say, trouble.say, tip] };
     }
 
     // What the visitor picked, if anything. It's kept for the next draw but never stored.
@@ -53,13 +54,13 @@
 
     // All three together: what the first two add up to, what the advice would do about it, what that looks
     // like in the part of life they picked, and a question about what's in the way.
-    function together(hand, { stands: { stage }, trouble: { kind, ask } }) {
+    function together(hand, { stands: { stage }, trouble: { kind, ask }, after }) {
       const [here, snag, advice] = hand;
       const lines = [
         { about: `${called(here)} and ${called(snag)}.`, text: fresh(`together-${stage}-${kind}`, LINES.together[stage][kind]) },
-        { about: `${called(advice)}.`, text: fresh(`then-${kind}-${side(advice)}`, LINES.then[kind][side(advice)]) },
+        { about: `${called(advice)}.`, text: after },
       ];
-      if (mind) lines.push({ about: LINES.minds[mind].lead, text: fresh(`${mind}-${kind}`, LINES.minds[mind].lines[kind]) });
+      if (mind) lines.push({ about: LINES.minds[mind].lead, text: fresh(`topic-${kind}`, LINES.minds[mind].lines[kind]) });
       const before = memory.hands.at(-1) || [];
       const back = hand.findIndex((card, place) => before[place]?.[0] === card.index);
       if (back >= 0) lines.unshift(capital(LINES.again[back].replace('{card}', called(hand[back]))));
