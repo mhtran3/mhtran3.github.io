@@ -47,26 +47,23 @@
       // A line that would argue with the first card is left out.
       const fits = CARDS[snag.index].snag[side(snag)].filter(line => !line.not?.split(' ').includes(stands.stage));
       const trouble = fresh(`${snag.index}-snag-${side(snag)}`, fits);
-      const [say, brief, ...rest] = CARDS[advice.index].try[side(advice)][trouble.kind];
-      return { stands, trouble, brief, says: [stands.say, trouble.say, [say, ...rest].join(' ')] };
+      return { stands, trouble, says: [stands.say, trouble.say, CARDS[advice.index].try[side(advice)][trouble.kind]] };
     }
 
     // What the visitor picked, if anything. It's kept for the next draw but never stored.
     let mind = '';
 
-    // All three together, as one thought: the first two cards, something kind about the part of life
-    // they picked or about the trouble itself, then the third card's advice again, in a few words.
-    function together(hand, { stands, trouble, brief }) {
-      const { stage } = stands, { kind } = trouble, { any: usual, hard } = LINES.comfort[kind];
-      const join = ['new', 'going', 'ending'].includes(stage) ? 'but' : 'and';
-      let kindly;
-      if (mind) {
-        const { lead, lines } = LINES.minds[mind];
-        kindly = fresh(`topic-${kind}`, lines[kind]);
-        if (lead) kindly = `${lead} ${kindly.replace(/^./, first => first.toLowerCase())}`;
-      } else kindly = fresh(`comfort-${kind}`, stage === 'hard' ? [...usual, ...hard] : usual);
-      const thought = `${stands.brief}, ${join} ${trouble.brief}. ${kindly}`;
-      const lines = [`${thought} ${capital(fresh('start', LINES.start).replace('{card}', called(hand[2])).replace('{advice}', brief))}`];
+    // All three together, more like a horoscope than a summary: how the day looks going by the first two cards,
+    // one more thing to look out for from the third card, and a sentence on the part of life they picked.
+    function together(hand, { stands: { stage }, trouble: { kind } }) {
+      const last = hand[2];
+      const thought = [fresh(`whole-${stage}-${kind}`, LINES.whole[stage][kind])];
+      // Now and then the third card goes first, so readings aren't all the same shape. Never before a hard one.
+      const also = fresh(`also-${last.index}-${side(last)}`, CARDS[last.index].also[side(last)]);
+      if (stage !== 'heavy' && Math.random() < .35) thought.unshift(also);
+      else thought.push(also);
+      if (mind) thought.push(fresh(`topic-${kind}`, LINES.minds[mind].lines[kind]));
+      const lines = [thought.join(' ')];
       const before = memory.hands.at(-1) || [];
       const back = hand.findIndex((card, place) => before[place]?.[0] === card.index);
       if (back >= 0) lines.unshift(capital(LINES.again[back].replace('{card}', called(hand[back]))));
