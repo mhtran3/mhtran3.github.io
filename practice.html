@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2e9d9">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A short SAT grammar practice that picks each question from how the last ones went.">
+  <title>SAT practice that adjusts to you | Michael Tran</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v=19bab5eb">
+  <link rel="stylesheet" href="gallery.css?v=55cdf798">
+  <link rel="stylesheet" href="practice.css?v=d8cae553">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="identity" href="index.html">Michael Tran</a>
+    <nav aria-label="Main navigation"><a href="index.html#work">The collection</a><a href="index.html#contact">Say hello</a></nav>
+  </header>
+  <main id="main" class="wrap practice">
+    <h1>SAT practice that adjusts to you</h1>
+    <p class="practice-intro">When I tutor the SAT, a lot of time goes to finding the right next question. I built this to find it for me. It starts with one question from each topic, then chooses the rest from what you got right and how long you took.</p>
+
+    <div class="desk" id="desk" hidden>
+      <section class="sheet" id="sheet" aria-label="Question" tabindex="-1"></section>
+      <section class="progress" aria-labelledby="progress-title">
+        <h2 id="progress-title">Your topics</h2>
+        <div id="topics"></div>
+        <ul class="legend" aria-label="What the marks mean">
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="m-good" cx="7" cy="7" r="5"/></svg>Right</li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="m-slow" cx="7" cy="7" r="4.2"/></svg>Right, but slow</li>
+          <li><svg viewBox="0 0 14 14" aria-hidden="true"><path class="m-miss" d="M3 3l8 8M11 3l-8 8"/></svg>Missed</li>
+        </ul>
+      </section>
+    </div>
+    <p id="no-questions" class="practice-note" hidden>The practice questions aren’t loaded here yet.</p>
+    <noscript><p class="practice-note">The practice needs JavaScript to choose questions.</p></noscript>
+
+    <section class="rules">
+      <h2>How it picks the next question</h2>
+      <p>A right answer at a good pace makes the next question on that topic harder, and a miss makes it easier. If you got it right but took well over 71 seconds, which is about what the SAT gives you per reading and writing question, you stay at the same level until it comes faster. A miss in under eight seconds counts as a rushed guess, so the level doesn’t drop.</p>
+      <p>The weakest topic comes up most often. After two in a row it takes a break, because twelve questions on the same thing gets old and doesn’t show you much else. Twelve questions is also too few to give anyone a score, so there isn’t one.</p>
+      <p id="credit"></p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>© 2026 Michael Tran</span><a href="index.html">Back to the collection ←</a><a href="#main">Back to the top ↑</a></footer>
+  <script src="practice-questions.js?v=51b6b56f"></script>
+  <script src="practice-rules.js?v=b3b11e86"></script>
+  <script src="practice.js?v=9ad1086c"></script>
+</body>
+</html>

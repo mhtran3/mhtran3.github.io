@@ -4,7 +4,7 @@ import hashlib, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'colophon.html', '404.html']
+PAGES = ['index.html', 'colophon.html', 'practice.html', '404.html']
 LINK = re.compile(r'''((?:href|src)=")(/?)([\w./-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")''')
 
 def stamp(match):

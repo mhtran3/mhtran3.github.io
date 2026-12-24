@@ -34,7 +34,7 @@ class Page(HTMLParser):
 
 def main():
     # Scope the redesigned entry points; retained legacy pages are not migrated here.
-    pages = {p.resolve(): Page(p) for p in (ROOT / 'index.html', ROOT / 'colophon.html')}
+    pages = {p.resolve(): Page(p) for p in (ROOT / 'index.html', ROOT / 'colophon.html', ROOT / 'practice.html')}
     errors, count = [], 0
     references = []
     for path, page in pages.items():
@@ -52,7 +52,7 @@ def main():
                 if video['data-autoplay'] != 'visible' or any(attr not in video for attr in ('muted', 'loop')):
                     errors.append(f'{path.name}: visible autoplay needs muted, loop, and native controls')
         references.extend((path, ref) for ref in page.refs)
-    for path in (ROOT / 'home.css', ROOT / 'gallery.css', ROOT / 'cafe.css'):
+    for path in (ROOT / 'home.css', ROOT / 'gallery.css', ROOT / 'cafe.css', ROOT / 'practice.css'):
         references.extend((path, match[1].strip()) for match in re.findall(
             r'url\(\s*([\'"]?)(.*?)\1\s*\)', path.read_text(encoding='utf-8')))
     for origin, ref in references:
@@ -70,6 +70,7 @@ def main():
     budgets = [
         ('homepage_js', ['home.js', 'lighting.js', 'cafe.js'], 44 * 1024),
         ('stylesheets', ['home.css', 'gallery.css', 'cafe.css'], 72 * 1024),
+        ('practice_page', ['practice.html', 'practice.css', 'practice.js', 'practice-rules.js', 'practice-questions.js'], 40 * 1024),
         ('tarot_code', ['tarot.js', 'tarot.css'], 28 * 1024),
         ('tarot_lines', ['tarot-lines.js'], 96 * 1024),
         ('tarot_cards', [f'assets/tarot/{n:02}.webp' for n in range(22)], 22 * 200 * 1024),
@@ -97,7 +98,7 @@ def main():
         raise SystemExit('\n'.join(errors))
     result = {
         'generated_at_utc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-        'scope': 'Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.',
+        'scope': 'Homepage, colophon, practice page, and their stylesheets. Manual source check, not live deployment telemetry.',
         'result': 'pass', 'local_references_checked': count, 'file_sizes': sizes,
         'play_on_request_videos': sum('data-autoplay' not in video for page in pages.values() for video in page.videos),
         'visibility_autoplay_videos': sum('data-autoplay' in video for page in pages.values() for video in page.videos),
