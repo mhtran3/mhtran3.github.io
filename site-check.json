@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T08:40:28+00:00",
+  "generated_at_utc": "2026-12-24T10:44:02+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 176,
@@ -27,15 +27,15 @@
         "tarot.js",
         "tarot.css"
       ],
-      "bytes": 22093,
+      "bytes": 22714,
       "budget_bytes": 28672
     },
     "tarot_lines": {
       "files": [
         "tarot-lines.js"
       ],
-      "bytes": 92777,
-      "budget_bytes": 98304
+      "bytes": 104352,
+      "budget_bytes": 110592
     },
     "tarot_cards": {
       "files": [

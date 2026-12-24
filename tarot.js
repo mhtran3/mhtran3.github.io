@@ -44,22 +44,29 @@
     const side = card => card.reversed ? 'reversed' : 'upright';
     function plan([here, snag, advice]) {
       const stands = fresh(`${here.index}-here-${side(here)}`, CARDS[here.index].here[side(here)]);
-      const trouble = fresh(`${snag.index}-snag-${side(snag)}`, CARDS[snag.index].snag[side(snag)]);
-      return { stands, trouble, says: [stands.say, trouble.say, CARDS[advice.index].try[side(advice)][trouble.kind].join(' ')] };
+      // A line that would argue with the first card is left out.
+      const fits = CARDS[snag.index].snag[side(snag)].filter(line => !line.not?.split(' ').includes(stands.stage));
+      const trouble = fresh(`${snag.index}-snag-${side(snag)}`, fits);
+      const [say, brief, ...rest] = CARDS[advice.index].try[side(advice)][trouble.kind];
+      return { stands, trouble, brief, says: [stands.say, trouble.say, [say, ...rest].join(' ')] };
     }
 
     // What the visitor picked, if anything. It's kept for the next draw but never stored.
     let mind = '';
 
-    // All three together, as one thought: the first two cards, then the part of life they picked, then the
-    // third card as the place to start.
-    function together(hand, { stands: { stage }, trouble: { kind } }) {
-      let thought = fresh(`together-${stage}-${kind}`, LINES.together[stage][kind]);
+    // All three together, as one thought: the first two cards, something kind about the part of life
+    // they picked or about the trouble itself, then the third card's advice again, in a few words.
+    function together(hand, { stands, trouble, brief }) {
+      const { stage } = stands, { kind } = trouble, { any: usual, hard } = LINES.comfort[kind];
+      const join = ['new', 'going', 'ending'].includes(stage) ? 'but' : 'and';
+      let kindly;
       if (mind) {
-        const { lead, lines } = LINES.minds[mind], more = fresh(`topic-${kind}`, lines[kind]);
-        thought += ` ${lead ? `${lead} ${more.replace(/^./, first => first.toLowerCase())}` : more}`;
-      }
-      const lines = [`${thought} ${capital(fresh('start', LINES.start).replace('{card}', called(hand[2])))}`];
+        const { lead, lines } = LINES.minds[mind];
+        kindly = fresh(`topic-${kind}`, lines[kind]);
+        if (lead) kindly = `${lead} ${kindly.replace(/^./, first => first.toLowerCase())}`;
+      } else kindly = fresh(`comfort-${kind}`, stage === 'hard' ? [...usual, ...hard] : usual);
+      const thought = `${stands.brief}, ${join} ${trouble.brief}. ${kindly}`;
+      const lines = [`${thought} ${capital(fresh('start', LINES.start).replace('{card}', called(hand[2])).replace('{advice}', brief))}`];
       const before = memory.hands.at(-1) || [];
       const back = hand.findIndex((card, place) => before[place]?.[0] === card.index);
       if (back >= 0) lines.unshift(capital(LINES.again[back].replace('{card}', called(hand[back]))));
@@ -67,7 +74,7 @@
     }
 
     // A card's name in a sentence: "the Fool", "Strength", "the Wheel of Fortune".
-    const called = ({ index }) => CARDS[index].name.replace(/^The /, 'the ').replace(/^Wheel/, 'the Wheel');
+    const called = ({ index }) => CARDS[index].name.replace(/^The /, 'the ').replace(/^Wheel/, 'the Wheel').replace(/^Death|the Devil/, '$& card').replace(/^Death/, 'the Death');
     const capital = text => text.replace(/^./, first => first.toUpperCase());
 
     const make = (tag, className, text) => {
