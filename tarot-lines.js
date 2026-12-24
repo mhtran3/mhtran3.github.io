@@ -1,34 +1,36 @@
 // The words for the tarot draw in tarot.js. Loads only after the card on the counter is found.
 //
-// Every reading is about one thing, whatever the visitor has on their mind, and the lines call it "this"
-// or "it". The three cards read as one train of thought, so the lines are sorted to fit each other:
+// Every reading is about one thing, whatever the visitor has on their mind, but the lines can't know
+// what that is. So the first card talks about "something", and the rest call it "it". Never "this is", which
+// sounds like a claim about their life. The three cards read as one train of thought, so the lines are sorted to fit each other:
 //
 // - `here` is how things stand. Each line belongs to a stage: new, going, hard, stuck, ending or shared.
 // - `snag` is what's in the way. Each line is one kind of trouble: unsaid, waiting, toomuch, unsure,
 //   holding, perfect or tired. Keep each kind narrow, or the advice for it stops fitting.
 // - `try` is the advice. Each card has an answer for every kind of trouble, and the reading uses the one
 //   for the trouble that came up. Upside down, the advice is a smaller or gentler step.
-//   The second and third parts are saved for the end, and follow on from that advice and no other. The
-//   third is a question, the next thing to ask yourself once you've read the second. Leave it out if
-//   there isn't a good one, and the reading ends on the advice.
+//   The second and third parts follow on from that advice and no other. The third is a question, the next
+//   thing to ask yourself once you've read the second. Leave it out if there isn't a good one.
 //
-// Then all together: `together` says what that stage and that trouble add up to, `minds` brings it to
-// what the visitor said was on their mind, and the rest of the advice comes last.
+// Then all together, which should read as one thought and not a list of statements: `together` joins that
+// stage and that trouble into a sentence or two and says something kind about it, `minds` carries on from
+// there about what the visitor said was on their mind, and `start` ends it by pointing back at the third card.
 //
 // Keep it plain. `here` and `snag` only describe, and the advice waits for the third card. None of it
-// claims to know the visitor, so nothing starts "You've been" or "You have".
+// claims to know the visitor, so nothing starts "You've been" or "You have". `together` can say something
+// has been on their mind, because the draw starts by asking them to think of something.
 window.tarotLines = {
   cards: [
     { // 0
       name: 'The Fool',
       here: {
         upright: [
-          { stage: 'new', say: 'This is at the very beginning. Nobody knows yet how it’ll go.' },
-          { stage: 'new', say: 'This is still an idea. It hasn’t cost anything yet.' },
+          { stage: 'new', say: 'Something is at the very beginning, and nobody knows yet how it’ll go.' },
+          { stage: 'new', say: 'There’s a new idea around. It hasn’t cost anything yet, so it’s safe to play with.' },
         ],
         reversed: [
-          { stage: 'new', say: 'This is trying to start, and something keeps stopping it.' },
-          { stage: 'new', say: 'This is a shaky start. There are more nerves than plans.' },
+          { stage: 'new', say: 'Something is trying to start, and little things keep getting in the way.' },
+          { stage: 'new', say: 'Something is off to a shaky start, with more nerves than plans.' },
         ],
       },
       snag: {
@@ -37,7 +39,7 @@ window.tarotLines = {
           { kind: 'unsaid', say: 'Somebody’s worried about it and hasn’t said so.' },
         ],
         reversed: [
-          { kind: 'waiting', say: 'Waiting to feel ready.' },
+          { kind: 'waiting', say: 'Somebody’s waiting to feel ready, and that could take a while.' },
           { kind: 'waiting', say: 'The risk looks bigger every time it gets put off.' },
         ],
       },
@@ -47,7 +49,7 @@ window.tarotLines = {
           waiting: ['Do a bit of it today, before it feels like a good time.', 'It’ll feel more normal once there’s something to look at.', 'Which bit could be done today?'],
           toomuch: ['Keep one part and put the rest on hold.', 'You can go back to the others when that one’s done.', 'Which part would you keep?'],
           unsure: ['Try a little of it and find out. That’s quicker than guessing.', 'You’ll know more by tonight than you do now.', 'Which bit of it could you try today?'],
-          holding: ['Do it the way a beginner would, without the old rules.', 'Beginners ask good questions, like “why do we do it this way?”', 'What would a beginner ask about this?'],
+          holding: ['Do it the way a beginner would, without the old rules.', 'Beginners ask good questions, like “why do we do it this way?”', 'What would a beginner ask about it?'],
           perfect: ['Do it like it’s your first try. Nobody expects much from a first try.', 'You might even enjoy it more.', 'What would you do differently if it were your first try?'],
           tired: ['Take a day off from being serious, and do something fun.', 'Fun counts as rest too.', 'What would be fun?'],
         },
@@ -58,7 +60,7 @@ window.tarotLines = {
           unsure: ['Ask one practical question before going any further.', 'Something simple is fine, like when, or how much.', 'What would you ask first?'],
           holding: ['Try a new way for one day. The old one will still be there.', 'One day is long enough to see if it’s any better.', 'Which day would you try it?'],
           perfect: ['Call it done a little early, and see if anyone minds.', 'They probably won’t.', 'What’s left to do that you could skip?'],
-          tired: ['Don’t take on anything new this week.', 'What’s there already is plenty.'],
+          tired: ['Don’t take on anything new this week.', 'New things can wait until next week.'],
         },
       },
     },
@@ -66,18 +68,18 @@ window.tarotLines = {
       name: 'The Magician',
       here: {
         upright: [
-          { stage: 'going', say: 'Everything this needs is already here.' },
-          { stage: 'new', say: 'The skills for this are there. They just haven’t been put to use yet.' },
+          { stage: 'going', say: 'Something is ready to go, and everything it needs is already here.' },
+          { stage: 'new', say: 'Somebody has the skills for something new and hasn’t put them to use yet.' },
         ],
         reversed: [
-          { stage: 'stuck', say: 'There’s more talk about this than work on it.' },
-          { stage: 'stuck', say: 'The skill’s there, but this still isn’t getting anywhere.' },
+          { stage: 'stuck', say: 'Something is getting talked about a lot more than it’s getting worked on.' },
+          { stage: 'stuck', say: 'Somebody has the skill for something, and it still isn’t getting anywhere.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'waiting', say: 'There’s always one more thing to get first.' },
-          { kind: 'toomuch', say: 'Too many things are open at once.' },
+          { kind: 'toomuch', say: 'Too many things are open at once, and none of them is getting finished.' },
         ],
         reversed: [
           { kind: 'unsaid', say: 'It looks easy from the outside, so nobody knows it’s hard.' },
@@ -109,22 +111,22 @@ window.tarotLines = {
       name: 'The High Priestess',
       here: {
         upright: [
-          { stage: 'shared', say: 'Somebody else knows a lot about this.' },
-          { stage: 'stuck', say: 'This is in a quiet spell. Not much is happening that anyone can see.' },
+          { stage: 'shared', say: 'Somebody else knows a lot about something, and might be glad to share it.' },
+          { stage: 'stuck', say: 'Something is in a quiet spell. Not much is happening that anyone can see.' },
         ],
         reversed: [
-          { stage: 'shared', say: 'There’s a lot of noise around this, and a lot of opinions.' },
-          { stage: 'stuck', say: 'Something about this doesn’t feel right, and it isn’t moving.' },
+          { stage: 'shared', say: 'There’s a lot of noise around something, and everybody has an opinion.' },
+          { stage: 'stuck', say: 'Something doesn’t feel quite right, and it isn’t moving forward either.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'unsaid', say: 'Everyone’s guessing, because nobody’s said anything.' },
-          { kind: 'unsaid', say: 'Something’s being kept quiet.' },
+          { kind: 'unsaid', say: 'Part of it is being kept quiet, and other people would want to know.' },
         ],
         reversed: [
           { kind: 'unsure', say: 'There are a lot of opinions about it, and not many facts.' },
-          { kind: 'waiting', say: 'Waiting to be completely sure.' },
+          { kind: 'waiting', say: 'Somebody’s waiting to be completely sure, and nobody ever is.' },
         ],
       },
       try: {
@@ -152,12 +154,12 @@ window.tarotLines = {
       name: 'The Empress',
       here: {
         upright: [
-          { stage: 'going', say: 'This is growing well. Somebody’s taking good care of it.' },
-          { stage: 'going', say: 'There’s plenty to work with here.' },
+          { stage: 'going', say: 'Something is growing well, because somebody’s taking good care of it.' },
+          { stage: 'going', say: 'Something has plenty going for it, and it’s coming along nicely.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'This takes more care than it gives back.' },
-          { stage: 'hard', say: 'This is having a slow, low week.' },
+          { stage: 'hard', say: 'Something is taking a lot of care at the moment, and not giving much back.' },
+          { stage: 'hard', say: 'It’s a slow, low week for something that usually goes better.' },
         ],
       },
       snag: {
@@ -195,22 +197,22 @@ window.tarotLines = {
       name: 'The Emperor',
       here: {
         upright: [
-          { stage: 'going', say: 'This is on solid ground. There’s a plan, and it mostly works.' },
-          { stage: 'going', say: 'This has a routine, and the routine’s holding up.' },
+          { stage: 'going', say: 'Something has a solid plan behind it, and the plan mostly works.' },
+          { stage: 'going', say: 'Something has settled into a routine, and it’s holding up pretty well.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'This is under a lot of rules, and they’re not helping much.' },
-          { stage: 'stuck', say: 'Nobody’s really in charge of this, so it drifts.' },
+          { stage: 'hard', say: 'Something has a lot of rules around it, and they’re not helping much.' },
+          { stage: 'stuck', say: 'Nobody’s really in charge of something, so it’s drifting.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'holding', say: 'The plan’s old, and it’s still being followed.' },
-          { kind: 'perfect', say: 'It all has to be done exactly right.' },
+          { kind: 'perfect', say: 'There’s a feeling that all of it has to be done exactly right.' },
         ],
         reversed: [
           { kind: 'waiting', say: 'Everyone’s waiting for somebody to say “go.”' },
-          { kind: 'perfect', say: 'Every small part gets checked three times.' },
+          { kind: 'perfect', say: 'Every small part gets checked three times before anyone moves on.' },
         ],
       },
       try: {
@@ -238,17 +240,17 @@ window.tarotLines = {
       name: 'The Hierophant',
       here: {
         upright: [
-          { stage: 'shared', say: 'There’s a usual way to do this, and people who know it.' },
-          { stage: 'shared', say: 'Somebody has done this before and could help with it.' },
+          { stage: 'shared', say: 'There’s a usual way to do something, and there are people who know it well.' },
+          { stage: 'shared', say: 'Somebody has done something like it before and could help with it now.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'The usual way of doing this doesn’t quite fit.' },
-          { stage: 'shared', say: 'Other people have ideas about how this should go.' },
+          { stage: 'hard', say: 'The usual way of doing something doesn’t quite fit, and that makes it harder.' },
+          { stage: 'shared', say: 'Other people have their own ideas about how something should go.' },
         ],
       },
       snag: {
         upright: [
-          { kind: 'waiting', say: 'Waiting for permission that nobody needs to give.' },
+          { kind: 'waiting', say: 'Somebody’s waiting for permission that nobody needs to give.' },
           { kind: 'holding', say: 'It’s always been done this way, even where that doesn’t work.' },
         ],
         reversed: [
@@ -281,12 +283,12 @@ window.tarotLines = {
       name: 'The Lovers',
       here: {
         upright: [
-          { stage: 'shared', say: 'There’s another person in this, and it matters to both of you.' },
-          { stage: 'shared', say: 'This affects somebody else, too.' },
+          { stage: 'shared', say: 'Two people are in something together, and it matters to both of them.' },
+          { stage: 'shared', say: 'Something affects a few people, even if only one of them is dealing with it.' },
         ],
         reversed: [
-          { stage: 'shared', say: 'Two people want different things from this.' },
-          { stage: 'shared', say: 'This is lopsided. One person’s doing more of it than the other.' },
+          { stage: 'shared', say: 'Two people want different things from something, and both have their reasons.' },
+          { stage: 'shared', say: 'Something is a bit lopsided. One person’s doing more of it than the other.' },
         ],
       },
       snag: {
@@ -324,22 +326,22 @@ window.tarotLines = {
       name: 'The Chariot',
       here: {
         upright: [
-          { stage: 'going', say: 'This is moving, and in the right direction.' },
-          { stage: 'going', say: 'This has a clear goal and some speed behind it.' },
+          { stage: 'going', say: 'Something is moving, and mostly in the right direction.' },
+          { stage: 'going', say: 'Something has a clear goal and a bit of speed behind it.' },
         ],
         reversed: [
-          { stage: 'stuck', say: 'A lot of effort is going into this, and it isn’t getting far.' },
-          { stage: 'stuck', say: 'This has stalled.' },
+          { stage: 'stuck', say: 'A lot of effort is going into something, and it isn’t getting very far.' },
+          { stage: 'stuck', say: 'Something was moving along fine for a while, and then it stalled.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'toomuch', say: 'There are so many parts to it that some of them are getting missed.' },
-          { kind: 'perfect', say: 'It’s supposed to be better than everyone else’s.' },
+          { kind: 'perfect', say: 'There’s a lot of pressure for it to be the best, and that slows it down.' },
         ],
         reversed: [
-          { kind: 'toomuch', say: 'There are two big things going on in the same week.' },
-          { kind: 'waiting', say: 'Waiting until everybody’s on board.' },
+          { kind: 'toomuch', say: 'There’s something else big going on at the same time, so it only gets half the attention.' },
+          { kind: 'waiting', say: 'It’s waiting until everybody’s on board, and that may never happen.' },
         ],
       },
       try: {
@@ -353,11 +355,11 @@ window.tarotLines = {
           tired: ['Do the next part only, then stop for the day.', 'Stopping on time is part of the job.'],
         },
         reversed: {
-          unsaid: ['Ask how they are first. Then bring it up.', 'It’s a softer way to start.', 'When will you see them next?'],
+          unsaid: ['Ask how the other person is first. Then bring it up.', 'It’s a softer way to start.', 'When will you see them next?'],
           waiting: ['Do one slow hour of it this week.', 'Slow still counts.', 'Which hour would you give it?'],
           toomuch: ['Stop adding to it for a week, and finish one part.', 'It’ll feel good to have something done.', 'Which part would you finish?'],
           unsure: ['Ask somebody who knows before you do any more.', 'It could save having to do it twice.', 'Who would you ask?'],
-          holding: ['Go one week without doing it the old way.', 'By the end of it you’ll know what you really needed.'],
+          holding: ['Go one week without doing it the old way.', 'After a week, you’ll know which parts of it you miss.'],
           perfect: ['Leave it alone for a week, and then see if anything still bothers you.', 'Most of it won’t.'],
           tired: ['Stop and do nothing for one evening.', 'It’s harder than it sounds, and worth it.'],
         },
@@ -367,22 +369,22 @@ window.tarotLines = {
       name: 'Strength',
       here: {
         upright: [
-          { stage: 'going', say: 'This is going okay because somebody’s being patient with it.' },
-          { stage: 'hard', say: 'This is difficult, and so far it’s being handled well.' },
+          { stage: 'going', say: 'Something is going okay because somebody’s being patient with it.' },
+          { stage: 'hard', say: 'Something is difficult, and somebody is still sticking with it.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'This has gotten tiring.' },
-          { stage: 'hard', say: 'This is the kind of thing that knocks your confidence a bit.' },
+          { stage: 'hard', say: 'Something has been going on for a while, and it’s gotten tiring.' },
+          { stage: 'hard', say: 'Something has gone wrong a few times, and that can knock anyone’s confidence.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'unsaid', say: 'Being nice about it is hiding how serious it is.' },
-          { kind: 'tired', say: 'It’s a lot of work for one person.' },
+          { kind: 'tired', say: 'It’s a lot of work for one person, and it’s starting to show.' },
         ],
         reversed: [
-          { kind: 'tired', say: 'There’s not much energy left for it.' },
-          { kind: 'perfect', say: 'Trying to get every part of it right.' },
+          { kind: 'tired', say: 'There’s not much energy left for it by the end of the day.' },
+          { kind: 'perfect', say: 'Somebody’s trying to get every part of it right, even the parts that don’t matter much.' },
         ],
       },
       try: {
@@ -392,12 +394,12 @@ window.tarotLines = {
           toomuch: ['Say no, nicely, to the next thing that comes up.', 'Most people will just ask somebody else.'],
           unsure: ['Stay calm, and ask about the part that isn’t clear.', 'A calm question usually gets a better answer.', 'Who could explain it?'],
           holding: ['Change one part of it slowly, and keep the rest for now.', 'There’s no hurry to replace all of it.', 'Which part would you change first?'],
-          perfect: ['Be as easy on this as you’d be on a friend’s work.', 'You’d probably tell them it’s good.', 'What’s good about it?'],
+          perfect: ['Be as easy on it as you’d be on a friend’s work.', 'You’d probably tell them it’s good.', 'What’s good about it?'],
           tired: ['Take the night off, and ask for help in the morning.', 'It’s easier to ask after some sleep.', 'Who would you ask in the morning?'],
         },
         reversed: {
           unsaid: ['Admit that it’s hard to talk about. People are usually nice about it.', 'That’s often enough to get the rest out.'],
-          waiting: ['Pick one easy part and do it tomorrow.', 'Once one part’s done, the next is easier.', 'Which part looks easiest?'],
+          waiting: ['Pick one easy part and do it today.', 'Once one part’s done, the next is easier.', 'Which part looks easiest?'],
           toomuch: ['Do less of it this week, and don’t apologize.', 'Hardly anyone will ask why.'],
           unsure: ['Get some sleep first, then look into it.', 'It’s easier to think straight in the morning.'],
           holding: ['Try it a different way once, even if you like the old way better.', 'If it doesn’t work, you can go straight back.', 'What would you do differently, just once?'],
@@ -410,21 +412,21 @@ window.tarotLines = {
       name: 'The Hermit',
       here: {
         upright: [
-          { stage: 'stuck', say: 'This is at the thinking stage. It’s quiet, and that’s fine for now.' },
-          { stage: 'stuck', say: 'This is on hold for now, and it’s not clear for how long.' },
+          { stage: 'stuck', say: 'Something is still at the thinking stage. It’s quiet, and that’s fine for now.' },
+          { stage: 'stuck', say: 'Something is on hold for now, and it’s not clear for how long.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'This is heavier than it looks from the outside.' },
-          { stage: 'hard', say: 'This has gotten a little lonely.' },
+          { stage: 'hard', say: 'Something is harder than it looks from the outside.' },
+          { stage: 'hard', say: 'Somebody is dealing with something hard, and it’s gotten a little lonely.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'waiting', say: 'Thinking about it has started to replace doing it.' },
-          { kind: 'unsaid', say: 'Something’s been decided, and nobody’s been told.' },
+          { kind: 'unsaid', say: 'Somebody’s already made up their mind about it, and hasn’t said so.' },
         ],
         reversed: [
-          { kind: 'tired', say: 'It’s more tiring to do this alone.' },
+          { kind: 'tired', say: 'One person’s doing it alone, and that’s more tiring than it needs to be.' },
           { kind: 'unsaid', say: 'It’s been quiet for so long that getting in touch feels awkward.' },
         ],
       },
@@ -453,33 +455,33 @@ window.tarotLines = {
       name: 'Wheel of Fortune',
       here: {
         upright: [
-          { stage: 'going', say: 'This is changing, and so far it’s for the better.' },
-          { stage: 'going', say: 'This has some luck on its side at the moment.' },
+          { stage: 'going', say: 'Something is changing, and so far it’s changing for the better.' },
+          { stage: 'going', say: 'Something has a bit of luck on its side at the moment.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'This has had some bad luck.' },
-          { stage: 'stuck', say: 'This keeps going around in the same circle.' },
+          { stage: 'hard', say: 'Something has had a run of bad luck, and it’s been hard to keep going.' },
+          { stage: 'stuck', say: 'Something keeps going around in circles and ending up in the same place.' },
         ],
       },
       snag: {
         upright: [
-          { kind: 'waiting', say: 'It’s being left to luck.' },
-          { kind: 'waiting', say: 'Waiting for things to settle down first.' },
+          { kind: 'waiting', say: 'It’s being left to luck, and nobody’s doing the next part.' },
+          { kind: 'waiting', say: 'It’s waiting for things to settle down first, and they may not.' },
         ],
         reversed: [
-          { kind: 'holding', say: 'Things have changed, and the plan hasn’t.' },
+          { kind: 'holding', say: 'Things have changed since the plan was made, and the plan hasn’t.' },
           { kind: 'unsure', say: 'There’s no news yet, and it’s hard not to guess.' },
         ],
       },
       try: {
         upright: {
           unsaid: ['Bring it up the next time you see them.', 'It doesn’t need a special occasion.', 'When will you see them next?'],
-          waiting: ['Take the next chance that comes, even if it isn’t the perfect one.', 'A perfect one may never come, and an okay one is enough.'],
+          waiting: ['Take the next chance to move it along, even if the timing isn’t perfect.', 'The perfect time may never come, and an okay one is enough.'],
           toomuch: ['Skip one part of it this week.', 'You can pick it up again next week.', 'Which part could you skip?'],
           unsure: ['Make a plan that works even if you never find out.', 'Then it matters less if the answer takes a while.'],
           holding: ['Go along with the change for a month and see.', 'A month is long enough to get used to it.'],
           perfect: ['Leave one part of it a bit plain.', 'Not every part has to be special.', 'Which part could be plain?'],
-          tired: ['Say yes to the next person who offers to help.', 'Have one small job ready to give them.', 'What small job could you give them?'],
+          tired: ['Say yes to the next person who offers to help.', 'People like knowing exactly what to do.', 'What small job could you give them?'],
         },
         reversed: {
           unsaid: ['Wait for a calm day this week, then say it.', 'It’s easier for people to listen when nobody’s in a rush.', 'Which day looks the calmest?'],
@@ -496,27 +498,27 @@ window.tarotLines = {
       name: 'Justice',
       here: {
         upright: [
-          { stage: 'shared', say: 'This needs to be settled fairly, and it can be.' },
-          { stage: 'ending', say: 'This is close to being settled.' },
+          { stage: 'shared', say: 'There’s something to settle between people, and it can be done fairly.' },
+          { stage: 'ending', say: 'Something is close to being settled, and it looks like it’ll be settled fairly.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'Something about this isn’t fair.' },
-          { stage: 'shared', say: 'There are two sides to this, and only one is being heard.' },
+          { stage: 'hard', say: 'Something isn’t fair, and it’s hard to just let it go.' },
+          { stage: 'shared', say: 'There are two sides to something, and only one of them is being heard.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'perfect', say: 'One small mistake is getting all the attention.' },
-          { kind: 'perfect', say: 'The bar for this is set very high.' },
+          { kind: 'perfect', say: 'The bar is set so high that nothing gets over it.' },
         ],
         reversed: [
-          { kind: 'unsure', say: 'Part of the story is missing.' },
+          { kind: 'unsure', say: 'Part of the story is missing, and nobody’s sure which part.' },
           { kind: 'unsaid', say: 'Nobody wants to go first and admit their half of it.' },
         ],
       },
       try: {
         upright: {
-          unsaid: ['Give them the facts, and your part in it too.', 'It’s easier for them to be honest if you go first.', 'Which part of it was yours?'],
+          unsaid: ['Tell them how it looks from your side, then ask for theirs.', 'It’s easier for them to be honest if you go first.', 'What would you want them to know?'],
           waiting: ['Write down the next three steps, then do one of them.', 'With one done, the other two won’t look so big.', 'What are the three steps?'],
           toomuch: ['Work out how many hours each part takes, and cut the worst one.', 'The numbers make it easier to choose.', 'Which part takes the most hours?'],
           unsure: ['Get the facts in one place before deciding anything.', 'It’ll be easier to see what’s still missing.', 'What do you know for sure so far?'],
@@ -529,7 +531,7 @@ window.tarotLines = {
           waiting: ['It may never feel completely certain. Do the next part anyway.', 'You’ll know more after doing it than before.'],
           toomuch: ['Say no to the next thing somebody asks for.', 'You can say yes to the one after that.'],
           unsure: ['Ask to hear the other side of it.', 'It may explain the part that doesn’t make sense.', 'Which part doesn’t make sense?'],
-          holding: ['Write down what the old way got wrong, and fix one of those.', 'One fix is plenty to start with.', 'What would you fix first?'],
+          holding: ['Write down what didn’t work about the old way, and do one of those differently.', 'One change is plenty to start with.', 'What would you change first?'],
           perfect: ['Forgive one mistake in it and move on.', 'It’s one mistake, and there’s a lot that’s fine.', 'Which mistake would you let go?'],
           tired: ['Hand back one job that isn’t really yours.', 'That’s one less thing to carry around all week.', 'Which job isn’t really yours?'],
         },
@@ -539,22 +541,22 @@ window.tarotLines = {
       name: 'The Hanged Man',
       here: {
         upright: [
-          { stage: 'stuck', say: 'This is on pause. It isn’t moving at the moment.' },
-          { stage: 'stuck', say: 'This is waiting on something.' },
+          { stage: 'stuck', say: 'Something is on pause, and it isn’t going to move by itself.' },
+          { stage: 'stuck', say: 'Something can’t go ahead yet, because it depends on something else.' },
         ],
         reversed: [
-          { stage: 'stuck', say: 'This has been on hold for too long.' },
-          { stage: 'hard', say: 'This asks for a lot, and not much comes back.' },
+          { stage: 'stuck', say: 'Something has been on hold for longer than anyone planned.' },
+          { stage: 'hard', say: 'More goes into something than comes back out, and it’s been like that for a while.' },
         ],
       },
       snag: {
         upright: [
           { kind: 'unsaid', say: 'Staying quiet is being taken for a yes.' },
-          { kind: 'waiting', say: 'There’s no end date on the waiting.' },
+          { kind: 'waiting', say: 'It’s waiting, and nobody’s said until when.' },
         ],
         reversed: [
-          { kind: 'waiting', say: 'Looking for a sign before doing the next part.' },
-          { kind: 'tired', say: 'It’s taking up the evenings that were meant for rest.' },
+          { kind: 'waiting', say: 'Somebody’s looking for a sign before doing the next part.' },
+          { kind: 'tired', say: 'It takes up a lot of time, and there isn’t much left for rest.' },
         ],
       },
       try: {
@@ -573,7 +575,7 @@ window.tarotLines = {
           toomuch: ['Give up one part that isn’t giving anything back.', 'That time can go to a part that does.', 'Which part gives the least back?'],
           unsure: ['Ask for a straight answer.', 'Even “I don’t know” would tell you something.'],
           holding: ['Do one part of it a new way, and leave the rest alone.', 'That way it isn’t a big risk.', 'Which part would you try it on?'],
-          perfect: ['Give up on one small detail.', 'You’ll be the only one who knows it’s missing.', 'Which detail could go?'],
+          perfect: ['Pick one small detail that doesn’t matter much, and let it go.', 'Most people won’t notice, and the rest won’t mind.', 'Which detail could go?'],
           tired: ['Skip one job this week and rest in that time.', 'Pick one that nobody’s waiting on.', 'Which job could you skip?'],
         },
       },
@@ -582,12 +584,12 @@ window.tarotLines = {
       name: 'Death',
       here: {
         upright: [
-          { stage: 'ending', say: 'This is coming to an end.' },
-          { stage: 'ending', say: 'This is on its last stretch.' },
+          { stage: 'ending', say: 'Something is coming to an end, with a bit of tidying up left to do.' },
+          { stage: 'ending', say: 'It’s the last stretch of something, with only a little way to go.' },
         ],
         reversed: [
-          { stage: 'ending', say: 'This is nearly over, but it’s dragging on.' },
-          { stage: 'ending', say: 'This is taking a long time to end.' },
+          { stage: 'ending', say: 'Something should be over by now, but it’s dragging on.' },
+          { stage: 'ending', say: 'It can take a long time for something to end, even when it’s nearly there.' },
         ],
       },
       snag: {
@@ -596,7 +598,7 @@ window.tarotLines = {
           { kind: 'unsaid', say: 'Everyone acts fine about it, so nobody knows something’s wrong.' },
         ],
         reversed: [
-          { kind: 'holding', say: 'It’s hard to give up the old way.' },
+          { kind: 'holding', say: 'It’s hard to give up the old way, even when it isn’t helping.' },
           { kind: 'holding', say: 'The old way keeps needing to be patched up.' },
         ],
       },
@@ -605,14 +607,14 @@ window.tarotLines = {
           unsaid: ['Say it once, clearly, and leave it there.', 'You don’t have to keep explaining it.', 'What’s the clearest way to put it?'],
           waiting: ['Cross one other thing off this week, and use the time for this.', 'An hour would probably be enough to get going.', 'What could you cross off?'],
           toomuch: ['Drop one part of it completely this week.', 'It may feel strange for a day, and then it’s just gone.', 'Which part would you drop?'],
-          unsure: ['Put the guesses aside and go through the facts again.', 'There may be more to go on than it feels like.', 'Which parts are facts, and which are guesses?'],
+          unsure: ['Put the guesses aside and go through the facts again.', 'Some of what’s worrying may only be a guess.', 'Which parts are facts, and which are guesses?'],
           holding: ['Pick the new way each time this week.', 'It’ll feel odd for a few days, and then less odd.'],
           perfect: ['Say “that’s enough,” and stop there.', 'It may be hard to leave alone for a day or two.'],
           tired: ['Give one job away for good.', 'Somebody else might even like doing it.', 'Which job would you give away?'],
         },
         reversed: {
           unsaid: ['Say the hard part first. The rest is easier.', 'Once that part’s out, it’s just a conversation.', 'Which part is the hard one?'],
-          waiting: ['Put one other thing away, then do this.', 'It’s easier to get to with something else out of the way.', 'What could you put away first?'],
+          waiting: ['Put one other thing away, then do the next part of it.', 'It’s easier to get to with something else out of the way.', 'What could you put away first?'],
           toomuch: ['Drop the smallest part first.', 'It’s good practice for the bigger ones.', 'Which part is the smallest?'],
           unsure: ['Pick the part that makes the least sense, and ask about that.', 'The rest might fall into place after it.', 'Who could explain that part?'],
           holding: ['Let go of one small piece of the old way.', 'Start with a piece you wouldn’t miss.', 'Which piece would be easiest to let go of?'],
@@ -625,32 +627,32 @@ window.tarotLines = {
       name: 'Temperance',
       here: {
         upright: [
-          { stage: 'going', say: 'This is in good balance, or close to it.' },
-          { stage: 'going', say: 'This is coming along slowly, and slowly is working.' },
+          { stage: 'going', say: 'Something is going at a good, steady pace at the moment.' },
+          { stage: 'going', say: 'Something is coming along slowly, and slowly is working.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'This is out of balance. It’s taking up too much room.' },
-          { stage: 'hard', say: 'This and something else want the same hours.' },
+          { stage: 'hard', say: 'Something is out of balance. It’s taking up too much room.' },
+          { stage: 'hard', say: 'Two things want the same hours, and one of them keeps losing.' },
         ],
       },
       snag: {
         upright: [
-          { kind: 'toomuch', say: 'There are about five things to fix, all at the same time.' },
+          { kind: 'toomuch', say: 'There are a few things to fix, and they all came up at the same time.' },
           { kind: 'unsaid', say: 'Everybody’s trying to be nice, so nobody’s saying what they really want.' },
         ],
         reversed: [
           { kind: 'toomuch', say: 'All of it feels urgent, so none of it gets finished.' },
-          { kind: 'toomuch', say: 'There’s too much of it on one day.' },
+          { kind: 'toomuch', say: 'Too much of it lands on the same day.' },
         ],
       },
       try: {
         upright: {
           unsaid: ['Pick a quiet moment and just say it.', 'There won’t be a perfect moment, so a quiet one will do.'],
           waiting: ['Do a little today and a little tomorrow.', 'By the weekend there’ll be something to show for it.'],
-          toomuch: ['Do half today and leave the other half for Wednesday.', 'Half is a fair day’s work.', 'Which half would you do first?'],
+          toomuch: ['Do half of it today and leave the other half for later in the week.', 'Half is a fair day’s work.', 'Which half would you do first?'],
           unsure: ['Ask two people, and look for the part where they agree.', 'That’s probably the part you can trust.', 'Which two people would you ask?'],
           holding: ['Keep some of the old steps and swap out the others.', 'The good parts are worth keeping.', 'Which steps are worth keeping?'],
-          perfect: ['Aim for the middle. It doesn’t have to be the best one.', 'The middle is still pretty good.'],
+          perfect: ['Aim for good enough. It doesn’t have to be the best.', 'Good enough is still pretty good.'],
           tired: ['Trade an hour of it for an hour of rest.', 'You’ll get some of that hour back in energy.', 'Which hour would you trade?'],
         },
         reversed: {
@@ -668,12 +670,12 @@ window.tarotLines = {
       name: 'The Devil',
       here: {
         upright: [
-          { stage: 'stuck', say: 'This has turned into the same thing every week.' },
-          { stage: 'hard', say: 'This is hard to walk away from, even when it isn’t much fun.' },
+          { stage: 'stuck', say: 'Something keeps going the same way every week, and it’s hard to change.' },
+          { stage: 'hard', say: 'It’s hard to walk away from something, even on the days when it’s no fun.' },
         ],
         reversed: [
-          { stage: 'ending', say: 'This is winding down.' },
-          { stage: 'ending', say: 'The worst of this is nearly over.' },
+          { stage: 'ending', say: 'Something is winding down, and there isn’t much of it left.' },
+          { stage: 'ending', say: 'The worst of something is over, and the rest should be easier.' },
         ],
       },
       snag: {
@@ -692,7 +694,7 @@ window.tarotLines = {
           waiting: ['Do it tonight, then do something fun.', 'The fun part will be better with this done.', 'What’s the fun thing for after?'],
           toomuch: ['Find one part that’s easy to say no to, and say no to it.', 'The next no will be easier.', 'What would be easiest to say no to?'],
           unsure: ['Check where the story came from before you believe it.', 'It may have changed a bit on the way to you.', 'Who did you hear it from first?'],
-          holding: ['Go one day without the old way and see how that feels.', 'It might be a relief.'],
+          holding: ['Go one day without the old way and see how that feels.', 'It might be a relief. If it isn’t, the old way is still there.'],
           perfect: ['Add up the hours going into the small fixes.', 'Then decide if they’re worth it.', 'Which one takes the most time?'],
           tired: ['Hand off the part that wears you out the most.', 'The rest will feel lighter without it.', 'Who might not mind doing it?'],
         },
@@ -711,12 +713,12 @@ window.tarotLines = {
       name: 'The Tower',
       here: {
         upright: [
-          { stage: 'hard', say: 'Something about this has broken, or just came out.' },
-          { stage: 'hard', say: 'The plan for this isn’t working anymore.' },
+          { stage: 'hard', say: 'Something has broken, or something that was hidden just came out.' },
+          { stage: 'hard', say: 'Something was planned one way, and that isn’t working anymore.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'This is shaky, and people can tell.' },
-          { stage: 'hard', say: 'There’s a problem with this that hasn’t blown up yet.' },
+          { stage: 'hard', say: 'Something is a bit shaky at the moment, and people can tell.' },
+          { stage: 'hard', say: 'Something has a problem in it, and it’s still early enough to fix.' },
         ],
       },
       snag: {
@@ -736,7 +738,7 @@ window.tarotLines = {
           toomuch: ['Take one thing off the list, even if you’ve started it.', 'The rest will be easier with one less.', 'What’s coming off the list?'],
           unsure: ['Go straight to the question you’d rather not ask.', 'It’s probably the one that matters.', 'Who could answer it?'],
           holding: ['Stop doing it the old way this week, even if there’s no new way yet.', 'You can take a few days to pick a new one.'],
-          perfect: ['Let one thing go wrong, and see how little happens.', 'Most small mistakes don’t lead to anything.', 'Which small mistake could you leave in?'],
+          perfect: ['Leave one small mistake in, and see if anybody minds.', 'Most small mistakes don’t lead to anything.', 'Which mistake would that be?'],
           tired: ['Put it all down for tonight, and deal with it tomorrow.', 'Nothing about it will change overnight.'],
         },
         reversed: {
@@ -754,12 +756,12 @@ window.tarotLines = {
       name: 'The Star',
       here: {
         upright: [
-          { stage: 'going', say: 'This is getting better after a hard time.' },
-          { stage: 'going', say: 'There’s good reason to be hopeful about this.' },
+          { stage: 'going', say: 'Something is getting better, after a harder stretch.' },
+          { stage: 'going', say: 'There’s good reason to be hopeful, because something is starting to work.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'It’s hard to feel hopeful about this at the moment.' },
-          { stage: 'stuck', say: 'This has lost some of its shine.' },
+          { stage: 'hard', say: 'It’s hard to feel hopeful about something at the moment.' },
+          { stage: 'stuck', say: 'Something was exciting at first, and now it’s just sitting there.' },
         ],
       },
       snag: {
@@ -768,7 +770,7 @@ window.tarotLines = {
           { kind: 'holding', say: 'The old way feels safer, so it keeps coming back.' },
         ],
         reversed: [
-          { kind: 'tired', say: 'Everybody’s tired.' },
+          { kind: 'tired', say: 'Everybody’s tired, so even the easy parts take longer.' },
           { kind: 'tired', say: 'It’s on somebody’s mind all day, so there’s no real rest from it.' },
         ],
       },
@@ -797,12 +799,12 @@ window.tarotLines = {
       name: 'The Moon',
       here: {
         upright: [
-          { stage: 'stuck', say: 'It’s hard to see this clearly yet.' },
-          { stage: 'stuck', say: 'Half of this is facts and half of it is guessing.' },
+          { stage: 'stuck', say: 'It’s hard to see something clearly yet, so it isn’t moving.' },
+          { stage: 'stuck', say: 'Something is half facts and half guessing, and it’s stuck in between.' },
         ],
         reversed: [
-          { stage: 'going', say: 'This is clearer than it was, and going the right way.' },
-          { stage: 'ending', say: 'The confusing part of this is over, and there isn’t much left.' },
+          { stage: 'going', say: 'Something is clearer than it was, and it’s going the right way.' },
+          { stage: 'ending', say: 'The confusing part of something is over, and there isn’t much left to do.' },
         ],
       },
       snag: {
@@ -840,12 +842,12 @@ window.tarotLines = {
       name: 'The Sun',
       here: {
         upright: [
-          { stage: 'going', say: 'This is good. It really is going well.' },
-          { stage: 'going', say: 'There’s a lot to enjoy about this.' },
+          { stage: 'going', say: 'Something is going well, and most people would be happy with it.' },
+          { stage: 'going', say: 'Something is going nicely, and there’s a lot in it to enjoy.' },
         ],
         reversed: [
-          { stage: 'going', say: 'This is going better than it feels.' },
-          { stage: 'going', say: 'This is fine, just a little flat.' },
+          { stage: 'going', say: 'It may not feel like it, but something is going well.' },
+          { stage: 'going', say: 'Something is going fine. It’s just a little flat at the moment.' },
         ],
       },
       snag: {
@@ -854,7 +856,7 @@ window.tarotLines = {
           { kind: 'toomuch', say: 'There’s so much going on that nobody’s checking the details.' },
         ],
         reversed: [
-          { kind: 'unsure', say: 'Everybody’s assuming it’s fine, and nobody’s checked.' },
+          { kind: 'unsure', say: 'Nobody’s checked how it’s really going, so it’s all guesses.' },
           { kind: 'unsaid', say: 'It’s hard to find a good time to bring it up.' },
         ],
       },
@@ -862,16 +864,16 @@ window.tarotLines = {
         upright: {
           unsaid: ['Say hello first, then say what’s on your mind.', 'A friendly start makes the rest easier.'],
           waiting: ['Start with the part that’s fun.', 'There’s no rule that the boring part goes first.', 'Which part is the fun one?'],
-          toomuch: ['Keep the part you enjoy and drop one you don’t.', 'You’ll do more of it if you like it.', 'Which part would you gladly drop?'],
+          toomuch: ['Keep the part you enjoy and drop one you don’t.', 'It’s easier to keep going with less to do.', 'Which part would you gladly drop?'],
           unsure: ['Ask a direct question, and write down the answer.', 'Then you don’t have to go back over it later.', 'What would you ask?'],
           holding: ['Do it a new way, one you’ve always wanted to try.', 'This is as good a time as any.', 'What have you always wanted to try?'],
           perfect: ['Go and have some fun, and leave it alone for the day.', 'It doesn’t need you every day.'],
-          tired: ['Spend an afternoon outside, and leave all of this at home.', 'You’ll come back to it in a better mood.', 'Where would you go?'],
+          tired: ['Spend an afternoon outside, and leave all of it at home.', 'You’ll come back to it in a better mood.', 'Where would you go?'],
         },
         reversed: {
           unsaid: ['Start with something nice, then get to the point.', 'Just don’t get stuck on the nice part.', 'What’s something nice you could start with?'],
           waiting: ['Do it badly and have some fun with it.', 'You can do it properly next time.'],
-          toomuch: ['Pick one part for today, and take a proper lunch.', 'The rest will still be there at two o’clock.'],
+          toomuch: ['Pick one part for today, and take a proper lunch.', 'The rest can wait until after a break.'],
           unsure: ['Find one thing you can check today, and check it.', 'One thing you know is better than a day of wondering.', 'What could you check today?'],
           holding: ['Do one part of it differently, just for fun.', 'If that part goes better, change another one.', 'Which part would be fun to change?'],
           perfect: ['Check it once more, then leave it.', 'One check catches most of it.'],
@@ -883,17 +885,17 @@ window.tarotLines = {
       name: 'Judgement',
       here: {
         upright: [
-          { stage: 'ending', say: 'This is almost settled. There’s one part to go.' },
-          { stage: 'new', say: 'This is a second chance, so it’s starting over.' },
+          { stage: 'ending', say: 'Something is almost settled, with only one part to go.' },
+          { stage: 'new', say: 'Something is getting a second chance, so it’s starting over.' },
         ],
         reversed: [
-          { stage: 'hard', say: 'An old mistake is still hanging over this.' },
-          { stage: 'stuck', say: 'This keeps coming back up.' },
+          { stage: 'hard', say: 'Something from a while ago still isn’t sorted out, and it’s making things harder.' },
+          { stage: 'stuck', say: 'Something old keeps coming back, even after it seemed finished.' },
         ],
       },
       snag: {
         upright: [
-          { kind: 'waiting', say: 'The reminder keeps getting snoozed.' },
+          { kind: 'waiting', say: 'It keeps getting put off until tomorrow, and then tomorrow comes.' },
           { kind: 'holding', say: 'The plan is to do it the same way as last time, and last time wasn’t great.' },
         ],
         reversed: [
@@ -917,8 +919,8 @@ window.tarotLines = {
           toomuch: ['Move one thing to next week, and don’t add anything new.', 'Most things can wait a few days.', 'What could move to next week?'],
           unsure: ['Ask whoever’s in charge of it, even if you’ve asked before.', 'They may know more by now.'],
           holding: ['Pick the part that bothers you most, and do it another way.', 'The rest can stay the same for now.', 'Which part bothers you most?'],
-          perfect: ['Stop grading it.', 'Nobody else is keeping score.'],
-          tired: ['Go easy on yourself today. A kid who tried this hard would get a snack.', 'So have a snack.'],
+          perfect: ['Stop checking how good it is, and let it be finished.', 'Nobody else is keeping score.'],
+          tired: ['Go easy on yourself today. It’s fine if not much gets done.', 'Being hard on yourself won’t make it go any faster.'],
         },
       },
     },
@@ -926,22 +928,22 @@ window.tarotLines = {
       name: 'The World',
       here: {
         upright: [
-          { stage: 'ending', say: 'This is finished, or very close.' },
-          { stage: 'ending', say: 'This has come a long way, and it’s nearly done.' },
+          { stage: 'ending', say: 'Something is finished, or so close that it nearly counts.' },
+          { stage: 'ending', say: 'Something has come a long way, and it’s nearly done.' },
         ],
         reversed: [
-          { stage: 'ending', say: 'This is almost done, except for one last piece.' },
-          { stage: 'stuck', say: 'This is ninety percent done, and it’s staying at ninety.' },
+          { stage: 'ending', say: 'Something is almost done, except for one last piece.' },
+          { stage: 'stuck', say: 'Something got to ninety percent done, and it’s staying at ninety.' },
         ],
       },
       snag: {
         upright: [
-          { kind: 'unsure', say: 'It isn’t clear what happens next.' },
-          { kind: 'toomuch', say: 'People keep asking for a bit more.' },
+          { kind: 'unsure', say: 'It isn’t clear what happens next, and nobody’s asked.' },
+          { kind: 'toomuch', say: 'People keep asking for a bit more, and nobody’s said no.' },
         ],
         reversed: [
           { kind: 'perfect', say: 'It keeps getting touched up, so it never gets shown to anyone.' },
-          { kind: 'toomuch', say: 'There’s always one more part to add.' },
+          { kind: 'toomuch', say: 'There’s always one more part to add, so it keeps getting bigger.' },
         ],
       },
       try: {
@@ -951,7 +953,7 @@ window.tarotLines = {
           toomuch: ['Finish one part completely before starting another.', 'It’s nice to be able to cross something off.', 'Which part would you finish first?'],
           unsure: ['Write down everything that’s known so far. See what’s missing.', 'There may only be one or two gaps.', 'What’s still missing?'],
           holding: ['Finish up with the old way, and tell people you’re changing it.', 'They’ll help you stick to it.', 'Who would you tell?'],
-          perfect: ['Decide what “done” means, and stop when it gets there.', 'Otherwise there’s always one more thing.', 'How far off is it now?'],
+          perfect: ['Decide what “done” means, and stop when it gets there.', 'Otherwise there’s always one more thing.', 'How close is it already?'],
           tired: ['Count what’s done so far, and rest before the next part.', 'It’s probably more than it feels like.', 'What’s done already?'],
         },
         reversed: {
@@ -966,194 +968,195 @@ window.tarotLines = {
       },
     },
   ],
-  // What the first two cards add up to: the stage, then the trouble.
+  // The first two cards as one thought: the stage, then the trouble.
   together: {
     new: {
       unsaid: [
-        'Not much is decided yet, so it’s a good time to say something.',
-        'This is new, and one short talk now would clear a lot up.',
+        'Something new has been on your mind, and there’s a part of it that hasn’t been said yet. It’s early, so nobody will mind if it comes out a bit rough.',
+        'You’re near the start of something, and it would be easier if it were out in the open. It doesn’t have to be all worked out before you bring it up.',
       ],
       waiting: [
-        'It hasn’t really begun, and more waiting won’t change that.',
-        'Nothing’s lost yet. This only needs a first step.',
+        'Something new has been on your mind, and the first step keeps getting pushed back. It can be a very small step.',
+        'There’s something you’d like to start, but it never feels like quite the right time. Most things start before anyone feels ready.',
       ],
       toomuch: [
-        'There’s a lot going on already, so a small start will be easier to manage.',
-        'This is only getting started. It doesn’t need everything at once.',
+        'Something new has been on your mind, but there’s already a lot going on around it. Starting with just one piece is still starting.',
+        'You’re near the start of something, and there’s already a lot to keep track of. It can stay small for a while.',
       ],
       unsure: [
-        'It’s normal not to know much at the start. A few facts would make it a lot less scary.',
-        'There isn’t much to go on yet, so most of what anyone thinks about it is still a guess.',
+        'Something new has been on your mind, and there’s a lot about it that nobody knows yet. That’s normal this early, and it gets clearer.',
+        'You’re near the start of something, and it’s mostly questions so far. The answers usually come once it’s going.',
       ],
       holding: [
-        'It’s early, so this is a good time to drop the old way.',
-        'Nothing’s set yet, so it’s easy to change how it’s done.',
-      ],
-      tired: [
-        'It’s hard to start something while worn out. The idea may be fine.',
-        'There’s nothing wrong with the idea. It would go faster with some rest and some help.',
+        'Something new has been on your mind, but the old way of doing things keeps getting in. It’s early enough to do it differently.',
+        'You’re near the start of something, but the old habits make it harder to begin. It’s okay if it takes a few tries.',
       ],
       perfect: [
-        'It’s early, so it’s allowed to be rough.',
-        'This is only the start, and it’s already being held to a high standard.',
+        'Something new has been on your mind, and it’s already being held to a high standard. It’s allowed to be a bit messy at the start.',
+        'You’re near the start of something, and there’s already pressure to get it right. Everybody’s bad at things when they’re new.',
+      ],
+      tired: [
+        'Something new has been on your mind, but there isn’t much energy to start it with. It’s okay to rest first. The idea will keep.',
+        'There’s something you’d like to start, and it’s come along at a tiring time. Going slowly is fine.',
       ],
     },
     going: {
       unsaid: [
-        'Most of this is working, so it can handle an honest talk.',
-        'This is going well enough that saying something won’t break it.',
+        'Something’s been going well, but there’s a part of it that hasn’t been said. Bringing it up won’t undo the good parts.',
+        'What’s on your mind is mostly good, with one quiet thing underneath. It’s okay to like how it’s going and still have something to say.',
       ],
       waiting: [
-        'Most of this is working. It only needs a small push.',
-        'Nothing’s really wrong here, so there’s no need to wait.',
+        'Something’s been going well, but it’s waiting on one more step. It’s in good shape, so that step may be easier than it looks.',
+        'What’s on your mind is mostly good, and it’s only waiting on the next part. It looks ready, whenever you want to start.',
       ],
       toomuch: [
-        'This is going well, and that makes it easy to pile more on.',
-        'Most of this is working. There’s just too much to keep track of.',
+        'Something’s been going well, and more keeps getting added to it. It could stay the size it is now and still be good.',
+        'What’s on your mind is mostly good, but it’s a lot to keep up with. Even a good thing can be too much in one week.',
       ],
       unsure: [
-        'This is going fine at the moment. It’s still worth getting the facts.',
-        'The part that’s known looks good. The worry is about the rest.',
+        'Something’s been going well, but there’s a question in the back of your mind about it. You can ask about it and still enjoy the rest.',
+        'What’s on your mind is mostly good, except for the part nobody’s sure about. It makes sense to want to know.',
       ],
       holding: [
-        'This is going well, so there’s room to change how it’s done.',
-        'This is going well, and it could go even better with a few changes.',
-      ],
-      tired: [
-        'This is going well, but keeping it that way is wearing somebody out.',
-        'The work is going fine. The person doing it could use a break.',
+        'Something’s been going well, but part of it is still done the old way. That part can change without touching the good parts.',
+        'What’s on your mind is mostly good, and it’s ready for a small change. That doesn’t mean the old way was wrong.',
       ],
       perfect: [
-        'This is already going well. A few small flaws won’t change that.',
-        'This already works, so it’s safe to let it go a little.',
+        'Something’s been going well, but it’s hard to see that when you’re looking at the small stuff. From a few steps back, it probably looks good.',
+        'What’s on your mind is mostly good, even if it doesn’t feel good enough. It probably looks better to everyone else.',
+      ],
+      tired: [
+        'Something’s been going well, but it’s been taking a lot of energy to keep it that way. It’s okay to be proud of it and tired of it.',
+        'What’s on your mind is mostly good, and it still wears you out. Something can go well and need a break.',
       ],
     },
     hard: {
       unsaid: [
-        'This is hard, and it’s harder when nobody talks about it.',
-        'People can’t help much with this until somebody says something.',
+        'Something’s been weighing on you lately, and it’s harder when nobody’s talking about it. It’s okay to say it’s been hard.',
+        'There’s something hard on your mind, and not everybody knows about it. It might feel lighter once somebody does.',
       ],
       waiting: [
-        'This isn’t much fun right now, and waiting won’t make it better.',
-        'It won’t sort itself out, and putting it off makes it take longer.',
+        'Something’s been weighing on you lately, and putting it off hasn’t made it any lighter. Doing a little of it might.',
+        'There’s something hard on your mind, and it makes sense that it keeps getting left for later. A small start still counts.',
       ],
       toomuch: [
-        'This is hard enough without everything else piled on top.',
-        'It’s hard to do any of this well when there’s this much of it.',
+        'Something’s been weighing on you lately, and there’s a lot to do at once. Nobody could get to all of that in one week.',
+        'There’s something hard on your mind, and there’s a lot of it to keep track of. Some of it can wait.',
       ],
       unsure: [
-        'This is hard, and not knowing makes it feel even worse.',
-        'Some of this is a real problem and some of it is guessing. It helps to know which is which.',
+        'Something’s been weighing on you lately, and not knowing makes it worse. You can say you don’t know yet. Most people will understand.',
+        'There’s something hard on your mind, and nobody seems to have the full story. Some of it may turn out better than it looks.',
       ],
       holding: [
-        'This isn’t easy, and the old way isn’t making it easier.',
-        'Part of what’s hard here is the way it’s being done.',
-      ],
-      tired: [
-        'This is hard, and it’s harder when somebody’s worn out. Rest and help come first.',
-        'It’s hard to fix anything while worn out. That’s the first thing to take care of.',
+        'Something’s been weighing on you lately, and the old way of handling it isn’t helping much. It’s okay to want something different.',
+        'There’s something hard on your mind, and the way it’s being done makes it harder. You’re allowed to change that.',
       ],
       perfect: [
-        'This is hard enough already. It’s all right to let some of it be average.',
-        'This is a hard one, so “okay” would be a good result.',
+        'Something’s been weighing on you lately, and trying to get it exactly right adds to it. It doesn’t have to be perfect.',
+        'There’s something hard on your mind, and it’s being held to a very high standard. When something’s hard, just getting it done is enough.',
+      ],
+      tired: [
+        'Something’s been weighing on you lately, and it’s wearing you out. It’s okay to say so, and it’s okay to rest.',
+        'There’s something hard on your mind, and it’s been a tiring time. You don’t have to carry all of it this week.',
       ],
     },
     stuck: {
       unsaid: [
-        'Nothing much will change here until somebody brings it up.',
-        'This is stuck on something that hasn’t been said. Once it’s said, it can move.',
+        'Something’s been stuck lately, and part of the reason is that nobody’s talked about it. Somebody has to bring it up first, and it could be you.',
+        'What’s on your mind hasn’t moved in a while, and there’s something about it that still needs saying. Once it’s said, the rest should be easier.',
       ],
       waiting: [
-        'There’s one next part that isn’t getting done. That’s the one to do.',
-        'It’s been sitting there. A little time on it would help.',
+        'Something’s been stuck lately, and it’s gotten easy to leave it there. Even after a long wait, it can start again.',
+        'What’s on your mind hasn’t moved in a while, and it’s hard to say when it will. The next step can be a small one.',
       ],
       toomuch: [
-        'There’s more here than anyone can do at once. Fewer parts would move faster.',
-        'It won’t get moving with more added to it.',
+        'Something’s been stuck lately, and with so much else going on, that’s no surprise. Putting a few things down would help.',
+        'What’s on your mind hasn’t moved in a while, and there’s a lot still to do on it. It doesn’t all have to be done at once.',
       ],
       unsure: [
-        'This can’t move on until somebody finds out a bit more.',
-        'It’s hard to do much about this with so little to go on. One good fact would help.',
+        'Something’s been stuck lately, because it’s hard to decide much without the facts. It’s okay not to know yet.',
+        'What’s on your mind hasn’t moved in a while, and there’s still something to find out. One answer could be enough to get it going.',
       ],
       holding: [
-        'The old way isn’t getting this anywhere, so it’s worth trying another.',
-        'It’s stuck, and doing the same thing again won’t change that.',
-      ],
-      tired: [
-        'This isn’t moving because whoever’s doing it is worn out.',
-        'It’s stuck, and more hours won’t fix that. A break or some help might.',
+        'Something’s been stuck lately, and doing it the usual way hasn’t helped. Trying another way once wouldn’t hurt.',
+        'What’s on your mind hasn’t moved in a while, and the old way isn’t helping it along. Some of that can go now.',
       ],
       perfect: [
-        'This isn’t moving because nothing about it seems good enough yet.',
-        'It’s stuck on the details. Most of them can wait.',
+        'Something’s been stuck lately, and trying to get every part right makes it harder to move. Good enough is fine for most of it.',
+        'What’s on your mind hasn’t moved in a while, and the small details are holding it up. Most of them can wait.',
+      ],
+      tired: [
+        'Something’s been stuck lately, and there isn’t much energy left to push it. It’s okay to stop pushing for a bit.',
+        'What’s on your mind hasn’t moved in a while, and it’s hard to push it along without enough rest. A break might do more than another try.',
       ],
     },
     ending: {
       unsaid: [
-        'It’s nearly over, and there’s still something worth saying.',
-        'It’s almost done, but something still needs to be said.',
+        'Something’s been weighing on you lately, but it’s close to being settled. It’s okay to say it’s been hard.',
+        'What’s on your mind is nearly over, but there’s one thing left to say. It’s okay to say it now, even this late.',
       ],
       waiting: [
-        'There’s only a bit left, and it keeps getting left for later.',
-        'This is nearly done, and a small push would finish it.',
+        'Something’s been on your mind lately, and it’s nearly done, but the last bit keeps getting left. It’s only a small bit, and then you can stop thinking about it.',
+        'What’s on your mind is nearly over, and it only needs one more push. After that, you can put it down.',
       ],
       toomuch: [
-        'This is nearly done, as long as nothing new gets added.',
-        'There’s only a bit left, so it’s fine to do one part at a time.',
+        'Something’s been on your mind lately, and it’s hard to finish it with so much going on. The last part can wait for a quieter day.',
+        'What’s on your mind is nearly over, but there’s still a lot going on around it. The last part can be done one piece at a time.',
       ],
       unsure: [
-        'This is nearly done, but one part of it still isn’t clear.',
-        'It’s almost over, and a clear answer would help finish it.',
+        'Something’s been on your mind lately, and it’s close to over, apart from one thing that still isn’t clear. It’s worth asking now, before it’s finished.',
+        'What’s on your mind is nearly over, but it’s still hard to tell what’s true. It’ll be easier to put down once you know.',
       ],
       holding: [
-        'This is nearly done, so changing one thing now won’t cost much.',
-        'There’s only a bit left, and the old way is making it slower.',
-      ],
-      tired: [
-        'There’s only a bit left to do here, and it can be done slowly.',
-        'It’s nearly over, and somebody’s worn out from getting it this far.',
+        'Something’s been on your mind lately, and it’s nearly done, but the old way is hard to let go of. It’s okay to miss it a little.',
+        'What’s on your mind is nearly over, and some of the old way can end along with it. The good parts can stay.',
       ],
       perfect: [
-        'This is nearly finished, and the last little fixes are what’s keeping it open.',
-        'It’s almost done. It doesn’t need to be perfect to be finished.',
+        'Something’s been on your mind lately, and it’s nearly done, except that it never feels quite finished. It’s okay to leave it as it is.',
+        'What’s on your mind is nearly over, and the last little fixes are keeping it open. It’s allowed to be finished without being perfect.',
+      ],
+      tired: [
+        'Something’s been weighing on you lately, but it’s nearly over. It’s okay to be tired after getting it this far.',
+        'What’s on your mind is nearly over, and getting here took a lot out of you. The last part can go slowly.',
       ],
     },
     shared: {
       unsaid: [
-        'This involves other people, so it won’t get sorted out in one person’s head.',
-        'Everyone in this is missing part of the story. A talk would fix some of that.',
+        'Something’s been on your mind lately, and it involves other people, but it hasn’t really been talked about. They may be waiting for somebody to say it first.',
+        'What’s on your mind isn’t only about you, and somebody else has a side to it too. They might be relieved if you brought it up.',
       ],
       waiting: [
-        'Other people are in this, but it only takes one person to get it going.',
-        'Other people are in this too, and nobody’s made the next move yet.',
+        'Something’s been on your mind lately, and it involves other people, and that’s partly why it keeps getting put off. Agreeing on one next step would help.',
+        'What’s on your mind isn’t only up to you, and that makes it easy to put off. Somebody else may be glad you started.',
       ],
       toomuch: [
-        'Other people are in this too, so it’s fine to tell them it’s too much.',
-        'There’s a lot here, and the other people in it may not know how much.',
+        'Something’s been on your mind lately, and it’s a lot to take on at once. Other people are part of it, and they may be glad to help.',
+        'What’s on your mind involves other people, and it keeps getting bigger. Some of it can be shared, and some of it can wait.',
       ],
       unsure: [
-        'Other people are in this, so some of the missing answers are probably with them.',
-        'There are other people in this. Asking them would be quicker than guessing.',
+        'Something’s been on your mind lately, and it involves other people, but nobody has all the facts. Somebody else may know the part that’s missing.',
+        'What’s on your mind isn’t only about you, and it’s hard to know what’s true from one side. Hearing the other side would help.',
       ],
       holding: [
-        'Other people are in this too, and they may be ready to do it differently.',
-        'Other people are in this too, so it’s worth asking if the old way still works for them.',
-      ],
-      tired: [
-        'This doesn’t have to be done by one person. Somebody else can take a turn.',
-        'There are other people in this, and one of them could probably help.',
+        'Something’s been on your mind lately, and it involves other people, who are used to it being done a certain way. You can suggest another, and see what they say.',
+        'What’s on your mind isn’t only about you, and the old way may not suit anyone anymore. The others might be ready for a change too.',
       ],
       perfect: [
-        'This matters to somebody else too, and they’d probably be happy with less than perfect.',
-        'The other people in this probably care less about the details.',
+        'Something’s been on your mind lately, and it involves other people, but they probably aren’t checking it as closely as you’d think. Good enough will do.',
+        'What’s on your mind isn’t only yours, and it doesn’t have to be perfect for everyone. They’d probably be happy with less.',
+      ],
+      tired: [
+        'Something’s been on your mind lately, and it involves other people, but the work hasn’t been shared out evenly. You can tell them it’s a lot.',
+        'What’s on your mind involves somebody else too, and it’s a lot for one person to sort out. It’s okay to say it’s been tiring.',
       ],
     },
   },
-  // Only if the visitor says what's on their mind: that trouble, in that part of life.
+  // Only if the visitor says what's on their mind: that trouble, in that part of life. The lead runs
+  // straight into the line.
   minds: {
     work: {
       label: 'work or school',
-      lead: 'About work.',
+      lead: 'As for work,',
       lines: {
         unsaid: [
           'Talk to one person before the next meeting or class.',
@@ -1194,7 +1197,7 @@ window.tarotLines = {
     },
     somebody: {
       label: 'somebody',
-      lead: 'About them.',
+      lead: 'As for them,',
       lines: {
         unsaid: [
           'Tell them in person if you can, somewhere you can both sit down.',
@@ -1204,7 +1207,7 @@ window.tarotLines = {
         waiting: [
           'Suggest a day and a place. That’s better than “sometime.”',
           'They might be waiting too. One of you has to text first.',
-          'Tell them you’re doing it this week, so they can ask how it went.',
+          'Tell them what you’re planning, so they can ask how it went.',
         ],
         toomuch: [
           'A quiet evening together would do more than a big plan.',
@@ -1235,10 +1238,10 @@ window.tarotLines = {
     },
     choice: {
       label: 'a decision',
-      lead: 'About the decision.',
+      lead: 'As for the decision,',
       lines: {
         unsaid: [
-          'If this affects somebody else, talk to them before you pick.',
+          'If it affects somebody else, talk to them before you pick.',
           'Tell one person where you are with it, and why.',
           'If it’s already decided, tell people soon, and tell them why.',
         ],
@@ -1248,7 +1251,7 @@ window.tarotLines = {
           'There may be more than one good choice. Pick one and see.',
         ],
         toomuch: [
-          'If two are close, pick the one that’s less work.',
+          'If two choices are close, pick the one that’s less work.',
           'Stop adding options. There are enough already.',
           'Pick the one that takes up less of your week.',
         ],
@@ -1270,21 +1273,21 @@ window.tarotLines = {
         tired: [
           'Don’t decide this one tired. Give it until after a good night’s sleep.',
           'Pick the one that leaves you some free evenings.',
-          'Leave the decision until the weekend, on purpose, and rest.',
+          'It can wait until the weekend. It’s easier to choose when you’re not tired.',
         ],
       },
     },
     me: {
       label: 'me',
-      lead: 'About you.',
+      lead: '',
       lines: {
         unsaid: [
           'Write down the one sentence you most need to say.',
           'If you’re nervous, practice on a friend first.',
-          'It’s okay to say it’s been hard, if it has.',
+          'Tell somebody who’ll just listen for a bit.',
         ],
         waiting: [
-          'Choose one evening this week and keep it for this.',
+          'Ten minutes on it would be enough for one evening.',
           'Set a timer for ten minutes and stop when it rings.',
           'Tell a friend about it, so somebody asks how it’s going.',
         ],
@@ -1300,12 +1303,12 @@ window.tarotLines = {
         ],
         holding: [
           'Tell a friend you’re making a change, so they can ask how it went.',
-          'Pick one evening this week to do something different.',
-          'It’s fine to be bad at the new way for a while.',
+          'Pick one evening this week to try it a new way.',
+          'It’s fine if the new way takes a while to get used to.',
         ],
         perfect: [
-          'Do something you’re bad at, just for fun.',
-          'Leave one thing unfinished on purpose tonight.',
+          'Decide what good enough looks like, and stop there.',
+          'Pick one thing tonight that’s already good enough, and leave it alone.',
           'Let somebody help you with something small.',
         ],
         tired: [
@@ -1316,6 +1319,13 @@ window.tarotLines = {
       },
     },
   },
+  // How every reading ends, so all three cards are in it. {card} is the third one.
+  start: [
+    'The advice from {card} is a good place to start.',
+    'If you only do one thing about it, try the advice from {card}.',
+    'When you’re ready, go with the advice from {card}.',
+    'For now, the advice from {card} is enough to go on.',
+  ],
   // What the page says before any card is turned, going by the clock on the visitor's own computer.
   hints: {
     usual: 'Think of something that’s been on your mind.',
@@ -1327,7 +1337,7 @@ window.tarotLines = {
   },
   // Said first when a card lands in the same spot as last time, by spot.
   again: [
-    '{card} was the first card last time too, so this may be part of the same thing.',
+    '{card} was the first card last time too, so it may be part of the same thing.',
     '{card} was in the way last time too. It’s probably worth dealing with first.',
     '{card} was the advice last time too. It’s probably worth listening to.',
   ],

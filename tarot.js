@@ -45,25 +45,25 @@
     function plan([here, snag, advice]) {
       const stands = fresh(`${here.index}-here-${side(here)}`, CARDS[here.index].here[side(here)]);
       const trouble = fresh(`${snag.index}-snag-${side(snag)}`, CARDS[snag.index].snag[side(snag)]);
-      const [tip, after, ask] = CARDS[advice.index].try[side(advice)][trouble.kind];
-      return { stands, trouble, after, ask, says: [stands.say, trouble.say, tip] };
+      return { stands, trouble, says: [stands.say, trouble.say, CARDS[advice.index].try[side(advice)][trouble.kind].join(' ')] };
     }
 
     // What the visitor picked, if anything. It's kept for the next draw but never stored.
     let mind = '';
 
-    // All three together: what the first two add up to, what that means for the part of life they picked,
-    // then the rest of the advice. If the advice leaves an obvious question, the reading ends on it.
-    function together(hand, { stands: { stage }, trouble: { kind }, after, ask }) {
-      const [here, snag, advice] = hand;
-      const lines = [{ about: `${called(here)} and ${called(snag)}.`, text: fresh(`together-${stage}-${kind}`, LINES.together[stage][kind]) }];
-      if (mind) lines.push({ about: LINES.minds[mind].lead, text: fresh(`topic-${kind}`, LINES.minds[mind].lines[kind]) });
-      lines.push({ about: `${called(advice)}.`, text: after });
-      if (ask) lines.push({ text: ask });
+    // All three together, as one thought: the first two cards, then the part of life they picked, then the
+    // third card as the place to start.
+    function together(hand, { stands: { stage }, trouble: { kind } }) {
+      let thought = fresh(`together-${stage}-${kind}`, LINES.together[stage][kind]);
+      if (mind) {
+        const { lead, lines } = LINES.minds[mind], more = fresh(`topic-${kind}`, lines[kind]);
+        thought += ` ${lead ? `${lead} ${more.replace(/^./, first => first.toLowerCase())}` : more}`;
+      }
+      const lines = [`${thought} ${capital(fresh('start', LINES.start).replace('{card}', called(hand[2])))}`];
       const before = memory.hands.at(-1) || [];
       const back = hand.findIndex((card, place) => before[place]?.[0] === card.index);
       if (back >= 0) lines.unshift(capital(LINES.again[back].replace('{card}', called(hand[back]))));
-      return lines.map(line => line.about ? { ...line, about: capital(line.about) } : line);
+      return lines;
     }
 
     // A card's name in a sentence: "the Fool", "Strength", "the Wheel of Fortune".
@@ -213,8 +213,7 @@
       const whole = make('div', 'tarot-together');
       whole.append(make('p', 'visually-hidden', 'All together:'), ...together(hand, hand.plan).map((said, i) => {
         const line = askew(make('p'), .9);
-        if (said.about) line.append(make('b', '', said.about), ' ');
-        line.append(make('span', '', said.text || said));
+        line.append(make('span', '', said));
         line.style.setProperty('--turn', i);
         return line;
       }));
