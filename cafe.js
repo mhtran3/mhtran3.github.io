@@ -79,27 +79,50 @@
     say(on ? 'Table lamp on.' : 'Table lamp off.');
   });
 
-  // ——— The serving door: push it and it swings through, then settles. ———
-  const door = document.querySelector('.counter-door');
-  let held;
-  door?.addEventListener('click', () => {
-    say('The counter gate swings, then settles.');
-    // With reduced motion the gate simply stands open for a moment, then shut.
-    if (still()) { door.classList.add('held'); clearTimeout(held); held = setTimeout(() => door.classList.remove('held'), 1600); return; }
-    door.classList.remove('swinging'); void door.offsetWidth; door.classList.add('swinging');
+  // ——— The tarot cards and the little book ———
+  // Press one and it asks first. Its files load on the first yes, not with the page.
+  document.querySelectorAll('.counter-offer').forEach(spot => {
+    const draw = spot.dataset.draw, item = spot.querySelector('button'), offer = spot.querySelector('.offer');
+    const show = open => { offer.hidden = !open; item.setAttribute('aria-expanded', open); };
+    const no = () => { show(false); item.focus(); };
+    item.addEventListener('click', () => { show(offer.hidden); if (!offer.hidden) say(offer.firstChild.textContent); });
+    offer.querySelector('.offer-yes').addEventListener('click', () => {
+      show(false);
+      const files = document.querySelector(`#${draw}-files`);
+      if (files) {
+        // Styles first, so nothing flashes up bare.
+        const css = files.content.querySelector('link');
+        files.remove();
+        css.onload = css.onerror = () => document.head.append(document.importNode(files.content, true));
+        document.head.append(css);
+      } else item.dispatchEvent(new Event(`${draw}:open`));
+    });
+    offer.querySelector('.offer-no').addEventListener('click', no);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !offer.hidden) no(); });
+    document.addEventListener('pointerdown', e => { if (!spot.contains(e.target)) show(false); });
   });
-  door?.addEventListener('animationend', () => door.classList.remove('swinging'));
+
+  // ——— The tab ———
+  // A drink goes on it at the first sip, at each refill, and for each shot of espresso.
+  let bill = 0;
+  const charge = button => {
+    bill += Number(button.dataset.price);
+    document.querySelectorAll('.bill').forEach(el => { el.textContent = bill.toFixed(2); });
+    document.querySelector('.counter-tab').hidden = false;
+    return ` Your tab is $${bill.toFixed(2)}.`;
+  };
 
   // ——— Drinks ———
   const drinks = document.querySelector('.counter-drinks .drinks');
   if (drinks) {
     const q = s => drinks.querySelector(s);
     const matcha = q('.matcha'), level = q('.matcha-level'), ice = q('.ice'), sweat = q('.condensation');
-    const coffee = q('.coffee'), foam = q('.foam'), dome = q('.foam-dome'), dust = q('.foam-top');
+    const coffee = q('.coffee'), foam = q('.foam'), dome = q('.foam-dome');
     const che = q('.che'), cheLevel = q('.che-level');
     const cubes = [...drinks.querySelectorAll('.che .jelly rect, .che .rubies rect')].reverse();
     const sips = { matcha: 0, coffee: 0, che: 0 };
     const full = { matcha: 5, coffee: 3, che: 4 };
+    const started = {}; // the first glass of each is charged at its first sip
 
     function bob(el) {
       if (still()) return;
@@ -114,7 +137,7 @@
     function drawCoffee() {
       // The whipped egg goes first, then the dark coffee under it, then an empty cup.
       const t = sips.coffee / full.coffee;
-      dome.style.opacity = dust.style.opacity = t > 0 ? 0 : 1;
+      dome.style.opacity = t > 0 ? 0 : 1;
       foam.style.fill = t >= 1 ? '#e7e0d1' : t > .5 ? '#6e4429' : t > 0 ? '#c9984f' : '';
       foam.style.transform = `translateY(${t * 2}px) scale(${1 - t * .14})`;
       coffee.classList.toggle('empty', t >= 1);
@@ -137,10 +160,13 @@
       sweating = setTimeout(() => { sweat.style.opacity = .8; }, 3 * 60e3);
     }
     function take(name, el, draw, refresh, lines) {
-      if (sips[name] >= full[name]) { sips[name] = 0; draw(); refresh?.(); say(lines.refill); return; }
+      const button = document.querySelector(`.sip-${name}`);
+      if (sips[name] >= full[name]) { sips[name] = 0; draw(); refresh?.(); say(lines.refill + charge(button)); return; }
+      const cost = started[name] ? '' : charge(button);
+      started[name] = true;
       sips[name]++; draw(); bob(el);
       const left = full[name] - sips[name];
-      say(left === 0 ? lines.last : left <= 1 ? lines.low : lines.sip);
+      say((left === 0 ? lines.last : left <= 1 ? lines.low : lines.sip) + cost);
     }
     document.querySelector('.sip-matcha')?.addEventListener('click', () => take('matcha', matcha, drawMatcha, chill,
       { sip: 'A sip of iced matcha latte.', low: 'A sip of matcha. Not much left.', last: 'The last sip of matcha. Just ice left.', refill: 'A fresh iced matcha latte.' }));
@@ -148,21 +174,15 @@
       take('coffee', coffee, drawCoffee, warmUp, {
         sip: coffee.classList.contains('cooled') ? 'A sip of egg coffee. It has gone a little cold.' : 'A sip of egg coffee.',
         low: 'A sip of egg coffee, mostly coffee now.', last: 'The last of the egg coffee.', refill: 'A fresh egg coffee, warm again.' });
-      // An empty cup turns up something hidden under the bowl. Its files load now, not with the page.
-      const extra = document.querySelector('#under-the-bowl');
-      if (extra && sips.coffee === full.coffee) { document.head.append(extra.content.cloneNode(true)); extra.remove(); }
     });
     document.querySelector('.sip-che')?.addEventListener('click', () => {
       take('che', che, drawChe, null,
         { sip: 'A spoonful of chè: pandan jelly and coconut milk.', low: 'A spoonful of chè. Nearly gone.', last: 'The last spoonful of chè.', refill: 'Another glass of chè.' });
-      // Something is hidden behind the glass too. Its files load when it's empty, not with the page.
-      const book = document.querySelector('#behind-the-che');
-      if (book && sips.che === full.che) { document.head.append(book.content.cloneNode(true)); book.remove(); }
     });
     drawMatcha(); drawCoffee(); drawChe(); warmUp(); chill();
   }
 
-  // ——— Espresso: pull a shot. The lever comes down, the needle climbs, the cup fills. ———
+  // ——— Espresso: pull a shot. The lever comes down and the cup fills. ———
   const machine = document.querySelector('.counter-espresso .espresso');
   const pullShot = document.querySelector('.pull-shot');
   if (machine && pullShot) {
@@ -170,12 +190,13 @@
     pullShot.addEventListener('click', () => {
       if (busy) return;
       busy = true;
+      const cost = charge(pullShot);
       // A fresh cup each time: empty it instantly, then pull.
       machine.classList.add('reset'); machine.classList.remove('pulled'); void machine.getBoundingClientRect();
       machine.classList.remove('reset');
       requestAnimationFrame(() => {
         machine.classList.add('pulling');
-        say('Pulling a shot of espresso.');
+        say('Pulling a shot of espresso.' + cost);
         setTimeout(() => {
           machine.classList.remove('pulling'); machine.classList.add('pulled');
           say('A shot of espresso, with crema.');

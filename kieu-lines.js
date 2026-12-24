@@ -1,4 +1,4 @@
-// The words for the book behind the chè (kieu.js). The poem is Nguyễn Du's, in the public domain.
+// The words for the little book on the counter (kieu.js). The poem is Nguyễn Du's, in the public domain.
 window.kieuLines = {
   // In the order of the poem, so opening the book near the front gives an early line. Each one has its line
   // number, the two lines in English, the reading, what's happening in the poem, how the reading follows from

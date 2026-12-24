@@ -278,7 +278,10 @@ document.querySelectorAll('.compare').forEach(compare => {
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('is-away', !e.isIntersecting)),
       { rootMargin: '25% 0px' });
-    papers.forEach(pp => seen.observe(pp));
+    [...papers, ...document.querySelectorAll('.panel, .counter-light')].forEach(el => seen.observe(el));
+    // Once the counter hides the table, the table's light holds still.
+    const front = document.querySelector('.counter-front');
+    if (front) new IntersectionObserver(([e]) => document.body.classList.toggle('at-counter', e.isIntersecting), { rootMargin: '0% 0% -55%' }).observe(front);
   }
 })();
 

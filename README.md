@@ -13,8 +13,8 @@ Live at https://mhtran3.github.io.
 - `home.css`, `gallery.css`, `cafe.css`: base layout; fonts and stories; the café itself
 - `home.js`: turns the papers on the table, opens project stories as dialogs, plays the silent loops when they're in view, and runs the seal before-and-after
 - `lighting.js`: the time-of-day light, the time slider and the Eye candy switch
-- `cafe.js`: the things you can touch: the lamps, the espresso machine, the drinks and the counter gate
-- `tarot.js`, `tarot-lines.js`, `tarot.css`: something hidden on the counter. They load only once it's found. The words are all in `tarot-lines.js`, and the note at the top of it explains how a reading fits together
+- `cafe.js`: the things you can touch: the lamps, the espresso machine and the drinks
+- `tarot.js`, `tarot-lines.js`, `tarot.css`: the reading you can ask for at the deck of cards on the counter. They load only once someone says yes. The words are all in `tarot-lines.js`. The note at the top of it explains how a reading fits together
 - `assets/tarot/`: its pictures, numbered 00 to 21. To replace one, save the new picture as a WebP under the same number. Any size works, and about 570 by 980 pixels looks sharp on every screen. `wear.webp` is the light wear laid over them, made by `scripts/tarot/build-tarot.py`
 - `kieu.js`, `kieu-lines.js`, `kieu.css`: something else hidden on the counter. They load only once it's found, and the words are all in `kieu-lines.js`
 - `scripts/check-site.py`: checks local links, IDs and file sizes before I publish
@@ -28,7 +28,7 @@ It's plain HTML, CSS and JavaScript with no build step. To preview it, serve the
 
 ## Credits
 
-- Fonts: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, and [Fraunces](https://fraunces.undercase.xyz/) by Phaedra Charles and Flavia Zimbardi, both under the SIL Open Font License (see `assets/fonts/`).
+- Font: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, under the SIL Open Font License (see `assets/fonts/`).
 - Class of 2023 jacket photo: Denise Applewhite, Princeton University Office of Communications.
 - The game footage uses third-party sprites and environment art. The hotpot illustration depicts characters from Zenless Zone Zero.
 - The poem in `kieu-lines.js` is *Truyện Kiều* by Nguyễn Du (1765–1820), which is in the public domain.
