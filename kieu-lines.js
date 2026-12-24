@@ -105,7 +105,7 @@ window.kieuLines = {
       'They hold on to each other until the last moment. When he gets home he can’t bring himself to tell his wife about Kiều, and it causes a lot of trouble. That’s where the advice about saying things comes from.',
       '[A set of Vietnamese notes](notes) says people used to hold each other’s sleeves when they said goodbye, so letting go of the sleeve means parting. [Thích Nhất Hạnh](tn2), the Vietnamese Buddhist teacher, explains it the same way and calls it a beautiful image.'],
     [1547, 'Why worry about a thing like that?', 'The ant is inside the cup. Where is it going to crawl?',
-      'This is a good answer to a question about losing something. The ant can’t get out of the cup, so whatever it is should still be there tomorrow. That’s true whether it’s a set of keys or a person.',
+      'This is a good answer to a question about losing something. The ant can’t get out of the cup, so whatever it is should still be there tomorrow. That could be a thing, a job or a person.',
       'In the poem it’s a threat. A wife has found out about her husband’s secret marriage to Kiều, and she’s saying Kiều won’t get away.',
       'By custom the lines are read without the story. Without it, this is someone saying not to worry.',
       '[La Mai Thi Gia](gia), who teaches literature, uses this couplet to show how the custom works. She reads it as a sign that the worry is unfounded, because what belongs to a person can’t be lost.'],

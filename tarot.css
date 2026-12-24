@@ -72,9 +72,16 @@
 .tarot-paper { position: relative; width: min(100%, 33em); margin-top: 20px; color: var(--ink); rotate: var(--lean); }
 .tarot-words { min-height: 17em; padding: 24px 24px 30px; font: 400 17px/1.5 var(--sans); }
 .tarot-words p { margin: 0 0 .75em; text-wrap: pretty; }
+/* Four things to circle on the pad. */
+.tarot-ask { display: flex; flex-wrap: wrap; gap: 8px 6px; margin-top: 1.4em; }
+.tarot-ask p { width: 100%; margin: 0; }
+.tarot-ask button { min-height: 44px; padding: 6px 15px 8px; font: inherit; color: inherit; background: none; border: 1.8px solid transparent; border-radius: 48% 52% 50% 50% / 58% 46% 54% 42%; cursor: pointer; text-decoration: underline 1px #2c523699; text-underline-offset: 4px; }
+.tarot-ask button:hover { background: #2c523617; }
+.tarot-ask button[aria-pressed='true'] { border-color: #2c5236; font-weight: 600; text-decoration: none; rotate: -1deg; }
+.tarot .tarot-ask button:focus-visible { outline-color: #2c5236; outline-offset: 1px; }
 .tarot-line { animation: tarot-in .3s .5s ease backwards; }
 .tarot-together { margin-top: 1.1em; padding-top: .9em; animation: tarot-in .3s 1.3s ease backwards; }
-.tarot-together p { animation: tarot-in .3s calc(1.5s + var(--turn) * .8s + var(--turn) * var(--turn) * .25s) ease backwards; }
+.tarot-together p { animation: tarot-in .3s calc(1.5s + var(--turn) * 1s) ease backwards; }
 .tarot-words .tarot-question { margin-bottom: 0; font-weight: 600; }
 .tarot-again[hidden] { display: block; visibility: hidden; }
 .tarot-credit { margin: 18px 0 0; font-size: 13px; text-align: center; text-wrap: balance; }
