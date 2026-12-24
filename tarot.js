@@ -1,13 +1,12 @@
-// The card under the egg coffee. cafe.js loads this file, its words (tarot-lines.js) and tarot.css when
-// someone finishes the cup; the pictures load only for the cards that are dealt.
+// The draw that the deck on the counter opens. cafe.js loads this file, its words (tarot-lines.js) and
+// tarot.css when someone says yes to a reading; the pictures load only for the cards that are dealt.
 (() => {
   // Whichever script arrives second starts things off.
   if (window.tarotLines) begin(); else addEventListener('tarot:lines', begin, { once: true });
 
   function begin() {
-    const drinks = document.querySelector('.counter-drinks');
-    const coffee = document.querySelector('.sip-coffee');
-    if (!drinks || !coffee || typeof HTMLDialogElement !== 'function') return;
+    const deck = document.querySelector('.deck');
+    if (!deck || typeof HTMLDialogElement !== 'function') return;
 
     const SPOTS = ['Where you are', 'What’s in the way', 'What to try'];
 
@@ -178,18 +177,6 @@
       return el;
     };
 
-    // ——— The card on the counter ———
-    // The picture sits behind the drinks and the button in front, so the bowl covers the card's edge
-    // but nothing covers the place you press.
-    const find = make('button', 'tarot-find');
-    find.type = 'button';
-    find.append(make('span', 'visually-hidden', 'Pick up the card under the egg coffee'));
-    const slip = make('span', 'tarot-slip tarot-back');
-    slip.setAttribute('aria-hidden', 'true');
-    coffee.after(find, slip);
-    const status = document.querySelector('#cafe-status');
-    setTimeout(() => { if (status) status.textContent = 'The cup is empty. There’s a card tucked under the bowl.'; }, 1200);
-
     // ——— The draw ———
     const dialog = make('dialog', 'tarot');
     dialog.setAttribute('aria-labelledby', 'tarot-title');
@@ -216,9 +203,9 @@
 
     function deal() {
       // Three different cards from a full deck, each as likely to land either way up.
-      const deck = CARDS.map((_card, i) => i);
+      const pack = CARDS.map((_card, i) => i);
       const hand = SPOTS.map(() => ({
-        index: deck.splice(Math.floor(Math.random() * deck.length), 1)[0], reversed: Math.random() < .5, turned: false,
+        index: pack.splice(Math.floor(Math.random() * pack.length), 1)[0], reversed: Math.random() < .5, turned: false,
       }));
       again.hidden = true;
       words.replaceChildren(make('p', 'tarot-hint', `${hint()} Then turn the cards over, in any order.`), ask());
@@ -329,19 +316,21 @@
     // The café table itself comes along, with whatever light is on it, and goes back when the cards are put away.
     const table = document.querySelector('.cafe-table');
     const home = table && document.createComment('table');
-    find.addEventListener('click', () => {
+    const open = () => {
       if (table) { table.before(home); dialog.prepend(table); }
       askew(paper, 1.1);
       document.body.classList.add('dialog-open');
       dialog.showModal();
       start();
-    });
+    };
+    deck.addEventListener('tarot:open', open);
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
       document.body.classList.remove('dialog-open');
       if (table) home.replaceWith(table);
-      find.focus({ preventScroll: true });
+      deck.focus({ preventScroll: true });
     });
+    open();
   }
 })();

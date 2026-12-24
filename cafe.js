@@ -79,6 +79,23 @@
     say(on ? 'Table lamp on.' : 'Table lamp off.');
   });
 
+  // ——— The tarot cards ———
+  // Press the deck and it asks first. The draw's files load on the first yes, not with the page.
+  const deck = document.querySelector('.deck'), ask = document.querySelector('.deck-ask');
+  if (deck && ask) {
+    const show = open => { ask.hidden = !open; deck.setAttribute('aria-expanded', open); };
+    deck.addEventListener('click', () => { show(ask.hidden); if (!ask.hidden) say('Want a tarot reading?'); });
+    ask.querySelector('.deck-yes').addEventListener('click', () => {
+      show(false);
+      const files = document.querySelector('#in-the-deck');
+      if (files) { document.head.append(files.content.cloneNode(true)); files.remove(); }
+      else deck.dispatchEvent(new Event('tarot:open'));
+    });
+    ask.querySelector('.deck-no').addEventListener('click', () => { show(false); deck.focus(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ask.hidden) { show(false); deck.focus(); } });
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.counter-deck')) show(false); });
+  }
+
   // ——— Drinks ———
   const drinks = document.querySelector('.counter-drinks .drinks');
   if (drinks) {
@@ -137,12 +154,14 @@
       take('coffee', coffee, drawCoffee, warmUp, {
         sip: coffee.classList.contains('cooled') ? 'A sip of egg coffee. It has gone a little cold.' : 'A sip of egg coffee.',
         low: 'A sip of egg coffee, mostly coffee now.', last: 'The last of the egg coffee.', refill: 'A fresh egg coffee, warm again.' });
-      // An empty cup turns up something hidden under the bowl. Its files load now, not with the page.
-      const extra = document.querySelector('#under-the-bowl');
-      if (extra && sips.coffee === full.coffee) { document.head.append(extra.content.cloneNode(true)); extra.remove(); }
     });
-    document.querySelector('.sip-che')?.addEventListener('click', () => take('che', che, drawChe, null,
-      { sip: 'A spoonful of chè: pandan jelly and coconut milk.', low: 'A spoonful of chè. Nearly gone.', last: 'The last spoonful of chè.', refill: 'Another glass of chè.' }));
+    document.querySelector('.sip-che')?.addEventListener('click', () => {
+      take('che', che, drawChe, null,
+        { sip: 'A spoonful of chè: pandan jelly and coconut milk.', low: 'A spoonful of chè. Nearly gone.', last: 'The last spoonful of chè.', refill: 'Another glass of chè.' });
+      // Something is hidden behind the glass. Its files load when it's empty, not with the page.
+      const book = document.querySelector('#behind-the-che');
+      if (book && sips.che === full.che) { document.head.append(book.content.cloneNode(true)); book.remove(); }
+    });
     drawMatcha(); drawCoffee(); drawChe(); warmUp(); chill();
   }
 
