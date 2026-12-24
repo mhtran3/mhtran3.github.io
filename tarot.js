@@ -15,7 +15,7 @@
     // sharper scan or a new drawing under the same number and nothing else has to change.
     const picture = index => `assets/tarot/${String(index).padStart(2, '0')}.webp`;
 
-    const { cards: CARDS, pairs: PAIRS, ...LINES } = window.tarotLines;
+    const { cards: CARDS, ...LINES } = window.tarotLines;
     const any = list => list[Math.floor(Math.random() * list.length)];
 
     // ——— What this visitor has drawn before ———
@@ -38,138 +38,37 @@
       return list[line];
     }
 
-    // ——— What a card says by itself, as it's turned over ———
-    const says = ({ index, reversed }, place) => {
-      const [spot, side] = [['here', 'snag', 'try'][place], reversed ? 'reversed' : 'upright'];
-      return fresh(`${index}-${spot}-${side}`, CARDS[index][spot][side]);
-    };
-
-    // ——— What the three say together ———
-    // One thing to notice about all of them, one line about two of them, something about what's on the
-    // visitor's mind if they said, and a question to leave with.
-    function together(hand) {
-      memory.said.draws = (memory.said.draws || 0) + 1;
-      const opening = comeback(hand) || look(hand);
-      return [opening, pair(hand), ...about(hand[2]), fresh(`question-${hand[1].index}`, LINES.questions[hand[1].index])];
-    }
-
-    // Out of several choices, one that hasn't been used for the longest.
-    function rested(keys) {
-      const used = key => memory.said[key] || 0;
-      const key = any(keys.filter(key => used(key) === Math.min(...keys.map(used))));
-      memory.said[key] = memory.said.draws;
-      return key;
-    }
-
-    function pair(hand) {
-      const pairs = [[0, 1], [1, 2], [0, 2]].map(places => places.map(place => hand[place]).sort((a, b) => a.index - b.index));
-      const keys = list => list.map(cards => cards.map(card => card.index).join('-'));
-      // Good news about a card that's upside down would argue with its own line.
-      // Nor should it repeat the opening, when that was about two cards being next to each other.
-      const paired = memory.said['look-neighbors'] === memory.said.draws;
-      const fitting = keys(pairs.filter(cards => !paired || cards[1].index - cards[0].index > 1).filter(cards => !cards.some(card => card.reversed) || !LINES.goodNews.includes(keys([cards])[0])));
-      const key = rested(fitting.length ? fitting : keys(pairs));
-      // The line doesn't always name its two cards, so they lead into it.
-      const [first, second] = key.split('-').map(index => called({ index }));
-      return { about: `${first} and ${second}.`.replace(/^./, letter => letter.toUpperCase()), text: PAIRS[key] };
+    // ——— What the cards say ———
+    // The three lines are picked together, before any card is turned, so they follow from each other: how
+    // things stand, what's in the way, and what this third card would do about that.
+    const side = card => card.reversed ? 'reversed' : 'upright';
+    function plan([here, snag, advice]) {
+      const stands = fresh(`${here.index}-here-${side(here)}`, CARDS[here.index].here[side(here)]);
+      const trouble = fresh(`${snag.index}-snag-${side(snag)}`, CARDS[snag.index].snag[side(snag)]);
+      return { stands, trouble, says: [stands.say, trouble.say, CARDS[advice.index].try[side(advice)][trouble.kind]] };
     }
 
     // What the visitor picked, if anything. It's kept for the next draw but never stored.
     let mind = '';
-    const about = ({ index, reversed }) => mind ? [{ about: LINES.minds[mind].lead, text: LINES.minds[mind].lines[index][Number(reversed)] }] : [];
+
+    // All three together: what the first two add up to, what the advice would do about it, what that looks
+    // like in the part of life they picked, and a question about what's in the way.
+    function together(hand, { stands: { stage }, trouble: { kind, ask } }) {
+      const [here, snag, advice] = hand;
+      const lines = [
+        { about: `${called(here)} and ${called(snag)}.`, text: fresh(`together-${stage}-${kind}`, LINES.together[stage][kind]) },
+        { about: `${called(advice)}.`, text: fresh(`then-${kind}-${side(advice)}`, LINES.then[kind][side(advice)]) },
+      ];
+      if (mind) lines.push({ about: LINES.minds[mind].lead, text: fresh(`${mind}-${kind}`, LINES.minds[mind].lines[kind]) });
+      const before = memory.hands.at(-1) || [];
+      const back = hand.findIndex((card, place) => before[place]?.[0] === card.index);
+      if (back >= 0) lines.unshift(capital(LINES.again[back].replace('{card}', called(hand[back]))));
+      return [...lines.map(line => line.about ? { ...line, about: capital(line.about) } : line), ask];
+    }
 
     // A card's name in a sentence: "the Fool", "Strength", "the Wheel of Fortune".
     const called = ({ index }) => CARDS[index].name.replace(/^The /, 'the ').replace(/^Wheel/, 'the Wheel');
-    const fill = (line, words) => {
-      const filled = line.replace(/\{(\w+)\}/g, (_all, word) => words[word] ?? words[word.toLowerCase()].replace(/^./, first => first.toUpperCase()));
-      return filled.replace(/^./, first => first.toUpperCase());
-    };
-
-    // A card from the last draw, or one that keeps turning up. Someone drawing again and again would see
-    // one most of the time, so never twice running, and not every time after that.
-    function comeback(hand) {
-      const { draws, cameBackAt = -1 } = memory.said;
-      if (draws - cameBackAt < 2 || Math.random() < .4) return '';
-      const line = returning(hand);
-      if (line) memory.said.cameBackAt = draws;
-      return line;
-    }
-
-    function returning(hand) {
-      const before = memory.hands.at(-1) || [];
-      const lately = card => memory.hands.filter(past => past.some(([index]) => index === card.index)).length + 1;
-      const often = hand.filter(card => lately(card) >= 5).sort((a, b) => lately(b) - lately(a))[0];
-      if (often) {
-        const count = lately(often);
-        return fill(fresh('keepsComing', LINES.keepsComing), {
-          card: called(often), draws: memory.hands.length + 1, count: { 5: 'five', 6: 'six' }[count] || count, nth: { 5: 'fifth', 6: 'sixth' }[count] || `${count}th`,
-        });
-      }
-      const back = hand.find(card => before.some(([index]) => index === card.index));
-      if (!back) return '';
-      const turned = before.find(([index]) => index === back.index)[1] !== Number(back.reversed);
-      return fill(turned ? fresh('cameBackTurned', LINES.cameBackTurned) : fresh('cameBack', LINES.cameBack), { card: called(back) });
-    }
-
-    // Everything that's true of these three, side by side, and then one of them.
-    function look(hand) {
-      const { looks } = LINES;
-      const seen = {};
-      const see = (kind, list, words = {}) => { seen[kind] = [list, words]; };
-      const numbers = hand.map(card => card.index);
-      const having = set => hand.filter(card => set.includes(card.index));
-
-      hand.forEach((card, place) => {
-        const facing = looks.facing[card.index];
-        if (!facing || card.reversed) return;
-        const next = hand[place + facing.way];
-        if (next) see(`facing-${card.index}`, [facing.toward], { card: called(next) });
-        // In the middle there's always someone to face, so this is a card at the edge looking out.
-        else see(`facing-${card.index}`, [facing.away]);
-      });
-
-      const upsideDown = hand.filter(card => card.reversed);
-      if (upsideDown.length === 3) see('allReversed', looks.allReversed);
-      else if (!upsideDown.length) see('allUpright', looks.allUpright);
-      else {
-        const odd = hand.findIndex(card => card.reversed === (upsideDown.length === 1));
-        const kind = upsideDown.length === 1 ? 'oneReversed' : 'oneUpright';
-        see(kind, looks[kind][odd], { card: called(hand[odd]) });
-      }
-
-      const [low, middle, high] = [...hand].sort((a, b) => a.index - b.index);
-      if (numbers[0] < numbers[1] && numbers[1] < numbers[2]) see('rising', looks.rising);
-      if (numbers[0] > numbers[1] && numbers[1] > numbers[2]) see('falling', looks.falling);
-      const [first, second] = middle.index - low.index === 1 ? [low, middle] : [middle, high];
-      if (second.index - first.index === 1) see('neighbors', looks.neighbors, { first: called(first), second: called(second) });
-
-      // The Fool has no place in the count, so he doesn't belong to any part of the deck.
-      const parts = numbers.map(number => Math.ceil(number / 7));
-      if (!parts.includes(0)) {
-        const different = new Set(parts).size;
-        if (different === 3) see('oneOfEach', looks.oneOfEach);
-        if (different === 1) { const part = ['early', 'middle', 'late'][parts[0] - 1]; see(part, looks[part]); }
-      }
-
-      const hard = having([13, 15, 16]);
-      const kind = having([17, 19, 21]).filter(card => !card.reversed);
-      if (hard.length > 1) see('twoHard', looks.twoHard, { first: called(hard[0]), second: called(hard[1]) });
-      else if (hard.length && kind.length === 1) {
-        const inOrder = hand.filter(card => card === hard[0] || card === kind[0]);
-        const order = inOrder[0] === hard[0] ? 'hardThenKind' : 'kindThenHard';
-        see(order, looks[order], { first: called(inOrder[0]), second: called(inOrder[1]) });
-      }
-
-      const pictures = { angels: [6, 14, 20], animals: [0, 7, 8, 10, 13, 18, 19, 21], seated: [2, 3, 4, 5, 11], suns: [0, 6, 13, 14, 19], water: [2, 3, 13, 14, 17, 18, 20] };
-      for (const [kind, set] of Object.entries(pictures)) {
-        const count = having(set).length;
-        if (count > 1) see(kind, looks[kind], { count: count === 3 ? 'all three' : 'two' });
-      }
-
-      const chosen = rested(Object.keys(seen).map(kind => `look-${kind}`)).slice(5);
-      const [list, words] = seen[chosen];
-      return fill(fresh(`line-${chosen}-${chosen.startsWith('one') ? hand.findIndex(card => card.reversed === (upsideDown.length === 1)) : ''}`, list), words);
-    }
+    const capital = text => text.replace(/^./, first => first.toUpperCase());
 
     const make = (tag, className, text) => {
       const el = document.createElement(tag);
@@ -220,6 +119,7 @@
       const hand = SPOTS.map(() => ({
         index: deck.splice(Math.floor(Math.random() * deck.length), 1)[0], reversed: Math.random() < .5, turned: false,
       }));
+      hand.plan = plan(hand);
       again.hidden = true;
       words.replaceChildren(make('p', 'tarot-hint', `${hint()} Then turn the cards over, in any order.`), ask());
       spread.replaceChildren(...hand.map((card, place) => lay(card, place, hand)));
@@ -298,7 +198,7 @@
         // Its line goes where it belongs in the reading, whichever card was turned first.
         const line = askew(make('p', 'tarot-line'), .9);
         line.dataset.place = place;
-        line.append(make('span', 'visually-hidden', `${SPOTS[place]}: `), make('b', '', `${name}${card.reversed ? ', reversed' : ''}.`), ` ${says(card, place)}`);
+        line.append(make('span', 'visually-hidden', `${SPOTS[place]}: `), make('b', '', `${name}${card.reversed ? ', reversed' : ''}.`), ` ${hand.plan.says[place]}`);
         const after = [...words.querySelectorAll('.tarot-line')].find(other => other.dataset.place > place);
         words.insertBefore(line, after || words.querySelector('.tarot-hint'));
         const left = hand.filter(other => !other.shown).length;
@@ -311,7 +211,7 @@
 
     function read(hand) {
       const whole = make('div', 'tarot-together');
-      whole.append(make('p', 'visually-hidden', 'All together:'), ...together(hand).map((said, i, all) => {
+      whole.append(make('p', 'visually-hidden', 'All together:'), ...together(hand, hand.plan).map((said, i, all) => {
         const line = askew(make('p', i === all.length - 1 ? 'tarot-question' : ''), .9);
         if (said.about) line.append(make('b', '', said.about), ' ');
         line.append(make('span', '', said.text || said));
