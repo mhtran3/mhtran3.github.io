@@ -67,7 +67,6 @@ body{
   color: var(--ink);
 }
 .cafe-interior .welcome::before{ display: none; }
-.cafe-interior .contact-links a:hover{ background: #4b3c2f; }
 .cafe-interior .story-library{
   background: var(--paper); padding: clamp(20px, 3vw, 40px); margin-block: 36px;
 }
@@ -90,18 +89,10 @@ body{
 .welcome-links a{ padding-block: 7px; }
 .eyebrow{ letter-spacing: normal; text-transform: none; font-weight: 400; }
 
-.lamp-glow{ position: absolute; inset: -60px -110px -5px; background: radial-gradient(ellipse at 50% 48%, #f6bd6e85, #d8974933 40%, transparent 70%); opacity: var(--lamp-light); transition: opacity 1.6s ease; }
-.lamp-bulb{ position: absolute; z-index: 1; top: 40%; left: 16%; width: 68%; height: 8%; border-radius: 50%; background: #ffe7a8; box-shadow: 0 8px 25px #ffd18c77; opacity: var(--lamp-light); transition: opacity 1.6s ease; }
+.lamp-glow{ position: absolute; inset: -48% -95% -6%; background: radial-gradient(ellipse at 50% 48%, #f6bd6e85, #d8974933 40%, transparent 70%); opacity: var(--table-lamp); transition: opacity .3s ease; }
+.lamp-bulb{ position: absolute; z-index: 1; top: 40%; left: 16%; width: 68%; height: 8%; border-radius: 50%; background: #ffe7a8; box-shadow: 0 8px 25px #ffd18c77; opacity: var(--table-lamp); transition: opacity .3s ease; }
 
-.contact{ border-top-color: var(--line); margin-top: 36px; }
-.contact h2{ font-family: var(--display); font-weight: 500; letter-spacing: -.012em; }
-.contact-links a:hover{ background: #e4dfcd; }
 .site-footer{ align-items: center; flex-wrap: wrap; }
-.design-note{ flex-basis: 100%; padding-top: 8px; max-width: 680px; font-size: 13px; color: var(--ink); }
-.design-note summary{ cursor: pointer; width: fit-content; padding-block: 8px; text-decoration: underline; text-underline-offset: 4px; }
-.design-note summary:focus-visible{ outline: 3px solid var(--red); outline-offset: 4px; }
-.design-note p{ line-height: 1.8; margin: 10px 0; }
-.design-note p a{ text-decoration: underline; }
 .dialog-content{ background: var(--paper); }
 dialog{ border-color: var(--wood); box-shadow: 0 20px 60px #291c2855; }
 dialog::backdrop{ background: #2d271ee0; }
@@ -141,7 +132,6 @@ dialog::backdrop{ background: #2d271ee0; }
   .welcome-links{ margin-top: 16px; }
   .welcome::before{ left: -10px; width: 320px; height: 125px; }
 
-  .site-footer .design-note{ order: 4; }
 }
 @media (prefers-contrast:more){
   body { background-image: none; }
@@ -186,7 +176,6 @@ video:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
 .seal-source figcaption{ font-size: 13px; color: var(--muted); margin-top: 10px; }
 .jacket-photo{ margin: 24px 0; }
 .jacket-photo img{ margin: 0; }
-.story .apparel-art, .dialog-content .apparel-art{ max-height: 540px; width: 100%; background: transparent; }
 @media (max-width:640px){
   .comparison-detail{ grid-template-columns: 1fr; }
 }
