@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-24T20:47:11+00:00",
+  "generated_at_utc": "2026-12-24T20:48:21+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
-  "local_references_checked": 176,
+  "local_references_checked": 172,
   "file_sizes": {
     "homepage_js": {
       "files": [
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 72952,
+      "bytes": 71538,
       "budget_bytes": 73728
     },
     "tarot_code": {
@@ -73,15 +73,6 @@
       ],
       "bytes": 119792,
       "budget_bytes": 131072
-    },
-    "reflection_fonts": {
-      "files": [
-        "assets/fonts/fraunces/fraunces-medium-latin.woff2",
-        "assets/fonts/fraunces/fraunces-medium-latin-ext.woff2",
-        "assets/fonts/fraunces/fraunces-medium-vietnamese.woff2"
-      ],
-      "bytes": 76812,
-      "budget_bytes": 81920
     },
     "kieu_code": {
       "files": [
