@@ -1,9 +1,10 @@
 // The words for the tarot draw in tarot.js. Loads only after the card on the counter is found.
 //
 // Each card has three spots: where you are, what's in the way, what to try. Each spot has lines for
-// the card upright and reversed, and the draw alternates between them. Add as many as you like.
+// the card upright and reversed, and the draw takes turns between them. Add as many as you like.
 // A line shows up when its card is turned over. Once all three are up, the reading looks at them
-// together: one thing to notice (`looks`), a line about two of the cards (`pairs`), and a question.
+// together: one thing to notice (`looks`), a line about two of the cards (`pairs`), something about
+// what's on the visitor's mind if they said (`minds`), and a question.
 //
 // `pairs` holds one line for every two cards that can turn up together, keyed by their numbers with
 // the lower one first: '1-8' is the Magician and Strength.
@@ -15,30 +16,36 @@ window.tarotLines = {
         upright: [
           'You’ve just started and you’re already telling people about it.',
           'Something new’s got hold of you. Your laundry has noticed.',
+          'You’ve got that look. Eleven tabs open and one of them is flights.',
         ],
         reversed: [
           'Careful or scared? From where you’re standing they look the same.',
           'You keep saying it’s no big deal. You’ve said it to four people now.',
+          'You got as far as the front step and remembered something you had to do inside.',
         ],
       },
       snag: {
         upright: [
           'You haven’t looked down. Someone should mention the cliff.',
           'You packed for the fun part and forgot the boring part.',
+          'Everyone who loves you has the same question, and you keep changing the subject.',
         ],
         reversed: [
           'You’re waiting to feel ready. People don’t, they just go.',
           'You’re treating a small step like a cliff.',
+          'You’ve thought of everything that could go wrong. There’s a list. It’s alphabetical.',
         ],
       },
       try: {
         upright: [
           'Go. Pack light, bring the dog.',
           'Say yes to one thing you’d usually talk yourself out of.',
+          'Start before the good notebook arrives.',
         ],
         reversed: [
           'Look before this one. Sleep on it, and ask what it costs if it goes wrong.',
           'Ask one practical question before you leap. The dull ones are best.',
+          'Go halfway and have a look. You can still turn around from there.',
         ],
       },
     },
@@ -48,30 +55,36 @@ window.tarotLines = {
         upright: [
           'Cup, sword, stick, coin. It’s all there, you just haven’t touched any of it.',
           'You’ve got more to work with than you did last time.',
+          'You fixed it in ten minutes. You’d been dreading it for a month.',
         ],
         reversed: [
           'Great show. How are your feet?',
           'You’re playing dumb about something you’re very good at.',
+          'You’ve bought all the gear. It’s still in the box, and it’s a very nice box.',
         ],
       },
       snag: {
         upright: [
           'You talked your way around the problem again. It was a good speech.',
           'You keep adding tools. You had enough three tools ago.',
+          'You’re trying to do it all in one go so nobody has to see the middle.',
         ],
         reversed: [
           'Something here is a trick. Someone may be selling you a shortcut, or you may be selling it to yourself.',
           'You’ve explained the plan so well that nobody’s noticed it hasn’t started.',
+          'You said “almost finished” again. Luckily nobody’s asked to see the folder.',
         ],
       },
       try: {
         upright: [
           'Pick one tool up and use it today.',
           'Make the rough version today and show it to one person.',
+          'Use what’s in the drawer. Don’t go to the store.',
         ],
         reversed: [
           'Put the act down. Tell one person how it’s really going.',
           'Do it without an audience for once. Nobody has to know until it’s done.',
+          'Ask somebody how they did it, and let them see that you don’t know.',
         ],
       },
     },
@@ -81,30 +94,36 @@ window.tarotLines = {
         upright: [
           'There’s a thing you haven’t said out loud. You just thought of it.',
           'You can’t see it yet. You could describe it pretty well, though.',
+          'You went quiet halfway through that conversation. You’d noticed something.',
         ],
         reversed: [
           'You keep arguing with a feeling, and the feeling keeps winning.',
           'There’s a quiet part of this you’ve been talking over.',
+          'You had a funny feeling about it on the first day, and you’ve been very reasonable ever since.',
         ],
       },
       snag: {
         upright: [
           'Nobody knows. You’ve made sure of that, and now you’re mad nobody’s helping.',
           'You’re reading between the lines when you could just ask.',
+          'You’ve got a theory about them, and you haven’t mentioned it to them.',
         ],
         reversed: [
           'You’ve asked so many people that you can’t hear your own opinion anymore.',
           'You’re carrying somebody’s secret. Might be your own.',
+          'You’re waiting for proof. You’ve had it for weeks.',
         ],
       },
       try: {
         upright: [
           'One day, no polling your friends. See what you think by dinner.',
           'Write it down where nobody will read it. See what comes out.',
+          'Don’t answer that message tonight.',
         ],
         reversed: [
           'Say the thing you’ve been keeping quiet. Start with someone safe.',
           'Trust the first answer you had, before you started checking.',
+          'Tell one person what you actually think. You can whisper.',
         ],
       },
     },
@@ -114,30 +133,36 @@ window.tarotLines = {
         upright: [
           'It’s growing! You did that, with all your fussing.',
           'There’s plenty. Go and look in the fridge if you don’t believe it.',
+          'Somebody had seconds because of you.',
         ],
         reversed: [
           'Everybody’s been fed, driven home and listened to. Who did you?',
           'The well’s a bit low. You’ve been pouring from it all week.',
+          'You watered every plant in the house and had crackers for dinner.',
         ],
       },
       snag: {
         upright: [
           'It’s so comfortable. That’s a very good couch.',
           'You’ve been on your knees weeding for so long you haven’t seen the flowers.',
+          'You keep making it nicer so you won’t have to call it finished.',
         ],
         reversed: [
           'You’re hovering. Whatever you’re growing needs some air.',
           'You keep giving people the thing you’d want. They’re being polite about it.',
+          'You said it was no trouble. It was quite a lot of trouble.',
         ],
       },
       try: {
         upright: [
           'Feed it and be patient. Cook something, make something, get outside.',
           'Make the place nicer. Clean sheets, real food, a window open.',
+          'Make too much and give some away.',
         ],
         reversed: [
           'Let someone take care of you for once. Say yes when they offer.',
           'Put one thing down that you’ve been carrying for somebody else.',
+          'Buy yourself the good fruit. Don’t save it for guests.',
         ],
       },
     },
@@ -147,30 +172,36 @@ window.tarotLines = {
         upright: [
           'You’ve got it handled, more or less. Mostly more.',
           'You built that. It took ages, and it holds.',
+          'People have started asking you where things go.',
         ],
         reversed: [
           'Somebody’s gripping the wheel too hard. Check your knuckles.',
           'There’s a rule for everything here. Half of them are about one guy who left.',
+          'You made a very firm decision and then checked everyone’s faces.',
         ],
       },
       snag: {
         upright: [
           'You’re defending the plan now. It was supposed to work for you.',
           'Only you know how it works. You set it up that way, by the way.',
+          'You’ve got a system, it’s a good system, and nobody else can find the scissors.',
         ],
         reversed: [
           'Nobody’s in charge. It’s not even a secret.',
           'You’d rather be in charge than be helped.',
+          'Everyone’s waiting for somebody to say “okay, let’s start.” You’re one of the everyone.',
         ],
       },
       try: {
         upright: [
           'Set a rule and a date, and say both out loud.',
           'Decide. A fair decision today beats a perfect one next month.',
+          'Put it on the calendar with a time next to it. “Soon” isn’t a time.',
         ],
         reversed: [
           'Loosen one rule. See if anything actually falls over.',
           'Ask somebody else what they’d do, then let them do it.',
+          'Let somebody else do one thing badly.',
         ],
       },
     },
@@ -180,30 +211,36 @@ window.tarotLines = {
         upright: [
           'You’re doing it how you were taught. Mostly works.',
           'You can still hear them telling you how to hold the knife.',
+          'You caught yourself saying something an old teacher of yours used to say.',
         ],
         reversed: [
           'You’ve outgrown the way you were taught to do this.',
           'It doesn’t fit anymore and you feel like a traitor.',
+          'You nodded along again. You haven’t agreed with them for about a year.',
         ],
       },
       snag: {
         upright: [
           'You’re waiting for permission from somebody who isn’t going to give it.',
           'Step nine, step ten. What was this for again?',
+          'You’re following the instructions for a slightly different piece of furniture.',
         ],
         reversed: [
           'You’re so set on doing it your own way that you’re redoing work someone finished years ago.',
           'You’ve thrown out the whole recipe because of one bad step.',
+          'You won’t ask, because they’d say “I told you so.” They would, too.',
         ],
       },
       try: {
         upright: [
           'Ask someone who has done it before. Do it their way once.',
           'Go back to the basics. They’re boring, and they work.',
+          'Find the person who’s done this forty times and buy them a coffee.',
         ],
         reversed: [
           'Break the small rule that nobody can explain.',
           'Try it your way, and tell the person who taught you.',
+          'Skip the step you’ve always hated. See if the cake still rises.',
         ],
       },
     },
@@ -213,30 +250,36 @@ window.tarotLines = {
         upright: [
           'There’s somebody in the middle of this. You thought of them straight away.',
           'You’re about to decide something, and you’re hoping they’ll like it.',
+          'You saved them the last bite and thought nothing of it.',
         ],
         reversed: [
           'One of you is doing the work. Sometimes both of you is you.',
           'It used to be easy with them. Now you’re rereading your texts.',
+          'You’re both being very polite. It’s awful.',
         ],
       },
       snag: {
         upright: [
           'You can’t have both. You’ve done the math three times.',
           'You’re asking everybody else which one they’d choose.',
+          'You want them to guess. They’re not going to guess.',
         ],
         reversed: [
           'You haven’t picked, so it’s being picked for you. Slowly.',
           'You’ve said yes with your mouth and no with your calendar.',
+          'You picked, and you keep going back to look at the other one.',
         ],
       },
       try: {
         upright: [
           'Choose the one you’d be happy to explain to a friend.',
           'Pick the one you keep bringing up in conversation.',
+          'Say the nice thing you’ve been thinking. They don’t know.',
         ],
         reversed: [
           'Have the awkward conversation before you decide anything.',
           'Stop splitting it down the middle. Say which half you want.',
+          'Ask them what they want. You’ve been working off an old list.',
         ],
       },
     },
@@ -246,30 +289,36 @@ window.tarotLines = {
         upright: [
           'You’re flying. It’s great, isn’t it?',
           'You’ve got a look on your face and people are getting out of the way.',
+          'You’ve crossed off half the list and you’re eyeing somebody else’s.',
         ],
         reversed: [
           'So many hours, and you’re about a block from where you started.',
           'You’ve been driving the whole way. Nobody’s even offered.',
+          'You’re in the car with your coat on and you can’t remember where you said you’d go.',
         ],
       },
       snag: {
         upright: [
           'You’re going so fast that you’ve stopped checking the map.',
           'You won’t slow down long enough to hear that you missed the turn.',
+          'You’ve turned it into a race. Nobody else is running.',
         ],
         reversed: [
           'You’re steering two ways at once.',
           'You’re waiting for the horses to agree with each other first.',
+          'Two people are giving you directions, and both of them are you.',
         ],
       },
       try: {
         upright: [
           'Keep going. Look straight ahead, and rest when you get there.',
           'Finish the part in front of you before you look at the next part.',
+          'Do the hard part before lunch.',
         ],
         reversed: [
           'Stop the cart. Pick one direction, then start again.',
           'Take the slower road for a while. You’ll still get there.',
+          'Pull over and eat something. You drive terribly like this.',
         ],
       },
     },
@@ -279,30 +328,36 @@ window.tarotLines = {
         upright: [
           'You’ve been dealing with something hard and not saying so. You’re doing okay at it.',
           'People hand you the difficult stuff. They don’t do that with everybody.',
+          'You kept your voice down. That took everything you had.',
         ],
         reversed: [
           'You’re not lazy. You’re wrecked.',
           'You were this close to saying something. This close.',
+          'You cried at a commercial. It wasn’t about the commercial.',
         ],
       },
       snag: {
         upright: [
           'You cope so well that nobody asks. You could be on fire.',
           'You’ve hinted so gently that nobody knows there’s a problem.',
+          'You’ve told them it’s fine so nicely that they’ve brought you another one.',
         ],
         reversed: [
           'You keep wrestling it. It’s a lion.',
           'You think asking for help would undo all the work you’ve put in.',
+          'You’re mad at yourself for being tired, and that’s tiring.',
         ],
       },
       try: {
         upright: [
           'Go gently. Put a hand on the lion and take your time.',
           'Stay calm a little longer than the other person does.',
+          'Talk to it like you’d talk to a nervous dog.',
         ],
         reversed: [
           'Rest first. The lion will still be there after a nap.',
           'Admit that it’s hard. That alone will take some weight off.',
+          'Let somebody see you not coping. Pick someone who’ll put the kettle on.',
         ],
       },
     },
@@ -312,30 +367,36 @@ window.tarotLines = {
         upright: [
           'You’ve gone quiet lately. You needed to.',
           'You can see the whole mess from up here. They can’t.',
+          'You took the long way home on purpose.',
         ],
         reversed: [
           'You’ve been on your own with this for too long.',
           'You wanted some quiet. Well, you got it.',
+          'You practiced a whole conversation in the car and then didn’t have it.',
         ],
       },
       snag: {
         upright: [
           'You’re still looking for the perfect answer, by yourself, in the dark.',
           'You’ve worked it all out and told nobody.',
+          'You’ll come back down when you’ve figured it out. They’ve started eating without you.',
         ],
         reversed: [
           'Being alone has started to feel easier than explaining yourself.',
           'You’ve started turning down invitations before you’ve read them.',
+          'The group chat’s gone quiet. You went quiet first.',
         ],
       },
       try: {
         upright: [
           'Take an evening alone with it. You only need to see the next few steps.',
           'Turn your phone off for an hour. Let the first few thoughts go by.',
+          'Go somewhere with no signal, and take a sandwich.',
         ],
         reversed: [
           'Come down the mountain. Text somebody back.',
           'Sit with somebody. You don’t have to talk about it.',
+          'Go to the thing for half an hour. Keep your coat on if it helps.',
         ],
       },
     },
@@ -345,30 +406,36 @@ window.tarotLines = {
         upright: [
           'It’s all moving and you never touched it.',
           'Last week’s over. You can sort of smell it.',
+          'You got a green light, and then another one. Don’t slow down to wonder about it.',
         ],
         reversed: [
           'What a run you’ve had. It isn’t personal. It feels extremely personal.',
           'You’re at the bottom of the wheel. It’s a real place, and people do leave it.',
+          'The toast, the train, the email, the rain. It’s just been one of those.',
         ],
       },
       snag: {
         upright: [
           'You’re counting on luck to do a job that’s yours.',
           'You’re waiting to see where it stops before you do anything.',
+          'Things went well by accident and you’ve started calling it a strategy.',
         ],
         reversed: [
           'You’re fighting a change that has already happened.',
           'You keep trying to get last year back.',
+          'You’re checking the forecast again. It’s the same forecast.',
         ],
       },
       try: {
         upright: [
           'When things turn your way, go with them, and put a little aside.',
           'Take the chance that’s in front of you, even if it isn’t the one you ordered.',
+          'Buy the ticket while it’s cheap.',
         ],
         reversed: [
           'Look after the small things you control and let the rest turn.',
           'Wait this one out. Do the dishes, answer the email, get some sleep.',
+          'Do the next small thing, and then have a snack.',
         ],
       },
     },
@@ -378,30 +445,36 @@ window.tarotLines = {
         upright: [
           'You’re being very fair about this. You’ve got most of the facts. Most.',
           'Bill’s here. It’s about what you’d expect.',
+          'You reread the whole thread before you said anything. Good.',
         ],
         reversed: [
           'It isn’t fair. You’re right about that.',
           'You held a trial in your head and found somebody guilty. They’ve no idea.',
+          'You said sorry and it wasn’t even your turn.',
         ],
       },
       snag: {
         upright: [
           'You’re keeping score, and you’re winning, and it’s horrible.',
           'You want it to be fair more than you want it to be over.',
+          'You’ve had this argument won since Tuesday, and nobody’s come to collect.',
         ],
         reversed: [
           'There’s a part of this story you’ve been leaving out.',
           'You’re being easier on yourself than you’d be on a friend. Or it’s the other way around.',
+          'You left that bit out when you told your friend. You noticed yourself do it.',
         ],
       },
       try: {
         upright: [
           'Write down what actually happened, then decide.',
           'Read the small print. Then keep your end of it.',
+          'Give back the thing you borrowed. You know the thing.',
         ],
         reversed: [
           'If you owe an apology, go first. If you’re owed one, say so.',
           'Tell the version where you’re a little bit wrong.',
+          'Ask them how it looked from where they were standing.',
         ],
       },
     },
@@ -411,30 +484,36 @@ window.tarotLines = {
         upright: [
           'You’re stuck. You’re weirdly fine about it.',
           'You’re between things. Funny view from here.',
+          'Everybody else is rushing around and you’re watching a pigeon.',
         ],
         reversed: [
           'You’ve been waiting so long that waiting has become the plan.',
           'You’ve been putting up with it in case it pays off. It’s been a while.',
+          'You’ve been on hold so long that you know the music.',
         ],
       },
       snag: {
         upright: [
           'You’re giving something up for them. Do they know?',
           'You’re so patient that people think you’ve agreed.',
+          'You’ve agreed to wait and you haven’t asked how long.',
         ],
         reversed: [
           'You’re holding out for a sign, and this is as close as you’ll get.',
           'You keep describing it as a sacrifice. Check that anyone asked.',
+          'You’d come down, but then people would ask how it was up there.',
         ],
       },
       try: {
         upright: [
           'Leave it alone for a week, then look at it upside down.',
           'Do nothing for a day, on purpose.',
+          'Let the phone ring. Look out of the window like it’s your job.',
         ],
         reversed: [
           'Get down from there. The knot was never that tight.',
           'Pick a date. If nothing’s changed by then, go.',
+          'Ask them straight out if it’s happening. Then go home either way.',
         ],
       },
     },
@@ -444,30 +523,36 @@ window.tarotLines = {
         upright: [
           'That’s finishing. You’ve started saying “used to.”',
           'You’ve been clearing stuff out. There was a floor under there!',
+          'You walked past the old place and didn’t slow down.',
         ],
         reversed: [
           'That ended a while ago. You’re the only one still turning up.',
           'You know how this one ends. You’re just reading slowly.',
+          'You’ve still got the key on your ring. You don’t even notice it anymore.',
         ],
       },
       snag: {
         upright: [
           'You keep saying goodbye and then standing in the doorway for an hour.',
           'You’re trying to skip to the part where it doesn’t hurt.',
+          'You’re being so brave about it that nobody knows you’re sad.',
         ],
         reversed: [
           'You can’t start the next thing with your hands full of the last one.',
           'You’ve kept the box because throwing it away would make it official.',
+          'You keep fixing it up a little, so it can’t be over yet.',
         ],
       },
       try: {
         upright: [
           'If something’s ending, let it end properly. Leave the space empty for a bit.',
           'Finish one thing completely. Return the keys.',
+          'Take the photo down and put it in a box. You don’t have to throw out the box.',
         ],
         reversed: [
           'Stop propping up the thing that’s over. You don’t have to be glad about it.',
           'Tell someone it’s over. It’ll be easier to believe out loud.',
+          'Say thank you and go. You can cry at the bus stop.',
         ],
       },
     },
@@ -477,30 +562,36 @@ window.tarotLines = {
         upright: [
           'Nearly. A bit more, a bit less, nearly.',
           'You’ve started doing a bit of each. It suits you.',
+          'You went to bed at a normal time. Who are you?',
         ],
         reversed: [
           'Too much of it lately. You know what. Yes, that.',
           'Two parts of your life met in the hallway and neither one’s backing up.',
+          'You did a week’s worth on Monday. It’s been a long Tuesday.',
         ],
       },
       snag: {
         upright: [
           'You’re adjusting it so carefully that you never call it done.',
           'You’re keeping the peace. It’s costing you about a night’s sleep a week.',
+          'You keep asking everyone if it needs salt.',
         ],
         reversed: [
           'You’re trying to mix two things that don’t want to be mixed.',
           'You go all in, burn out, then go all in again.',
+          'You’re being calm at people. They can tell.',
         ],
       },
       try: {
         upright: [
           'Change one thing and taste it before you change the next.',
           'Mix the two things you’ve been keeping separate. A small cup first.',
+          'Half of it today, and the other half on Wednesday.',
         ],
         reversed: [
           'Pick the thing you’ve had too much of. Cut it by half for a week and see how you feel.',
           'Skip a day. See if anybody notices.',
+          'Eat a vegetable, drink some water, and see if it’s still a crisis.',
         ],
       },
     },
@@ -510,30 +601,36 @@ window.tarotLines = {
         upright: [
           'It’s got you. Some of it’s really fun, that’s the trouble.',
           'You know exactly what you’re doing. You’re doing it anyway.',
+          '“Just this once” is about to have a birthday.',
         ],
         reversed: [
           'You’re getting loose from something that had a hold on you.',
           'You’ve started to notice how much time it was taking.',
+          'You got rid of it. You’ve thought about it twice since then. That’s fine, it’s still gone.',
         ],
       },
       snag: {
         upright: [
           'You’ve gotten used to the chain. It lifts right off, but you haven’t checked lately.',
           'It’s easier to keep the bad habit than to explain why you’re stopping.',
+          'It used to be a treat. When did you last actually enjoy it?',
         ],
         reversed: [
           'You’re nearly rid of it and you keep going back for one last look. It’s not even that good.',
           'You’ve quit, but you still have the shortcut saved.',
+          'You’ve told everyone you’re over it, and now you can’t tell anyone you’re not.',
         ],
       },
       try: {
         upright: [
           'The thing you’d rather not mention. Mention it.',
           'Name the price. Work out what it costs you in a month.',
+          'Leave it in the other room for an evening and see what your hands do.',
         ],
         reversed: [
           'There’s something you’ve been doing without. Keep it that way, and tell someone, so they can ask how it’s going.',
           'Clear out whatever makes it easy to go back.',
+          'Find something else to do at the time of day you used to do it.',
         ],
       },
     },
@@ -543,30 +640,36 @@ window.tarotLines = {
         upright: [
           'Crash. Or give it a minute.',
           'The thing you were relying on turned out to be mostly paint.',
+          'Well, that’s out in the open now. Everyone heard.',
         ],
         reversed: [
           'It’s wobbling. Everyone’s being very polite about the wobble.',
           'You’ve been on tiptoe for weeks. Your calves must be amazing.',
+          'You keep asking if everything’s okay. It’s the way you’re asking.',
         ],
       },
       snag: {
         upright: [
           'It’s still shaking. Don’t count anything yet.',
           'You’re sorting through the rubble for someone to blame.',
+          'You’re sweeping. There isn’t a roof, and you’re sweeping.',
         ],
         reversed: [
           'You’re using all your energy to hold up something that wants to fall.',
           'You heard the crack weeks ago and turned the music up.',
+          'You’ve told yourself it always made that noise.',
         ],
       },
       try: {
         upright: [
           'If it’s going to fall, let it. Then look at what was holding it up.',
           'Get clear of it first. You can work out what happened later.',
+          'Call someone and say “you won’t believe this.”',
         ],
         reversed: [
           'If something’s wobbling, fix it now while it’s still cheap.',
           'Have the conversation you’ve been putting off, while it can still be a small one.',
+          'Take the heavy stuff off the shelf before you fix the shelf.',
         ],
       },
     },
@@ -576,30 +679,36 @@ window.tarotLines = {
         upright: [
           'That was a rough one. You’re mending, slowly, in the wrong order.',
           'You’re making plans again. You even bought a notebook.',
+          'You laughed yesterday, and then you noticed you’d laughed.',
         ],
         reversed: [
           'You don’t believe in it like you used to. You still turn up, though.',
           'You’re going through the motions, and you miss it. You really miss it.',
+          'People keep saying it’ll work out. You’d like to know who told them.',
         ],
       },
       snag: {
         upright: [
           'All that hoping. You could have done it twice by now.',
           'You’re wishing for something so big that you can’t see the first step.',
+          'You’re waiting to feel like your old self. You might be getting a new one.',
         ],
         reversed: [
           'You’ve decided it won’t work, so you’ve stopped noticing when it does.',
           'Somebody said something nice to you and you argued.',
+          'You’ve lowered your hopes so far that you keep tripping on them.',
         ],
       },
       try: {
         upright: [
           'Go outside tonight and look up. Give it time.',
           'Tell somebody what you’re hoping for. Use the real words.',
+          'Have a bath, or go and sit by some water. You’ve been running on fumes.',
         ],
         reversed: [
           'Do one small thing you used to love, and don’t grade it.',
           'Borrow a little faith from someone who’s seen you do this before.',
+          'Find one bit of proof that it ever worked. Stick it on the fridge.',
         ],
       },
     },
@@ -609,30 +718,36 @@ window.tarotLines = {
         upright: [
           'Everything looks odd in this light. That bush isn’t a man.',
           'You’ve got half the story and you’re writing the rest yourself. It’s not a comedy.',
+          'You’ve reread that message six ways, and one of them is fine.',
         ],
         reversed: [
           'The fog is starting to lift.',
           'You’re starting to see what was real in all of that.',
+          'You looked it up, and it’s normal. Everybody’s does that.',
         ],
       },
       snag: {
         upright: [
           'You’re scared of something you’ve only seen in the dark.',
           'You’re treating a feeling like it’s evidence.',
+          'You’re filling in their side of the conversation. You write them very mean.',
         ],
         reversed: [
           'You’ve mixed up what happened with what you were afraid would happen.',
           'You already found out it was fine, and your stomach hasn’t heard yet.',
+          'Somebody told you the truth and you’re still checking it for tricks.',
         ],
       },
       try: {
         upright: [
           'Don’t decide tonight. Keep walking and wait for daylight.',
           'Ask the plain question. You’ve been guessing for a while.',
+          'Write down what you know in one column and what you’re guessing in the other.',
         ],
         reversed: [
           'Turn on the light and check. It’s probably a coat on a chair.',
           'Say what scared you out loud. It’ll sound smaller.',
+          'Sleep with the window open a bit and ask again at breakfast.',
         ],
       },
     },
@@ -642,30 +757,36 @@ window.tarotLines = {
         upright: [
           'It’s good! It’s actually just good.',
           'You’re in a good mood and it’s getting on people.',
+          'You sang in the car with the windows down. People saw.',
         ],
         reversed: [
           'Something went right and you gave it four seconds.',
           'It’s a nice day and you’re inside, more or less.',
+          'You took a picture of the sunset and then read the news.',
         ],
       },
       snag: {
         upright: [
           'One thing’s wrong and you don’t want to be the one to say it at a party.',
           'You’re assuming everybody else is having as good a time as you are.',
+          'You’re being so cheerful that nobody can tell you what’s wrong.',
         ],
         reversed: [
           'You keep looking for the catch.',
           'You’re saving the good news until you’re sure. You can be sure later.',
+          'You said “I can’t complain.” You could also just say it’s good.',
         ],
       },
       try: {
         upright: [
           'Find the good part and enjoy it. Call someone and tell them.',
           'Go outside. Take someone with you.',
+          'Take the long lunch.',
         ],
         reversed: [
           'Open the blinds. Find one thing that went well and stay there a minute.',
           'Do something you’re bad at and like anyway.',
+          'Put on the loud shirt.',
         ],
       },
     },
@@ -675,30 +796,36 @@ window.tarotLines = {
         upright: [
           'It’s calling again. You’ve got it on silent.',
           'You found an old photo of yourself and didn’t hate it.',
+          'You heard yourself give somebody good advice and went very quiet.',
         ],
         reversed: [
           'You’re still yelling at yourself about that. It’s been over for ages.',
           'You’d do it differently now. You’ve got it all worked out, in the shower.',
+          'You’re grading yourself in red pen. Nobody asked to see it.',
         ],
       },
       snag: {
         upright: [
           'You’ve gone back over it so many times there’s a path worn in the grass.',
           'You’re waiting for a bigger sign. That was the sign.',
+          'You know what you’re supposed to do. You’ve started cleaning the kitchen.',
         ],
         reversed: [
           'You’re pretending you didn’t hear the trumpet.',
           'You keep asking for forgiveness from someone who’s forgotten all about it.',
+          'You’re apologizing for a version of you that nobody else remembers.',
         ],
       },
       try: {
         upright: [
           'Answer the call. Forgive what you can on the way.',
           'Do the thing you said you’d do when you were ready.',
+          'Call back. Don’t write out what you’ll say first.',
         ],
         reversed: [
           'Close the case. You’ve learned what there was to learn.',
           'Talk to yourself like you’d talk to a kid who tried.',
+          'Read your old diary, and be nice to whoever wrote it.',
         ],
       },
     },
@@ -708,30 +835,36 @@ window.tarotLines = {
         upright: [
           'You did it. Or it’s Thursday and you’ll have done it by Friday.',
           'You can see the whole thing from here. It’s bigger than you thought, and it’s done.',
+          'You did the last bit on your own with nobody watching, and you did a little dance.',
         ],
         reversed: [
           'Nearly done. The last bit’s the dull bit, of course it is.',
           'It’s ninety percent done, and it has been for some time.',
+          'You’ve packed up everything except the one drawer.',
         ],
       },
       snag: {
         upright: [
           'You haven’t worked out what comes after this.',
           'You’ve done it so well that people want you to do it again.',
+          'You finished, and now you don’t know what to do with your hands.',
         ],
         reversed: [
           'There’s one loose end. You step over it every morning.',
           'You’re avoiding the end because you don’t know who you are without the project.',
+          'You keep adding a page so there’ll be another page.',
         ],
       },
       try: {
         upright: [
           'Stop and look at what you made. You’ve earned the coffee.',
           'Celebrate before you tidy up.',
+          'Go back to where you started and have a look around.',
         ],
         reversed: [
           'Write down what’s left and do the smallest one.',
           'Close one tab. Any of them.',
+          'Send it. The typo can live there.',
         ],
       },
     },
@@ -971,29 +1104,154 @@ window.tarotLines = {
   },
   // One question to leave with, about the card that's in the way. They work whichever way up it is.
   questions: [
-    ['What are you hoping nobody asks you about the plan?', 'If it went badly, what would you actually lose?'],
-    ['What have you already got that you keep forgetting to count?', 'Who are you trying to impress?'],
-    ['What would you say if you knew nobody would argue?', 'What do you already know that you’re pretending to wonder about?'],
-    ['Who’s looking after you while you do all this?', 'How much would be enough?'],
-    ['What happens if you’re not in charge of this for a week?', 'Which part of the plan is really just worry?'],
-    ['Whose voice is that, telling you how it should be done?', 'Would you still do it this way if nobody had shown you how?'],
-    ['Which one would you miss?', 'What are you hoping somebody else will decide for you?'],
-    ['Where were you going when you started?', 'What would you notice if you went half as fast?'],
-    ['What are you being patient about that you shouldn’t have to be?', 'Who would you let see you tired?'],
-    ['Who would you call, if you were going to call someone?', 'What did you go off by yourself to work out?'],
-    ['Which part of this was ever up to you?', 'What would you do if your luck stayed exactly the same?'],
-    ['What would fair look like, if you got to say?', 'Which part of the story do you tell a bit too fast?'],
-    ['What are you waiting for, exactly?', 'Did anyone ask you to give that up?'],
-    ['What would you have room for if this were over?', 'What are you keeping that you’ve already finished with?'],
-    ['What would half as much look like?', 'What are you smoothing over?'],
-    ['What do you get out of it? There’s usually something.', 'If you could stop tomorrow, would you want to?'],
-    ['Which part did you already know was shaky?', 'What’s still standing?'],
-    ['When did you last feel hopeful about this, and where were you?', 'What would you wish for if you weren’t being reasonable?'],
-    ['Which parts do you know for sure, and which are you filling in?', 'What would this look like after a night’s sleep?'],
-    ['What’s going well that you haven’t told anybody?', 'When did you last do something only because it was fun?'],
-    ['What do you keep getting called back to?', 'What would you tell a friend who’d done the same thing?'],
-    ['How will you know when you’re done?', 'What do you want to be doing the week after this ends?'],
+    ['What are you hoping nobody asks you about the plan?', 'If it went badly, what would you actually lose?', 'What would you do if it only had to work for a week?'],
+    ['What have you already got that you keep forgetting to count?', 'Who are you trying to impress?', 'What could you finish this week with what’s already in the house?'],
+    ['What would you say if you knew nobody would argue?', 'What do you already know that you’re pretending to wonder about?', 'What did you notice first, before you talked yourself out of it?'],
+    ['Who’s looking after you while you do all this?', 'How much would be enough?', 'When did somebody last make you dinner?'],
+    ['What happens if you’re not in charge of this for a week?', 'Which part of the plan is really just worry?', 'What would you let slide if nobody was checking?'],
+    ['Whose voice is that, telling you how it should be done?', 'Would you still do it this way if nobody had shown you how?', 'Who taught you that, and were they happy?'],
+    ['Which one would you miss?', 'What are you hoping somebody else will decide for you?', 'If you couldn’t tell anyone what you picked, which one would it be?'],
+    ['Where were you going when you started?', 'What would you notice if you went half as fast?', 'Who are you trying to beat?'],
+    ['What are you being patient about that you shouldn’t have to be?', 'Who would you let see you tired?', 'What would you say if you weren’t being so nice about it?'],
+    ['Who would you call, if you were going to call someone?', 'What did you go off by yourself to work out?', 'Who’d be glad to hear from you?'],
+    ['Which part of this was ever up to you?', 'What would you do if your luck stayed exactly the same?', 'What’s gone right lately that had nothing to do with you?'],
+    ['What would fair look like, if you got to say?', 'Which part of the story do you tell a bit too fast?', 'What would the other person say happened?'],
+    ['What are you waiting for, exactly?', 'Did anyone ask you to give that up?', 'How long would you tell a friend to wait?'],
+    ['What would you have room for if this were over?', 'What are you keeping that you’ve already finished with?', 'What did you like about it, back when you liked it?'],
+    ['What would half as much look like?', 'What are you smoothing over?', 'What did you have too much of this week?'],
+    ['What do you get out of it? There’s usually something.', 'If you could stop tomorrow, would you want to?', 'When did it stop being fun?'],
+    ['Which part did you already know was shaky?', 'What’s still standing?', 'Who’s the first person you’d call if it came down?'],
+    ['When did you last feel hopeful about this, and where were you?', 'What would you wish for if you weren’t being reasonable?', 'What’s the smallest version of it you’d still be happy with?'],
+    ['Which parts do you know for sure, and which are you filling in?', 'What would this look like after a night’s sleep?', 'What do you need to ask, and who’s got the answer?'],
+    ['What’s going well that you haven’t told anybody?', 'When did you last do something only because it was fun?', 'What was the best ten minutes of your week?'],
+    ['What do you keep getting called back to?', 'What would you tell a friend who’d done the same thing?', 'If you forgave yourself on Monday, what would you do on Tuesday?'],
+    ['How will you know when you’re done?', 'What do you want to be doing the week after this ends?', 'What are you going to miss about it?'],
   ],
+  // Only if the visitor says what's on their mind: a line about that, from the card that says what to try.
+  // For each kind of thing, every card in order, [upright, reversed].
+  minds: {
+    work: {
+      label: 'work or school',
+      lead: 'About that work.',
+      lines: [
+        ['Raise your hand for the thing you’re not qualified for. The qualified people didn’t read the email.', 'Don’t quit on a Friday afternoon. See how it looks on Monday with coffee.'],
+        ['Show them the rough version. They’ve been nodding at the word “soon” for a while.', 'You don’t have to sound like you know. Say “I’ll find out” and watch everyone relax.'],
+        ['Something about that last meeting bugged you. Go back to your notes and find the spot.', 'Say it in the room this time, instead of in the hallway afterward.'],
+        ['Look after it like it’s a plant. A bit every day, and no digging it up to check.', 'You’re doing somebody else’s part on top of yours. Stop for a week and see who notices.'],
+        ['Ask who decides, and by when. Write it down in front of them.', 'Ask for help before it’s late. It’s a much smaller conversation now.'],
+        ['Somebody there has seen this exact mess before. They’re probably having lunch alone.', 'There’s a form for this, and nobody knows why. Ask if you can skip the form.'],
+        ['Think about who you’d be sitting next to all day. That’s most of it.', 'You’ve said yes to two people who both need it Thursday. Tell one of them today.'],
+        ['Close everything except the one thing that’s due. Yes, that tab too.', 'You’ve been busy all week. Write down what actually got finished, and start from there.'],
+        ['Let them finish talking. Then say no, quietly, and don’t explain it three times.', 'Take the day off you’ve been saving. What are you saving it for?'],
+        ['Find a room, shut the door, and do the thinking part where nobody can ping you.', 'You’ve been stuck on that by yourself since last week. Somebody could unstick it in ten minutes.'],
+        ['If something opens up, say you’re interested the same day. You can work out the details after.', 'A lot of that had nothing to do with you. Budgets, timing, somebody’s cousin. Send the next one.'],
+        ['Get it in an email. Friendly, two lines, with the number in it.', 'If that was your mistake, say so before someone finds it. It’ll take one awkward minute.'],
+        ['Leave the draft alone until tomorrow. You’ll see the problem in the first paragraph.', 'You’ve been told “soon” a few times now. Ask for a date.'],
+        ['Stop keeping the old version alive just in case. Put it away, and tell people you have.', 'You’ve been done with some of this for a while. Start looking around, even if it’s only looking.'],
+        ['Do an hour of the hard thing and an hour of the dull thing. Swap when you get cranky.', 'Stop on time tomorrow. It’ll all still be there, that’s the trouble with it.'],
+        ['Work out what the extra hours are getting you. Use a calculator.', 'Take the email off your phone for a weekend. You’ve nearly done it twice.'],
+        ['The plan’s broken, so stop fixing the slides. Tell them what you’d do instead.', 'Say “I think this is going to be late” today. You’ll hate it less than saying it on the day.'],
+        ['Tell someone what you’d really like to be doing there. They may think you’re happy where you are.', 'Dig out something you made that you were proud of. Same hands.'],
+        ['You don’t know what that email meant. Go over and ask, with your face.', 'Nobody’s been holding that against you. Ask, if you have to, and then get on with your day.'],
+        ['Tell people it went well. You can say “I did that” and then stop talking.', 'Some part of it was fun once. Do that part first tomorrow, before the inbox.'],
+        ['You keep having the same idea. Put it in front of somebody.', 'That mistake’s old enough to go to school. You learned the thing, so you can stop reading it aloud.'],
+        ['Finish it, send it, and tell them it’s finished. Then take an actual lunch.', 'Do the last boring bit. The file names, the thank-you note, all that.'],
+      ],
+    },
+    somebody: {
+      label: 'somebody',
+      lead: 'About them.',
+      lines: [
+        ['Text them something silly. It doesn’t need a reason, and it doesn’t need three drafts.', 'You like them. Fine. See how they treat a waiter before you rearrange your life.'],
+        ['Suggest a day and a place. “We should hang out” has had its chance.', 'Stop being so charming and tell them what’s bothering you.'],
+        ['They changed the subject last time, and you saw it. Ask about that, gently.', 'You’ve told everyone how you feel about them. You’ve missed somebody out.'],
+        ['Feed them. Or let them feed you, if that’s the problem.', 'You can love them and not do their laundry.'],
+        ['Say what you will and won’t do, once, in a normal voice. Then stick to it.', 'They’re a grown-up. Let them pick the wrong restaurant.'],
+        ['Ask somebody who’s been through it. An aunt, maybe. Aunts know things.', 'It doesn’t have to look like anyone else’s version. Ask what the two of you would actually like.'],
+        ['Tell them plainly. “I like you,” or “I miss you,” or “that hurt.” Pick whichever’s true.', 'One of you is always the one who calls. Say so, and don’t make it a joke.'],
+        ['Go and see them. If you wait for a good week, you’ll be waiting a while.', 'You’re trying to win this one. Against them! Stop the car.'],
+        ['When they snap, something hurts. You can be kind about it from the next room.', 'You’ve been the strong one for both of you. Tell them it’s their turn this week.'],
+        ['Take a night to yourself before you answer. Tell them that’s what you’re doing, so they don’t guess.', 'They think you’ve gone off them. Send one line. “Been hiding, miss you” will do.'],
+        ['If it’s a good patch, enjoy it. Take a photo, make a plan, don’t analyze it.', 'They may just be having a rotten month, with you standing nearest. Ask how the month’s going.'],
+        ['Tell them how it went from your side, without the word “always.”', 'Do your half of the apology first. Keep it short, and leave out the “but.”'],
+        ['Let them be a bit wrong about you for now. You don’t have to send a correction.', 'You’ve been waiting for them to change. Have you asked if they’re planning to?'],
+        ['You can miss them for as long as you like. You don’t have to do anything about it.', 'Read the old messages one more time if you have to. Then go and sit with somebody who’s here.'],
+        ['Meet in the middle, somewhere with food. Neither of you gets to be completely right.', 'You’re all over them or you’ve vanished. Try a normal Tuesday amount.'],
+        ['Notice how you feel on the way home from seeing them. Do it three times and you’ll know.', 'You’ve got some distance now. Keep it a while longer, even when they’re being funny.'],
+        ['If it came out badly, at least it came out. Don’t take it back just to make dinner easier.', 'You both know there’s a thing. Bring it up on a walk, it’s easier side by side.'],
+        ['Let them be nice to you. Don’t make a joke. Just say thanks.', 'Somebody let you down once, and you’ve been sending everyone else the bill.'],
+        ['You’ve decided what they meant. You were on the other end of a phone. Ask.', 'It was mostly a mix-up. Somebody has to go first, and you’re already thinking about it.'],
+        ['Go and do something stupid together. Mini golf. Bring a prize.', 'You’re fonder of them than you’ve been letting on. They’d probably like to hear it.'],
+        ['If you’ve been meaning to get in touch, do it. If it’s been years, start with “it’s been years.”', 'You’ve been sorry about that for long enough. Have dinner.'],
+        ['Tell them what they’ve done for you, all of it. Embarrass everyone.', 'There’s one thing you never got to say. Write it down, even if you don’t send it.'],
+      ],
+    },
+    choice: {
+      label: 'a decision',
+      lead: 'About that decision.',
+      lines: [
+        ['Pick the one that scares you a little and makes you want to pack.', 'Don’t do it because you’re bored. Go for a walk, have a sandwich, then look at it again.'],
+        ['Stop collecting options. Pick one and try it for a week.', 'Read the part nobody’s excited to talk about. It’s near the bottom.'],
+        ['You’ve told somebody about this already. Which one did you talk about longer?', 'You made up your mind a while ago. The rest has been paperwork.'],
+        ['Which one would you still want to look after in February?', 'You’re picking the one that suits everybody. You’re also one of the everybody.'],
+        ['Give it a deadline. Friday, five o’clock, then dinner.', 'You want to plan all nine steps. You only have to choose the first one.'],
+        ['Find somebody who picked the one you’re leaning toward. Ask them how their Mondays are.', 'Cross off the one you only put there because you’re supposed to want it.'],
+        ['Write down which one you want and which one you’d feel guilty about. Look at the paper.', 'You’re trying to keep both. Somebody’s going to have to hear no, and it’ll be kinder this week.'],
+        ['Choose, and then stop reading reviews.', 'You’ve been going fast so you won’t have to decide. Take your foot off for a day.'],
+        ['You can say no nicely. You can also say yes without being sure.', 'Don’t decide this one tired. Sleep, eat, and ask yourself again.'],
+        ['Take it for a walk by yourself, no podcast.', 'You’ve been going round this alone for too long. Say it out loud to someone and watch their eyebrows.'],
+        ['You can probably change your mind later. Pick the one that’s open now.', 'You can’t work out how it’ll go. Nobody could. Which one would you be okay with on a bad day?'],
+        ['Write out what each one costs. Money, time, who you’d have to call.', 'You’ve been talking one of them up. Say the bad part, just to be fair.'],
+        ['You may not have to answer today. Check, though. Is that true, or do you just like the hammock?', 'You were waiting for more information. This is the information.'],
+        ['One of these is over already. That makes it a shorter list.', 'You keep putting the old one back on the list. Take it off for a day and see how you sleep.'],
+        ['Try a small piece of each. A weekend, a class, a borrowed one.', 'You’re trying to invent a third option with all the good bits. How long have you been at it?'],
+        ['One of them’s easy, and you’ll hate it by the third week. You know which.', 'You’ve already said no to the bad one once. Say it again, it gets shorter.'],
+        ['Say it goes wrong. What do you do the next morning? If you’ve got an answer, you can go ahead.', 'You’ve got a bad feeling about one of them. Go and knock on the wall.'],
+        ['Forget which one’s sensible for a minute. Which one did you smile about?', 'You’ve left out the one you really want because it seems unlikely. Put it on the list.'],
+        ['You’re missing a piece. Find out that one thing, and leave it alone until you do.', 'It looked scarier last week. Go and look again while it’s light out.'],
+        ['Take the one you’d tell people about with your mouth full.', 'You’re allowed to pick the fun one. Nobody’s checking.'],
+        ['You at sixteen had an opinion about this. What was it?', 'You picked wrong once and you’ve been flinching ever since. This is a different one.'],
+        ['You’re ready. Pick it, tell people, and order something nice.', 'Finish the thing you’re in the middle of first. It might only take an afternoon.'],
+      ],
+    },
+    me: {
+      label: 'me',
+      lead: 'About you.',
+      lines: [
+        ['Do something you’ve never done, where nobody knows you. Be terrible at it.', 'You’re not too old to start. Go and stand at the back with the other beginners.'],
+        ['You’re good at more than you put on the form. Write the whole list, including the odd ones.', 'You do a very good impression of somebody who’s fine. Take a night off from it.'],
+        ['Give yourself an hour with nothing on. No music, no scrolling. See who turns up.', 'You’ve been asking what’s wrong with you. Try asking what you’re upset about.'],
+        ['Eat lunch. A real one, on a plate, sitting down.', 'You’d never let a friend live on what you’ve eaten this week. Go and buy groceries.'],
+        ['Pick one thing you’ll do every day. Make it so small it’s embarrassing.', 'You can put down the clipboard. It’s Sunday somewhere.'],
+        ['Go back to something you used to do every week. You never actually decided to stop.', 'Some of those rules came from somebody else. Find out who gave you the one about resting.'],
+        ['Take yourself out. Get the table by the window.', 'You’ve been cutting yourself in half to keep people happy. Who got the good half?'],
+        ['You’re on a roll. Drink some water and keep going.', 'You’ve been getting up early to worry. Go back to bed.'],
+        ['You got through something and never mentioned it to anyone. Go and get a cake.', 'You’re tired. Lie down. The dishes will understand.'],
+        ['Take yourself off somewhere quiet, and tell one person where you’ve gone.', 'You’ve had a lot of evenings with just you. Invite somebody over, even if the place is a mess.'],
+        ['You’re changing a bit. Buy the shoes.', 'It’s been a bad run. Keep your appointments, eat the soup, wait for the turn.'],
+        ['How much sleep are you getting? Say the actual number.', 'You’ve been judging yourself by your worst afternoon. Call some of the other afternoons as witnesses.'],
+        ['Lie on the floor for ten minutes. It’s surprisingly good down there.', 'You let everyone go ahead of you, and now you’re at the back. Get in line.'],
+        ['You don’t like that anymore. You can stop saying you do.', 'You’re still dressing for somebody you used to be. Clear out one drawer.'],
+        ['Get some outside, some company and some sleep. All three, before Sunday.', 'You’ve done nothing but one thing for days. Do literally anything else for an hour.'],
+        ['You know what you reach for when you’re sad. Put something else next to it.', 'You’ve been good about it and nobody’s clapped. Tell someone how long it’s been.'],
+        ['You fell apart a bit. Okay. Sit down, and don’t fix anything until you’ve eaten.', 'You’re more worn down than you’re telling people. Cancel something this week, and let one person know why.'],
+        ['You’re getting better at this. Go easy, and leave the porch light on.', 'Somebody thinks the world of you, and you keep changing the subject. Let them say it.'],
+        ['Your head gets dramatic after dark. Nothing it says counts until you’ve slept.', 'You didn’t imagine it, and it’s nearly over. Open the curtains.'],
+        ['Go outside with no errand. Wave at a dog.', 'You had a nice afternoon and felt a bit guilty about it. Have another one.'],
+        ['You keep saying “one day I’d like to.” Put a date next to it.', 'You did what you could on about four hours’ sleep. Let that one go to bed.'],
+        ['Look how far that was. And you did it in those shoes.', 'You’re nearly through this bit. Don’t start redecorating yourself yet.'],
+      ],
+    },
+  },
+  // What the page says before any card is turned, going by the clock on the visitor's own computer.
+  hints: {
+    usual: 'Think of something that’s been on your mind.',
+    late: 'It’s late. Think of whatever’s keeping you up.',
+    early: 'You’re up early. Think of the first thing you thought of today.',
+    monday: 'It’s Monday. Think of something, and it can’t be your inbox.',
+    sunday: 'Sunday night. Think of the thing you’ve been putting off thinking about.',
+    many: 'That’s a few draws today. Same question, or a new one?',
+  },
   // Pair lines that say things are going well. They wait for a draw where both cards are upright.
   goodNews: ['0-19', '2-21', '3-17', '3-19', '3-21', '4-21', '5-21', '6-19', '7-21', '8-19', '8-21', '10-17', '10-19', '11-21', '12-19', '13-19', '14-19', '14-21', '16-19', '17-21', '19-21', '17-20', '9-21'],
   // The first thing to notice about all three together. tarot.js works out which of these are true of a
@@ -1035,20 +1293,20 @@ window.tarotLines = {
     falling: ['These run backwards. You left something behind, and you’re going to have to go and get it.', 'It’s a countdown. Look, big, smaller, smallest.'],
     neighbors: ['{first} and {second} live next door to each other in the deck. They talk. Treat them as one problem.', '{first}, then {second}. That’s how the deck goes, one after the other, and you’re on the doorstep between them.'],
     // Which third of the deck they're from: 1 to 7, 8 to 14, 15 to 21.
-    early: ['All three from the front of the deck. That’s bosses, parents, crushes, jobs. You know, people.'],
-    middle: ['All three from the middle of the deck, where nobody talks and everyone’s thinking. This one’s between you and you.'],
-    late: ['All three from the back of the deck, where the weather is. If this feels like a lot, it is a lot.'],
+    early: ['All three from the front of the deck. That’s bosses, parents, crushes, jobs. You know, people.', 'Nothing past number seven. This is all about other people and what they want from you by Friday.'],
+    middle: ['All three from the middle of the deck, where nobody talks and everyone’s thinking. This one’s between you and you.', 'All from the quiet middle of the deck. You won’t find this one out by asking around.'],
+    late: ['All three from the back of the deck, where the weather is. If this feels like a lot, it is a lot.', 'The big ones, all three. Give yourself more than a weekend for this.'],
     oneOfEach: ['One from the front of the deck, one from the middle, one from the back. This has gotten into everything, like sand.', 'One early, one middle, one late. How long has this been going on?'],
     // A hard card and a kind one.
     hardThenKind: ['{first} first, sorry. Then {second}. It’s worth getting through the one to get to the other.', '{first} is a rough card to see, but look what comes after it.'],
     kindThenHard: ['You get {first}, then {second}. Put a bit of the first one in your pocket.', '{second} turned up late. {first} got here first, so you’ve got some padding.'],
-    twoHard: ['{first} and {second}, in one draw. People get up and leave the table for less. Relax, it mostly means you’re throwing things out.'],
+    twoHard: ['{first} and {second}, in one draw. People get up and leave the table for less. Relax, it mostly means you’re throwing things out.', '{first} and {second} in the same draw. As if you didn’t have enough going on.'],
     // What's in the pictures.
-    angels: ['There’s an angel in {count} of these, waving. Somebody’s trying to help you and you keep saying you’re fine.'],
-    animals: ['There’s an animal in {count} of these. Your gut had this figured out on Monday.'],
-    seated: ['{Count} of these are sitting down. You’re the only one in a hurry.'],
-    suns: ['There’s a sun in {count} of these. Take the sunglasses off, you’re missing it.'],
-    water: ['There’s water in {count} of these. So it’s a feelings one. Sorry.'],
+    angels: ['There’s an angel in {count} of these, waving. Somebody’s trying to help you and you keep saying you’re fine.', '{Count} of these have an angel in them. You’ve got more help than you’ve been using.'],
+    animals: ['There’s an animal in {count} of these. Your gut had this figured out on Monday.', '{Count} of these have an animal in them. Be a bit more like that. Eat, nap, go outside.'],
+    seated: ['{Count} of these are sitting down. You’re the only one in a hurry.', 'Lots of chairs. {Count} of these people are sitting down, and they’d like you to pull one up.'],
+    suns: ['There’s a sun in {count} of these. Take the sunglasses off, you’re missing it.', '{Count} of these have a sun in them. Go and stand in it.'],
+    water: ['There’s water in {count} of these. So it’s a feelings one. Sorry.', '{Count} of these have water in them. You could cry about this, you know. People do.'],
   },
   // Said when a card comes back in a later draw. {card} becomes its name.
   cameBack: [
