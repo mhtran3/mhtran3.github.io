@@ -1188,7 +1188,7 @@ window.tarotLines = {
         ['Nobody can hear a tone of voice in a text. Ask what they meant.', 'It could just be a mix-up. Somebody has to go first, so go first.'],
         ['Go and do something stupid together. Mini golf. Bring a prize.', 'If you’re fond of them, say so. Hardly anyone minds hearing it.'],
         ['If it’s time to get in touch, get in touch. If it’s been years, start with “it’s been years.”', 'One good sorry is enough. Then have dinner.'],
-        ['Tell them what they’ve done for you, all of it. Embarrass everyone.', 'There’s one thing you never got to say. Write it down, even if you don’t send it.'],
+        ['Tell them what they’ve done for you, all of it. Embarrass everyone.', 'Is there anything still unsaid? Write it down, even if it never gets sent.'],
       ],
     },
     choice: {
