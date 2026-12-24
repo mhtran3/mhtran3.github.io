@@ -27,7 +27,7 @@ It's plain HTML, CSS and JavaScript with no build step. To preview it, serve the
 
 ## Credits
 
-- Fonts: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, and [Fraunces](https://fraunces.undercase.xyz/) by Phaedra Charles and Flavia Zimbardi, both under the SIL Open Font License (see `assets/fonts/`).
+- Font: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, under the SIL Open Font License (see `assets/fonts/`).
 - Class of 2023 jacket photo: Denise Applewhite, Princeton University Office of Communications.
 - The game footage uses third-party sprites and environment art. The hotpot illustration depicts characters from Zenless Zone Zero.
 - Tarot cards: drawn by Pamela Colman Smith for the 1909 Rider-Waite-Smith deck, in the public domain in the US and UK. The cleaned-up scans are from the [Geldard set on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)), marked public domain there, by way of [TarotCards](https://github.com/mixvlad/TarotCards).

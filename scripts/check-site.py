@@ -74,7 +74,6 @@ def main():
         ('tarot_lines', ['tarot-lines.js'], 96 * 1024),
         ('tarot_cards', [f'assets/tarot/{n:02}.webp' for n in range(22)], 22 * 200 * 1024),
         ('bricolage_fonts', ['assets/fonts/bricolage-grotesque-latin.woff2', 'assets/fonts/bricolage-grotesque-latin-ext.woff2', 'assets/fonts/bricolage-grotesque-vietnamese.woff2'], 128 * 1024),
-        ('reflection_fonts', ['assets/fonts/fraunces/fraunces-medium-latin.woff2', 'assets/fonts/fraunces/fraunces-medium-latin-ext.woff2', 'assets/fonts/fraunces/fraunces-medium-vietnamese.woff2'], 80 * 1024),
         ('cafe_table', ['assets/table-grain.webp', 'assets/fleck-soft.webp', 'assets/fleck-a.webp', 'assets/fleck-b.webp', 'assets/fleck-c.webp', 'assets/fleck-glow.webp'], 224 * 1024),
         ('branches', ['assets/canopy-fern.webp', 'assets/canopy-bougainvillea.webp'], 216 * 1024),
         ('seal_comparison', ['assets/seal-clio-before.webp', 'assets/seal-whig-before.webp'], 80 * 1024),

@@ -209,7 +209,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 :is(.pp--note, .pp--card, .pp--slip) h3 { font-size: clamp(21px, 1.9vw, 24px); }
 .pp--slip .meta { margin-bottom: 0; }
 .pp p { margin: 0 0 12px; font-size: 16px; line-height: 1.62; text-wrap: pretty; }
-.pp .pp-dek { font: 500 19px/1.36 var(--reflection); font-optical-sizing: auto; }
+.pp .pp-dek { font: 500 19px/1.36 var(--sans); font-optical-sizing: auto; }
 .pp-roles { margin-top: 16px !important; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
 .pp .pp-more { margin: 14px 0 0; font-size: 15px; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .pp--feature .compare { margin-bottom: clamp(22px, 3vw, 34px); padding-inline: clamp(0px, 4vw, 56px); }
@@ -293,7 +293,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 /* A note taped to the wall beside the lamp, with a hello for the time of day (home.js). It takes
    the room's paper light, so it dims and cools at night like the work on the table. */
 .cafe-interior .welcome > .wall-note { position: absolute; z-index: 2; bottom: 52px; right: 158px; margin: 0; padding: 8px 15px 9px;
-  font: 500 16px/1.35 var(--reflection); font-optical-sizing: auto; color: #2b2219; text-shadow: none; white-space: nowrap;
+  font: 500 16px/1.35 var(--sans); font-optical-sizing: auto; color: #2b2219; text-shadow: none; white-space: nowrap;
   background: var(--paper-lit); rotate: -2.5deg;
   box-shadow: calc(var(--shadow-x) * .3) calc(var(--shadow-y) * .3) 4px color-mix(in srgb, var(--shadow-ink) 30%, transparent); }
 .wall-note::before { content: ''; position: absolute; top: -8px; left: 50%; width: 40px; height: 14px; translate: -50% 0; rotate: 4deg;
