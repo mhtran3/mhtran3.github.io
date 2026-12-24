@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T21:04:57+00:00",
+  "generated_at_utc": "2026-12-24T00:41:08+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 177,
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 69263,
+      "bytes": 69803,
       "budget_bytes": 73728
     },
     "tarot_code": {
