@@ -417,6 +417,13 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .counter-light .sky-room { --edge: #f2b567; --hot: #fffaf0; opacity: min(1, var(--dapple) * 1.18); }
 .counter-light::after { content: ''; position: absolute; left: calc((100% - var(--page, 1320px)) / 2 - 330px); top: -60px; width: 760px; height: 560px; opacity: calc(var(--table-lamp) * var(--dark));
   background: radial-gradient(closest-side, #ffe3b4, #ffc98299 40%, transparent); }
+/* Here the patches sway together as one picture, not one by one: far less to redraw on older computers. */
+.counter .fleck { animation: none; }
+.counter .sky-room { will-change: transform; animation: counter-sway 21s ease-in-out infinite; }
+@keyframes counter-sway { 0%, 100% { transform: none; } 24% { transform: translate(-8px, 3px) rotate(-.35deg); } 43% { transform: translate(-2px, 1px) rotate(-.1deg); } 61% { transform: translate(-11px, 4px) rotate(-.5deg); } 82% { transform: translate(4px, -2px) rotate(.2deg); } }
+:is(.sway-rest, .dialog-open, .still) .counter .sky-room { animation-play-state: paused; }
+/* Scrolled down to the counter, only a sliver of the table shows: its patches stop (home.js). */
+.at-counter .ct-light .fleck { animation: none; }
 /* Room for my dog behind the counter, once I've drawn him. */
 .counter-dog { position: absolute; z-index: 0; left: 34%; bottom: 60px; width: 190px; height: 170px; }
 .counter-dog img { position: absolute; inset: auto 0 0; width: 100%; height: auto; display: none; }
@@ -612,7 +619,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 }
 @media (prefers-reduced-motion: reduce) {
   .pp-cast { transition: none; }
-  .fleck, .bough, .drinks .steam path, .lamp-cord.swing, .lamp-cord.nudge, .drinks .sipping, .wall-lamp-on :is(.lamp-pool, .lamp-mouth) { animation: none !important; }
+  .fleck, .counter .sky-room, .bough, .drinks .steam path, .lamp-cord.swing, .lamp-cord.nudge, .drinks .sipping, .wall-lamp-on :is(.lamp-pool, .lamp-mouth) { animation: none !important; }
   .lighting-control .eye-candy { display: none; }
 }
 @media (prefers-contrast: more), (forced-colors: active), print {
