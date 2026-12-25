@@ -8,7 +8,7 @@
     const deck = document.querySelector('.deck');
     if (!deck || typeof HTMLDialogElement !== 'function') return;
 
-    const SPOTS = ['Where you are', 'What’s in the way', 'What to try'];
+    const SPOTS = ['Where you are', 'What’s in the way', 'What might help'];
 
     // Any picture shaped roughly like a card works here, at any size: it's cropped to fit. Drop in a
     // sharper scan or a new drawing under the same number and nothing else has to change.

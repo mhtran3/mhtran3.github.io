@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T23:10:24+00:00",
+  "generated_at_utc": "2026-12-25T16:23:06+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 191,
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 73940,
+      "bytes": 74140,
       "budget_bytes": 74752
     },
     "tarot_code": {
@@ -27,14 +27,14 @@
         "tarot.js",
         "tarot.css"
       ],
-      "bytes": 20575,
+      "bytes": 20579,
       "budget_bytes": 28672
     },
     "tarot_lines": {
       "files": [
         "tarot-lines.js"
       ],
-      "bytes": 108409,
+      "bytes": 106338,
       "budget_bytes": 110592
     },
     "tarot_cards": {
@@ -136,7 +136,7 @@
         "assets/counter/table-lamp.webp",
         "assets/counter/till.webp"
       ],
-      "bytes": 83696,
+      "bytes": 86474,
       "budget_bytes": 114688
     },
     "paper_texture": {
