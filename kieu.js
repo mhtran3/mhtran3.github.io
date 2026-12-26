@@ -43,21 +43,59 @@
       return el;
     };
 
+    // ——— Two languages ———
+    const ENGLISH = {
+      close: 'Close', title: 'Ask the book', again: 'Ask something else', open: 'Open the book', landed: 'Where you landed',
+      about: 'About this custom', why: 'Why it says that',
+      credit: ['Just for fun. The book is ', ' (The Tale of Kiều), by Nguyễn Du (1765–1820).'],
+      note: ['This is *The Tale of Kiều*, a long poem that people in Vietnam open at random when they want advice.',
+        'Think of a question, then open the book anywhere. You’ll get two lines from the poem, in Vietnamese and in English, and what they could mean for your question.'],
+    };
+    let speaking = 'en';
+    const ui = () => speaking === 'vi' ? window.kieuTiengViet.ui : ENGLISH;
+    // The Vietnamese words are a second file, fetched the first time someone wants them.
+    let fetching;
+    const fetchVietnamese = () => fetching ??= new Promise((resolve, reject) => {
+      const script = make('script');
+      script.src = document.querySelector('script[data-vi-src]').dataset.viSrc;
+      script.onload = resolve;
+      script.onerror = () => { fetching = null; script.remove(); reject(new Error('No Vietnamese words')); };
+      document.head.append(script);
+    });
+    const remember = language => { try { localStorage.setItem('kieu-language', language); } catch { /* private window */ } };
+    const preferred = () => {
+      try { const kept = localStorage.getItem('kieu-language'); if (kept) return kept; } catch { /* private window */ }
+      return /^vi\b/i.test(navigator.language) ? 'vi' : 'en';
+    };
+
     // ——— The reading ———
     const dialog = make('dialog', 'kieu');
     dialog.setAttribute('aria-labelledby', 'kieu-title');
-    const close = make('button', 'kieu-close', 'Close');
+    const close = make('button', 'kieu-close');
     close.type = 'button';
-    const title = make('h2', 'visually-hidden', 'Ask the book');
+    const swap = make('button', 'kieu-swap');
+    swap.type = 'button';
+    const title = make('h2', 'visually-hidden');
     title.id = 'kieu-title';
     const stage = make('div', 'kieu-stage');
-    const again = make('button', 'kieu-again', 'Ask something else');
+    const again = make('button', 'kieu-again');
     again.type = 'button';
-    const credit = make('p', 'kieu-credit', 'Just for fun. The book is ');
-    credit.append(vietnamese(make('cite', '', 'Truyện Kiều')), ' (The Tale of Kiều), by Nguyễn Du (1765–1820).');
-    const about = more('kieu-about', 'About this custom', ...ABOUT.map(written));
+    const credit = make('p', 'kieu-credit');
+    const about = more('kieu-about', '');
     about.addEventListener('toggle', () => { if (about.open) about.scrollIntoView({ block: 'nearest' }); });
-    dialog.append(close, title, stage, again, about, credit);
+    dialog.append(close, swap, title, stage, again, about, credit);
+    // Everything around the reading, in whichever language is on.
+    function label() {
+      const words = ui();
+      dialog.lang = speaking;
+      close.textContent = words.close;
+      title.textContent = words.title;
+      again.textContent = words.again;
+      swap.textContent = speaking === 'vi' ? 'English' : 'Tiếng Việt';
+      swap.lang = speaking === 'vi' ? 'en' : 'vi';
+      credit.replaceChildren(words.credit[0], vietnamese(make('cite', '', 'Truyện Kiều')), words.credit[1]);
+      about.replaceChildren(make('summary', '', words.about), ...(speaking === 'vi' ? window.kieuTiengViet.about : ABOUT).map(written));
+    }
     document.body.append(dialog);
 
     const seen = [];
@@ -73,12 +111,13 @@
     }
 
     function closed() {
+      showing = null;
       stage.className = 'kieu-stage';
       again.hidden = true;
       about.open = false;
       const book = askew(make('button', 'kieu-book'), 1.4);
       book.type = 'button';
-      book.append(make('span', 'kieu-gap'), make('span', 'visually-hidden', 'Open the book'));
+      book.append(make('span', 'kieu-gap'), make('span', 'visually-hidden', ui().open));
       let at = null;
       const move = to => { at = Math.max(0, Math.min(1, to)); book.style.setProperty('--at', at); book.classList.add('is-parted'); };
       const under = event => { const box = book.getBoundingClientRect(); return (event.clientX - box.left - 16) / (box.width - 32); };
@@ -97,13 +136,36 @@
         setTimeout(() => { if (book.isConnected && dialog.open) opened(verse); }, still ? 0 : 380);
       });
       const note = askew(make('div', 'kieu-note'), 1.1);
-      note.append(written('This is *The Tale of Kiều*, a long poem that people in Vietnam open at random when they want advice.'),
-        make('p', '', 'Think of a question, then open the book anywhere. You’ll get two lines from the poem, in Vietnamese and in English, and what they could mean for your question.'));
+      note.append(...ui().note.map(written));
       stage.replaceChildren(book, note);
       return book;
     }
 
-    function opened([line, one, two, reading, story, why, sources]) {
+    // The reading is on today's page off a block calendar, the kind that hangs in every kitchen. In Vietnamese the
+    // two lines are printed on it as they are, the way those calendars print a verse for the day.
+    function leafFor([line, one, two, ...english]) {
+      const inVietnamese = speaking === 'vi';
+      const [reading, story, why, sources] = inVietnamese ? window.kieuTiengViet.verses[line] : english;
+      if (inVietnamese) [one, two] = OPENINGS[Math.floor((line - 1) / 20)].split('|').slice((line - 1) % 20);
+      const leaf = make('div', 'kieu-leaf');
+      const today = new Date();
+      const day = make('p', 'kieu-day');
+      day.setAttribute('aria-hidden', 'true');
+      day.dataset.day = today.getDay();
+      day.append(make('b', '', String(today.getDate())), make('span', '', today.toLocaleDateString(inVietnamese ? 'vi-VN' : 'en-US', { weekday: 'long' })));
+      const couplet = make('p', 'kieu-lines');
+      couplet.append(make('span', '', one), ' ', make('span', '', two));
+      // A screen reader has just read these out from the book.
+      if (inVietnamese) couplet.setAttribute('aria-hidden', 'true');
+      leaf.append(day, couplet, make('p', 'kieu-story', story), make('p', 'kieu-reading', reading),
+        more('kieu-why', ui().why, written(why), written(sources)));
+      return leaf;
+    }
+
+    let showing = null;
+    function opened(verse) {
+      const [line] = verse;
+      showing = verse;
       stage.className = 'kieu-stage is-open';
       const opening = Math.floor((line - 1) / 20);
       const lines = OPENINGS[opening].split('|');
@@ -127,22 +189,11 @@
         spread.append(page);
       }
 
-      // The reading is on today's page off a block calendar, the kind that hangs in every kitchen.
-      const leaf = askew(make('div', 'kieu-leaf'), 1.1);
-      const today = new Date();
-      const day = make('p', 'kieu-day');
-      day.setAttribute('aria-hidden', 'true');
-      day.dataset.day = today.getDay();
-      day.append(make('b', '', String(today.getDate())), make('span', '', today.toLocaleDateString('en-US', { weekday: 'long' })));
-      const english = make('p', 'kieu-english');
-      english.append(make('span', '', one), ' ', make('span', '', two));
-      leaf.append(day, english, make('p', 'kieu-story', story), make('p', 'kieu-reading', reading),
-        more('kieu-why', 'Why it says that', written(why), written(sources)));
-
+      const leaf = askew(leafFor(verse), 1.1);
       const answer = make('div', 'kieu-answer');
       answer.tabIndex = -1;
       answer.setAttribute('role', 'group');
-      answer.setAttribute('aria-label', 'Where you landed');
+      answer.setAttribute('aria-label', ui().landed);
       answer.append(spread, leaf);
       stage.replaceChildren(answer);
       again.hidden = false;
@@ -151,6 +202,25 @@
     }
 
     again.addEventListener('click', () => { const book = closed(); dialog.scrollTop = 0; book.focus({ preventScroll: true }); });
+    // Changing the language keeps the same two lines, and whatever was unfolded stays unfolded.
+    swap.addEventListener('click', async () => {
+      const next = speaking === 'vi' ? 'en' : 'vi';
+      if (next === 'vi') { try { await fetchVietnamese(); } catch { return; } }
+      speaking = next;
+      remember(next);
+      label();
+      if (showing) {
+        const old = stage.querySelector('.kieu-leaf'), leaf = leafFor(showing);
+        leaf.style.cssText = old.style.cssText;
+        leaf.style.animation = 'none';
+        leaf.querySelector('.kieu-why').open = old.querySelector('.kieu-why').open;
+        old.replaceWith(leaf);
+        stage.querySelector('.kieu-answer').setAttribute('aria-label', ui().landed);
+      } else {
+        stage.querySelector('.kieu-note')?.replaceChildren(...ui().note.map(written));
+        stage.querySelector('.kieu-book .visually-hidden')?.replaceChildren(ui().open);
+      }
+    });
     // The café table itself comes along, with whatever light is on it, and goes back when the book is put away.
     const table = document.querySelector('.cafe-table');
     const home = table && document.createComment('table');
@@ -169,6 +239,7 @@
       if (table) home.replaceWith(table);
       small.focus({ preventScroll: true });
     });
-    open();
+    (preferred() === 'vi' ? fetchVietnamese().then(() => { speaking = 'vi'; }).catch(() => {}) : Promise.resolve())
+      .then(() => { label(); open(); });
   }
 })();

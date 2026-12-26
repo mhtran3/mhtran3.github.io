@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T05:18:32+00:00",
+  "generated_at_utc": "2026-12-26T20:30:04+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
   "local_references_checked": 191,
@@ -80,8 +80,15 @@
         "kieu-lines.js",
         "kieu.css"
       ],
-      "bytes": 88242,
+      "bytes": 91901,
       "budget_bytes": 98304
+    },
+    "kieu_vietnamese": {
+      "files": [
+        "kieu-lines-vi.js"
+      ],
+      "bytes": 36616,
+      "budget_bytes": 65536
     },
     "cafe_table": {
       "files": [
