@@ -182,6 +182,6 @@ window.kieuTiengViet = {
     open: 'Mở sách',
     why: 'Vì sao đoán như vậy',
     landed: 'Hai câu bói được',
-    note: ['Người Việt có tục mở *Truyện Kiều* để hỏi việc, nhất là dịp đầu năm.', 'Nghĩ trong đầu một điều muốn hỏi, rồi mở sách ở chỗ nào cũng được. Sách sẽ cho hai câu Kiều, kèm lời đoán cho điều đang hỏi.', 'Tiếng Việt của mình không giỏi lắm, và lời đoán là do AI soạn. Chỗ nào đọc thấy kỳ thì nhắn mình sửa nhé.'],
+    note: ['Người Việt có tục mở *Truyện Kiều* để hỏi việc, nhất là dịp đầu năm.', 'Nghĩ trong đầu một điều muốn hỏi, rồi mở sách ở chỗ nào cũng được. Sách sẽ cho hai câu Kiều, kèm lời đoán cho điều đang hỏi.', 'Tiếng Việt của mình không giỏi lắm. Chỗ nào đọc thấy kỳ thì nhắn mình sửa nhé.'],
   },
 };
