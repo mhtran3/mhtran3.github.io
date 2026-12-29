@@ -82,7 +82,7 @@
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"><span class="pp-ring"></span></span><span class="pp-skin"></span></span>
               <div class="pp-content">
                 <h3 id="teaching-title"><a class="pp-link" href="#teaching-story" data-story="teaching-story">Everyone deserves access to quality education.</a></h3>
-                <p>I tutor math, SAT prep, and academic writing. I care more about how a student learns than about the next test. Before that, I coordinated 144 volunteer tutors for families who couldn’t afford tutoring, mentored first-generation students, and designed an intro CS curriculum with them in mind.</p>
+                <p>I tutor math, SAT prep, and academic writing. I try to help students become better learners rather than just getting them to the next test. Before that, I coordinated 144 volunteer tutors for families who couldn’t afford tutoring, mentored first-generation students, and designed an intro CS curriculum with them in mind.</p>
                 <ul class="meta pp-roles">
                   <li>Trenton Arts at Princeton: fellow and visual arts co-lead</li>
                   <li>Princeton Online Tutoring Network: site coordinator</li>
@@ -503,7 +503,8 @@
         <h2 class="reflection-title">Okay, we have AI. Now what?</h2>
         <p>I use AI, and I want to keep learning how it can take care of tedious work. I draw the line where it starts to get in the way of our curiosity and learning.</p>
         <h3>Why I still draw</h3>
-        <p>I won’t use AI to generate my art. I think we’re losing the skill of really looking at things, along with our patience for nuance. Working out why something is the way it is is part of making art, and I don’t want to hand that to a tool. I’d stop growing.</p>
+        <p>I won’t use AI to generate my art. The skill of seeing, of discernment, is something I think we’re losing, along with our patience for nuance. Exploring why something is the way it is, at a fundamental level, is part of art, and I don’t want to hand that to a tool. I’d stop growing.</p>
+        <p>It matters beyond my own work, too. The arts are how we teach and change future generations, and the media we consume changes us whether we acknowledge it or not. I don’t think AI itself is the problem, but artists’ work is being stolen for it. We need artists now more than ever, to persist and keep creating from our hearts.</p>
         <h3>The costs</h3>
         <p>I’m also worried about AI’s environmental costs and what it means for well-being, privacy, and jobs. That’s part of why I tried RWKV, a model built to use memory differently, to see what I could run on my own hardware. It was a small experiment and it didn’t settle any of those worries.</p>
         <p><a href="#rwkv-story" data-story="rwkv-story">Read about the RWKV experiment →</a> · <a href="colophon.html#ai">How I use AI on this site →</a></p>
@@ -516,7 +517,7 @@
         <p>I came from a small, under-resourced high school in rural Texas. Classes came easily to me, and I assumed that students who struggled simply weren’t working hard enough. At Princeton I saw how much preparation, resources, and guidance differ from person to person, and I stopped believing that.</p>
         <p>I was used to memorizing and reproducing the answers I thought were expected. Weekly readings and class discussions took habits I’d never had to build. There was free tutoring, and I didn’t use it because I was used to figuring things out on my own. That’s why I care about support being easy to get, and about students feeling okay using it.</p>
         <h3>Why it matters now</h3>
-        <p>Quality education keeps getting harder to come by as public schools lose resources and funding. Families who can pay for professional tutoring get ahead, and students without it keep getting left behind. I came from an underfunded school, so I try hard to understand where each student is coming from.</p>
+        <p>Quality education keeps getting harder to come by as public schools lose resources and funding. Families who can pay for professional tutoring get ahead, and students without it keep getting left behind. Understanding students from every background matters a lot to me.</p>
         <h3>Tutoring that fits the student</h3>
         <p>I tutor math, SAT prep, and academic writing, and how I teach depends on the student. Some are ready for harder, newer topics. Others need to practice the same thing a few times before they feel confident, or need patience while they get comfortable with not knowing something yet.</p>
         <p>When a problem looks unfamiliar, we start with what we’re given and what we’re trying to find, and look for something we already know that might help.</p>
@@ -539,7 +540,7 @@
         <p>I was brought on to fix accessibility issues in Rubrik’s web product. I had to learn the accessibility standards myself, and the work turned into a full audit of the front end.</p>
         <h3>What I found</h3><p>Keyboard focus indicators were off, many elements weren’t labeled correctly, there was no color-blind mode, and a lot of components didn’t meet accessibility guidelines (WCAG). I logged every issue, wrote tickets with suggested fixes, and made many of the changes myself in React and TypeScript.</p>
         <h3>My role</h3><p>I ended up doing consulting, QA testing, front-end development, and scrum master work. I also left documentation and an action plan so the team could keep going after I left.</p>
-        <h3>Presenting it</h3><p>At the end of the internship, I presented my findings to the whole company. I wanted them to see that accessibility helps more than a small group of users. Good accessibility is good, well-thought-out UX.</p>
+        <h3>Presenting it</h3><p>At the end of the internship, I presented my findings to the whole company. I wanted them to see that accessibility is more than catering to a small group of users. Good accessibility is good, well-thought-out UX.</p>
         <p class="story-credit">I can’t share Rubrik’s internal code or project materials here.</p>
         <a class="story-return" href="#work">Back to education & engineering ↑</a>
       </article>
@@ -570,9 +571,9 @@
       </article>
       <article id="rwkv-story" class="story">
         <h2>Trying RWKV on my own computer</h2>
-        <p>I’m interested in what AI makes possible, and I’m worried about its environmental costs and what it means for well-being, privacy, and jobs. Using it doesn’t make those worries go away.</p>
+        <p>I use AI and I worry about what it costs, so I wanted to see what I could run on my own computer.</p>
         <h3>Why RWKV</h3>
-        <p>That’s how I ended up looking at RWKV-type models. RWKV-7 keeps a fixed-size recurrent state while it runs, and I wanted to see what that would let me do on the hardware I had. <a href="https://arxiv.org/abs/2503.14456">Read the RWKV-7 paper.</a></p>
+        <p>I picked RWKV-7 because it keeps a fixed-size recurrent state while it runs, and I wanted to see what that would let me do on the hardware I had. <a href="https://arxiv.org/abs/2503.14456">Read the RWKV-7 paper.</a></p>
         <h3>What I tried</h3>
         <p>I used the official RWKV-7 inference package. My test script loads a model, reports how much CUDA memory is allocated and reserved, and looks at the model’s state. The model itself isn’t mine; I was just learning how it works.</p>
         <h3>What I still don’t know</h3>
@@ -622,7 +623,7 @@
           <figure><img src="assets/reunion-name-tag.webp" alt="The name tag: a small version of the mark at the top, ivy down both sides, and space for a name above “Class of 1976,” “50th Reunion,” and “May 2026.”" width="760" height="760" loading="lazy"><figcaption><strong>Name tag</strong>Room for each name.</figcaption></figure>
           <figure><img src="assets/reunion-button.webp" alt="A button design: an orange disc with a large black 7 and the words “Princeton University” and “Class of 1976.”" width="760" height="760" loading="lazy"><figcaption><strong>Jacket button</strong>An engraving template.</figcaption></figure>
         </div>
-        <h3>What followed</h3>
+        <h3>Signs and buttons</h3>
         <p>I sent print-ready files to the University’s Reunions and printing offices. The vector file later let the class enlarge the logo for 16-inch P-rade signs. The committee also asked me for jacket button templates, and one organizer had me adapt the logo for her 50th wedding anniversary.</p>
         <p class="story-credit">Original hand-painted design from the Class of 1976 reunion committee. Vector artwork by Michael Tran.</p>
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
@@ -643,8 +644,8 @@
         <h2>A jacket for a graduating class</h2>
         <p>I designed the Class of 2023 senior jacket, worn by classmates during Reunions. Orange tiger linework, ivy, and asymmetrical stripes connect the front, sleeves, and back.</p>
         <figure class="jacket-photo"><img src="assets/jackets-class-day.webp" alt="Finished Class of 2023 jackets on chairs at Class Day, with the back and sleeves visible." width="1200" height="759" loading="lazy"><figcaption>Jackets at Class Day, May 2023. Photo: Denise Applewhite, Princeton University Office of Communications. <a href="https://www.princeton.edu/news/2023/05/29/us-rep-terri-sewell-86-princeton-seniors-class-day-spread-seeds-service-wherever">View the original coverage.</a></figcaption></figure>
-        <h3>Outside the box</h3><p>I wanted our year’s jacket to stand out instead of following the formula from previous years. The contest rules didn’t allow intricate sleeve designs or anything within an inch or two of the seams. I designed for the whole jacket anyway, with an intricate tiger down the sleeve, and drew it on my iPad while asking classmates for feedback as it developed.</p><p>I pushed for the sleeve to be embroidered, since it wouldn’t look good as a screen print. It became the first jacket the committee embroidered at that scale, and it won the class vote by a large majority.</p>
-        <h3>The circle</h3><p>I still have mixed feelings about the big circle on the back. My roommate liked it, and classmates’ feedback helped convince me to keep it. It was a compromise between what I wanted and what the class would be excited to wear.</p>
+        <h3>Outside the box</h3><p>I wanted our year’s jacket to be different and to stand out. That’s usually how I operate: “that’s just how things are” has never been a good enough explanation for me. The contest rules didn’t allow intricate sleeve designs or anything within an inch or two of the seams. I designed for the whole jacket anyway, with an intricate tiger down the sleeve, and drew it on my iPad while asking classmates for feedback as it developed.</p><p>I pushed for the sleeve to be embroidered, since it wouldn’t look good as a screen print. It became the first jacket the committee embroidered at that scale, and it won the class vote by a large majority.</p>
+        <h3>The circle</h3><p>Honestly, I don’t love the big circle on the back. My roommate said it looked good, and that people wouldn’t vote for it unless it was a little tacky. After going through past designs, the circle became my compromise. I took it as a lesson: I can express my vision, but I also have to understand what the crowd will pick.</p>
         <h3>The weird year</h3><p>The jacket is now in the Princetoniana Museum’s collection. Next to the years around it, ours stands out: the 2021, 2022, and 2024 jackets share one front layout and rearrange the same set of parts on the back. As far as I’m concerned, ours is the weird year.</p>
         <p><a href="https://www.princetonianamuseum.org/artifact/d7fa54a6-12e4-4d85-8942-066a350db508">See our jacket in the Princetoniana Museum →</a> · <a href="https://www.princetonianamuseum.org/category/37c8007a-4d5d-49f8-a2f0-b5318e78978c">Compare every class’s jacket →</a></p>
         <p><a href="https://paw.princeton.edu/article/punk-panels-and-perfect-weather-mark-reunions-2023">Read the May 31, 2023 Princeton Alumni Weekly coverage →</a> Look for the section “The Class of 2023 Debuts Jacket.”</p>
@@ -682,7 +683,7 @@
         <h2>Cranes for the co-op I called home</h2>
         <p>Sweatshirt artwork for Scully, the Princeton co-op where I served as co-president. The cranes come from the paper ones that past members left hanging in our shared space.</p>
         <h3>Cooking for the house</h3><p>Cooking for others was basically my hobby in university. I learned to bake new things for members and made cakes for their birthdays so they felt remembered. It was my break, and a way to support a community I loved.</p>
-        <h3>The hard parts</h3><p>Co-op life also meant learning what it takes to keep a shared home running. Some weeks I took on extra chores or filled gaps when things fell behind. Fewer people noticed that than the sweatshirt or the birthday cakes, but it was for the same people.</p>
+        <h3>The hard parts</h3><p>Co-op life was also hard. Some weeks I took on extra chores or filled in when things fell behind.</p>
         <p class="story-credit">Artwork by Michael Tran.</p>
         <a class="story-return" href="#graphics">Back to graphics ↑</a>
       </article>
@@ -695,8 +696,8 @@
       </article>
       <article id="design-story" class="story">
         <h2>A note on the design</h2>
-        <p>The page is a corner of The Leaf Café in Đà Nẵng, drawn from my own photographs: a dark ceiling with small downlights, a plaster wall, a table under a fern and bougainvillea, and a serving counter at the bottom. My work lies on the table as separate papers, some folded like pamphlets, spread out the way you would to look through them. <a href="https://thecupscoffee.vn/the-leaf-cafe/">See the café.</a></p>
-        <p>The light follows your clock, from dawn through golden hour to night, and the slider lets you move through the day yourself. The lamp on the wall is a trombone slide turned into a light; pull its cord. The drinks on the counter can be sipped, and the espresso machine pulls a shot. The Eye candy switch stops the moving branches and light.</p>
+        <p>The page is a corner of The Leaf Café in Đà Nẵng, drawn from my own photographs: a dark ceiling with small downlights, a plaster wall, a table under a fern and bougainvillea, and a serving counter at the bottom. My work lies on the table as separate papers. <a href="https://thecupscoffee.vn/the-leaf-cafe/">See the café.</a></p>
+        <p>The light follows your clock, and the slider changes the time of day. The lamp on the wall is a trombone slide turned into a light; pull its cord. You can sip the drinks on the counter and pull a shot of espresso. The Eye candy switch stops the moving branches and light.</p>
         <p>Everything is set in Bricolage Grotesque. I picked it partly because its designer, Mathieu Triay, connects its mixed influences to migration and belonging. The fern is cut from my own photo of the café’s skylight; the bougainvillea and the leaf shapes in the light come from AI-generated paintings, so those are decoration, not my artwork. <a href="colophon.html">How this site is built.</a></p>
         <a class="story-return" href="#contact">Back to the counter</a>
       </article>
