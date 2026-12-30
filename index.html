@@ -42,7 +42,7 @@
   <span class="downlight" style="--x: 9%"></span><span class="downlight" style="--x: 37%"></span><span class="downlight" style="--x: 63%"></span><span class="downlight" style="--x: 91%"></span>
   <header class="site-header wrap">
     <button type="button" class="light-toggle" aria-expanded="false" aria-controls="lighting-panel" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.6V8l2.3 1.5"/></svg><span class="visually-hidden">Time of day: </span><span class="light-toggle-time">12:00 PM</span></button>
-    <nav aria-label="Main navigation"><a href="#artwork">Art</a><a href="#work">Work</a><a href="#graphics">Design</a><a href="#contact">Say hello</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#graphics">Design</a><a href="#artwork">Art</a><a href="#contact">Say hello</a></nav>
     <div class="lighting-control" id="lighting-panel" hidden><label for="cafe-time">Time of day</label><input type="range" id="cafe-time" min="0" max="1439" step="1" value="720" aria-describedby="cafe-time-label"><output id="cafe-time-label" for="cafe-time">12:00 PM</output><span class="time-slot"><span class="time-live">your time</span><button type="button" id="cafe-now">Back to now</button></span><button type="button" class="eye-candy" aria-pressed="true" hidden>Eye candy</button></div>
   </header>
   </div>
@@ -62,52 +62,24 @@
     </section>
 
     <div class="desk">
-      <section class="desk-part" id="artwork" aria-labelledby="artwork-title">
-        <div class="pp pp--label" style="--tilt: -.7deg">
-          <span class="pp-cast" aria-hidden="true"><span></span></span>
-          <span class="pp-contact" aria-hidden="true"><span></span></span>
-          <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-          <div class="pp-content">
-            <h2 class="desk-title" id="artwork-title">Animation &amp; illustration</h2>
-          </div>
-        </div>
-        <div class="desk-feature">
-          <article class="pp pp--folio pp--feature" style="--tilt: .4deg" id="artist-work" aria-labelledby="hotpot-title">
-            <span class="pp-cast" aria-hidden="true"><span></span></span>
-            <span class="pp-contact" aria-hidden="true"><span></span></span>
-            <span class="pp-back" aria-hidden="true"><span></span></span>
-            <span class="pp-lift" aria-hidden="true"><span></span></span>
-            <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-            <div class="pp-content">
-              <figure class="pp-media">
-                <img src="assets/hotpot.webp" alt="Game characters share hotpot around a crowded table, framed by warm light and a detailed night-time street." width="1280" height="802">
-                <figcaption>Characters from Zenless Zone Zero.</figcaption>
-              </figure>
-              <div class="pp-words">
-                <h3 id="hotpot-title"><a class="pp-link" href="#hotpot-story" data-story="hotpot-story">A shared table</a></h3>
-                <div>
-                  <p>I drew this for the ZZZ 2025 Art Fest: the cast sharing hotpot on a busy street at night. Inside are frames from my timelapse, working notes and all.</p>
-                  <p class="pp-more" aria-hidden="true">See the timelapse</p>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="desk-cols">
+      <section class="desk-part" id="opening" aria-label="A jacket and a fern">
+        <div class="desk-cols desk-cols--wide">
           <div class="desk-col desk-col--main">
-            <article class="pp pp--folio" style="--tilt: -.9deg" aria-labelledby="bloom-title">
+            <article class="pp pp--folio" style="--tilt: .4deg" id="artist-work" aria-labelledby="jacket-title">
               <span class="pp-cast" aria-hidden="true"><span></span></span>
               <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-back" aria-hidden="true"><span></span></span>
+              <span class="pp-lift" aria-hidden="true"><span></span></span>
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
               <div class="pp-content">
-                <figure class="pp-media pp-live">
-                  <video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" poster="assets/bloom-clearing-loop.webp" aria-label="Bloom: an orange flower and small flying insects in a painted forest clearing"><source src="assets/media/bloom-clearing.mp4" type="video/mp4"><a href="assets/media/bloom-clearing.mp4">Open the video</a></video>
-                  <figcaption>Silent loop from 1:48 in the final film.</figcaption>
+                <figure class="pp-media">
+                  <img src="assets/jackets-class-day.webp" alt="Class of 2023 jackets draped over chairs at Class Day, showing orange tiger linework, ivy, diagonal stripes, and the back design." width="1200" height="759">
+                  <figcaption>Jackets at Class Day, May 2023. Photo: Denise Applewhite, Princeton University Office of Communications.</figcaption>
                 </figure>
-                <h3 id="bloom-title"><a class="pp-link" href="#bloom-story" data-story="bloom-story">A clearing in <em>Bloom</em></a></h3>
-                <p class="meta">Visual artwork, animation, and compositing</p>
-                <p>A short scene from my animated film, with a bright flower and small insects flying around a dark clearing.</p>
-                <p class="pp-more" aria-hidden="true">More scenes</p>
+                <h3 id="jacket-title"><a class="pp-link" href="#jacket-story" data-story="jacket-story">A jacket for a graduating class</a></h3>
+                <p class="meta">Princeton Class of 2023, worn at Reunions</p>
+                <p>I designed our class jacket to use the whole garment, sleeves included, and pushed for the embroidery that made it possible. It won the class vote by a large majority, and it’s now in the Princetoniana Museum’s collection.</p>
+                <p class="pp-more" aria-hidden="true">Why ours is the weird year</p>
               </div>
             </article>
           </div>
@@ -121,17 +93,6 @@
                 <h3 id="fern-title"><a class="pp-link" href="colophon.html">The fern at the café</a></h3>
                 <p>In Vietnam, I see people find beauty in what they have in hand. When I first saw the fern, I wasn’t concerned with how expensive or rare it was, only how beautiful it was between the sun and me.</p>
                 <p class="pp-more" aria-hidden="true">Why this site is a café</p>
-              </div>
-            </article>
-            <article class="pp pp--card" style="--tilt: 1.2deg" aria-labelledby="sketch-title">
-              <span class="pp-cast" aria-hidden="true"><span></span></span>
-              <span class="pp-contact" aria-hidden="true"><span></span></span>
-              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-              <div class="pp-content">
-                <figure class="pp-media"><img src="assets/wave-board-crop.webp" alt="Part of the board: blue line waves breaking over one another, with a small shark between them." width="640" height="440" loading="lazy"></figure>
-                <h3 id="sketch-title"><a class="pp-link" href="#illustration-story" data-story="illustration-story">Waves on a board</a></h3>
-                <p class="meta">From my sketchbook</p>
-                <p class="pp-more" aria-hidden="true">See the whole board</p>
               </div>
             </article>
           </div>
@@ -271,42 +232,6 @@
         </div>
         <div class="desk-cols">
           <div class="desk-col desk-col--main">
-            <article class="pp pp--folio" style="--tilt: -.6deg" aria-labelledby="jacket-title">
-              <span class="pp-cast" aria-hidden="true"><span></span></span>
-              <span class="pp-contact" aria-hidden="true"><span></span></span>
-              <span class="pp-back" aria-hidden="true"><span></span></span>
-              <span class="pp-lift" aria-hidden="true"><span></span></span>
-              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-              <div class="pp-content">
-                <figure class="pp-media">
-                  <img src="assets/jackets-class-day.webp" alt="Class of 2023 jackets draped over chairs at Class Day, showing orange tiger linework, ivy, diagonal stripes, and the back design." width="1200" height="759" loading="lazy">
-                  <figcaption>Jackets at Class Day, May 2023. Photo: Denise Applewhite, Princeton University Office of Communications.</figcaption>
-                </figure>
-                <h3 id="jacket-title"><a class="pp-link" href="#jacket-story" data-story="jacket-story">A jacket for a graduating class</a></h3>
-                <p class="meta">Princeton Class of 2023, worn at Reunions</p>
-                <p>I designed our class jacket to use the whole garment, sleeves included, and pushed for the embroidery that made it possible. It won the class vote by a large majority, and it’s now in the Princetoniana Museum’s collection.</p>
-                <p class="pp-more" aria-hidden="true">Why ours is the weird year</p>
-              </div>
-            </article>
-            <article class="pp pp--folio" style="--tilt: -.5deg" aria-labelledby="reunion-title">
-              <span class="pp-cast" aria-hidden="true"><span></span></span>
-              <span class="pp-contact" aria-hidden="true"><span></span></span>
-              <span class="pp-back" aria-hidden="true"><span></span></span>
-              <span class="pp-lift" aria-hidden="true"><span></span></span>
-              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-              <div class="pp-content">
-                <div class="pp-pair pp-pair--captioned">
-                  <figure><span class="pp-clip" aria-hidden="true"></span><img src="assets/reunion-painted.webp" srcset="assets/reunion-painted-480.webp 480w, assets/reunion-painted.webp 1100w" sizes="auto, 100vw" alt="The committee’s hand-painted logo: an interlocking 76 in black and orange, gold-outlined lettering, and green ivy." width="1100" height="825" loading="lazy"><figcaption>The committee’s painting</figcaption></figure>
-                  <figure><img src="assets/reunion-logo.webp" alt="The vector logo: the interlocking 76 in navy and orange, ringed by ivy, with “1976’s 50th Reunion,” “Spirit of,” “2026,” and “So Happy Together.”" width="760" height="760" loading="lazy"><figcaption>My vector version</figcaption></figure>
-                </div>
-                <h3 id="reunion-title"><a class="pp-link" href="#reunion-story" data-story="reunion-story">A logo for a 50th reunion</a></h3>
-                <p class="meta">Princeton Class of 1976</p>
-                <p>The reunion committee gave me a hand-painted design. I turned it into vector artwork for banners, name tags, and signs, then made templates for jacket buttons.</p>
-                <p class="pp-more" aria-hidden="true">See where it was used</p>
-              </div>
-            </article>
-          </div>
-          <div class="desk-col desk-col--side desk-col--low">
             <article class="pp pp--card" style="--tilt: -1.1deg" aria-labelledby="apparel-title">
               <span class="pp-cast" aria-hidden="true"><span></span></span>
               <span class="pp-contact" aria-hidden="true"><span></span></span>
@@ -323,6 +248,25 @@
                 <p class="meta">Shirts for Princeton departments</p>
                 <p>During COVID quarantine, I drew a shirt concept for COS. It gave our scattered community something to be excited about, so I kept going with other majors, anonymously. Then I was asked to design the official Molecular Biology Class of 2021 shirt, which was printed for that year’s cohort.</p>
                 <p class="pp-more" aria-hidden="true">See the tigers up close</p>
+              </div>
+            </article>
+          </div>
+          <div class="desk-col desk-col--side desk-col--low">
+            <article class="pp pp--folio" style="--tilt: -.5deg" aria-labelledby="reunion-title">
+              <span class="pp-cast" aria-hidden="true"><span></span></span>
+              <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-back" aria-hidden="true"><span></span></span>
+              <span class="pp-lift" aria-hidden="true"><span></span></span>
+              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+              <div class="pp-content">
+                <div class="pp-pair pp-pair--captioned">
+                  <figure><span class="pp-clip" aria-hidden="true"></span><img src="assets/reunion-painted.webp" srcset="assets/reunion-painted-480.webp 480w, assets/reunion-painted.webp 1100w" sizes="auto, 100vw" alt="The committee’s hand-painted logo: an interlocking 76 in black and orange, gold-outlined lettering, and green ivy." width="1100" height="825" loading="lazy"><figcaption>The committee’s painting</figcaption></figure>
+                  <figure><img src="assets/reunion-logo.webp" alt="The vector logo: the interlocking 76 in navy and orange, ringed by ivy, with “1976’s 50th Reunion,” “Spirit of,” “2026,” and “So Happy Together.”" width="760" height="760" loading="lazy"><figcaption>My vector version</figcaption></figure>
+                </div>
+                <h3 id="reunion-title"><a class="pp-link" href="#reunion-story" data-story="reunion-story">A logo for a 50th reunion</a></h3>
+                <p class="meta">Princeton Class of 1976</p>
+                <p>The reunion committee gave me a hand-painted design. I turned it into vector artwork for banners, name tags, and signs, then made templates for jacket buttons.</p>
+                <p class="pp-more" aria-hidden="true">See where it was used</p>
               </div>
             </article>
             <article class="pp pp--card" style="--tilt: 1.2deg" aria-labelledby="scully-title">
@@ -374,6 +318,67 @@
               </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section class="desk-part" id="artwork" aria-labelledby="artwork-title">
+        <div class="pp pp--label" style="--tilt: -.7deg">
+          <span class="pp-cast" aria-hidden="true"><span></span></span>
+          <span class="pp-contact" aria-hidden="true"><span></span></span>
+          <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+          <div class="pp-content">
+            <h2 class="desk-title" id="artwork-title">Animation &amp; illustration</h2>
+          </div>
+        </div>
+        <div class="desk-cols">
+          <div class="desk-col desk-col--main">
+            <article class="pp pp--folio" style="--tilt: -.9deg" aria-labelledby="bloom-title">
+              <span class="pp-cast" aria-hidden="true"><span></span></span>
+              <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+              <div class="pp-content">
+                <figure class="pp-media pp-live">
+                  <video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" poster="assets/bloom-clearing-loop.webp" aria-label="Bloom: an orange flower and small flying insects in a painted forest clearing"><source src="assets/media/bloom-clearing.mp4" type="video/mp4"><a href="assets/media/bloom-clearing.mp4">Open the video</a></video>
+                  <figcaption>Silent loop from 1:48 in the final film.</figcaption>
+                </figure>
+                <h3 id="bloom-title"><a class="pp-link" href="#bloom-story" data-story="bloom-story">A clearing in <em>Bloom</em></a></h3>
+                <p class="meta">Visual artwork, animation, and compositing</p>
+                <p>A short scene from my animated film, with a bright flower and small insects flying around a dark clearing.</p>
+                <p class="pp-more" aria-hidden="true">More scenes</p>
+              </div>
+            </article>
+          </div>
+          <div class="desk-col desk-col--side desk-col--low">
+            <article class="pp pp--card" style="--tilt: .4deg" aria-labelledby="hotpot-title">
+              <span class="pp-cast" aria-hidden="true"><span></span></span>
+              <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+              <div class="pp-content">
+                <figure class="pp-media">
+                  <img src="assets/hotpot.webp" alt="Game characters share hotpot around a crowded table, framed by warm light and a detailed night-time street." width="1280" height="802" loading="lazy">
+                  <figcaption>Characters from Zenless Zone Zero.</figcaption>
+                </figure>
+                <div>
+                  <h3 id="hotpot-title"><a class="pp-link" href="#hotpot-story" data-story="hotpot-story">A shared table</a></h3>
+                  <div>
+                    <p>I drew this for the ZZZ 2025 Art Fest: the cast sharing hotpot on a busy street at night. Inside are frames from my timelapse, working notes and all.</p>
+                    <p class="pp-more" aria-hidden="true">See the timelapse</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="pp pp--card" style="--tilt: 1.2deg" aria-labelledby="sketch-title">
+              <span class="pp-cast" aria-hidden="true"><span></span></span>
+              <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+              <div class="pp-content">
+                <figure class="pp-media"><img src="assets/wave-board-crop.webp" alt="Part of the board: blue line waves breaking over one another, with a small shark between them." width="640" height="440" loading="lazy"></figure>
+                <h3 id="sketch-title"><a class="pp-link" href="#illustration-story" data-story="illustration-story">Waves on a board</a></h3>
+                <p class="meta">From my sketchbook</p>
+                <p class="pp-more" aria-hidden="true">See the whole board</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
     </div>
@@ -500,7 +505,7 @@
         <div class="panel">
           <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
           <h2 id="contact-title">Say hello.</h2>
-          <p>If you have a project in mind, or just want to talk, send me an email.</p>
+          <p>I want work that inspires people or alleviates the burdens that many have to carry. I hope it makes the world more equitable. If you have a project in mind, or just want to talk, send me an email.</p>
           <a class="panel-mail" href="mailto:michaelhtran333@gmail.com">michaelhtran333@gmail.com</a>
         </div>
         <div class="panel panel--links">
@@ -540,6 +545,9 @@
         <h3>Tutoring that fits the student</h3>
         <p>I tutor math, SAT prep, and academic writing, and how I teach depends on the student. Some are ready for harder, newer topics. Others need to practice the same thing a few times before they feel confident, or need patience while they get comfortable with not knowing something yet.</p>
         <p>When a problem looks unfamiliar, we start with what we’re given and what we’re trying to find, and look for something we already know that might help.</p>
+        <h3>When it isn’t working</h3>
+        <p>There are times I get frustrated and wonder if we’ve been making any progress at all, because I can’t figure out what isn’t working in our lessons. But I always keep trying. I approach it from different angles and walk back the lesson to see where understanding fell short. I want my actions to show that I’m not giving up on the student.</p>
+        <p>I’ve had students look at their phones and not pay attention, and I never held it against them. They felt like they were on a video call with a tutor because of what their parents told them or the things they failed to do. I wasn’t going to add to their list of wrongdoing. Eventually they realize that I’m tutoring for them and their future.</p>
         <h3>Arts education in Trenton</h3>
         <p>As a fellow and visual arts co-lead with Trenton Arts at Princeton, I met with a Trenton teacher every week. I helped get grant funding from Princeton for art supplies, and we painted murals in the school to bring more life to the halls.</p>
         <h3>Free tutoring for families</h3>
