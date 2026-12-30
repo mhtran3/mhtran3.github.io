@@ -395,27 +395,29 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   background: url('assets/plaster.svg') 0 0 / 320px 320px; background-color: var(--plaster); background-blend-mode: multiply;
 }
 .counter::after {
-  /* The edge of the table. */
   content: ''; position: absolute; z-index: -1; top: 0; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2); height: 14px;
   background: #2b2119 url('assets/paper.svg'); box-shadow: inset 0 1px 0 #ffffff1f, 0 14px 24px -4px #0d0906a6;
 }
-.counter { --stand: 34px; }
+.counter { --stand: 34px; --lamp: 44px; --glow: 760px; }
 .counter-top { position: relative; height: 230px; }
 .counter-ledge {
-  /* The top runs the width of the café, in the same wood as the table: its surface, then its front edge. */
+  /* In the same wood as the table: its surface, then its front edge. */
   position: absolute; z-index: 1; bottom: 0; left: calc((100% - 100cqw) / 2); right: calc((100% - 100cqw) / 2); height: 62px;
   background: linear-gradient(#0007, transparent 12px 42px, #ffe2b04d 42px 44px, #0006 44px, #000a), url('assets/table-grain.webp') 30% 46% / max(1100px, 100%) auto;
   background-color: color-mix(in oklab, #bb824c, #3b435e calc(var(--dark) * 66%));
 }
-/* The leaf light from the table carries on over the wall, the counter and everything standing on it. One
-   layer multiplies them all: the shade first, then the same moving patches of sun as the papers. After
-   dark the shade turns to blue room light, and the table lamp keeps a warm pool. */
+/* The table's leaf light carries on over the counter and all that stands on it. One
+   layer multiplies it all: the shade first (blue after dark), then the papers' moving patches of sun. */
 .counter-light { position: absolute; z-index: 4; inset: 14px calc((100% - 100cqw) / 2) 26px; pointer-events: none; clip-path: inset(0); mix-blend-mode: multiply;
   background: color-mix(in oklab, #988880, #a6aecb calc(var(--dark) * 100%)); }
 .counter-light .sky-room { --edge: #f2b567; --hot: #fffaf0; opacity: min(1, var(--dapple) * 1.18); }
-.counter-light::after { content: ''; position: absolute; left: calc((100% - var(--page, 1320px)) / 2 - 396px); top: -130px; width: 880px; height: 640px; opacity: calc(var(--table-lamp) * var(--dark));
-  background: radial-gradient(closest-side, #ffe3b4, #ffc98299 40%, transparent); }
-/* Here the patches sway together as one picture, not one by one: far less to redraw on older computers. */
+/* The lamp lifts the shade, brightens what's near it and lights the wood. */
+.counter-light, .counter-ledge { padding-left: calc((100cqw - 100%) / 2); }
+.counter-light::after, .counter-top::after, .counter-ledge::before { content: ''; position: absolute; top: 0; margin-left: calc(var(--lamp) - var(--glow) / 2); width: var(--glow); height: 44px; pointer-events: none; opacity: calc(var(--table-lamp) * (.6 + .4 * var(--dark))); }
+.counter-light::after { top: -130px; height: 640px; background: radial-gradient(closest-side, #ffe3b4, #ffc98299 44%, transparent); }
+.counter-top::after { z-index: 5; top: -58px; height: 270px; mix-blend-mode: color-dodge; background: radial-gradient(50% 68% at 50% 68%, #75614a, #5a4833 28%, #2b2117 64%, #000); }
+.counter-ledge::before { background: radial-gradient(50% 120% at 50% 45%, #f0a85c99, #c9813c4d 40%, transparent); }
+/* Here the patches sway as one picture: far less to redraw on older computers. */
 .counter .fleck { animation: none; }
 .counter .sky-room { will-change: transform; animation: counter-sway 21s ease-in-out infinite; }
 @keyframes counter-sway { 0%, 100% { transform: none; } 24% { transform: translate(-8px, 3px) rotate(-.35deg); } 43% { transform: translate(-2px, 1px) rotate(-.1deg); } 61% { transform: translate(-11px, 4px) rotate(-.5deg); } 82% { transform: translate(4px, -2px) rotate(.2deg); } }
@@ -623,7 +625,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .lighting-control .eye-candy { display: none; }
 }
 @media (prefers-contrast: more), (forced-colors: active), print {
-  .ct-sun, .ct-light, .ct-pool, .counter-light, .sky-pane, .pp-grain, .pp-skin, .pp-cast, .pp-back, .pp-lift, .canopy, .lamp-pool, .lamp-shadow, .downlight, .lighting-control .eye-candy { display: none; }
+  .ct-sun, .ct-light, .ct-pool, .counter-light, .counter-top::after, .sky-pane, .pp-grain, .pp-skin, .pp-cast, .pp-back, .pp-lift, .canopy, .lamp-pool, .lamp-shadow, .downlight, .lighting-control .eye-candy { display: none; }
 }
 @media (prefers-contrast: more) {
   .cafe-interior .welcome { --wall-ink: #fff8eb; --wall-muted: #fff1dc; --wall-line: #a88f72; text-shadow: none; }
@@ -683,10 +685,12 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 @media (max-width: 820px) {
   .counter-cub { display: none; }
   .counter .table-lamp { width: 78px; height: 122px; }
+  .counter { --lamp: 33px; }
   .counter-espresso { width: 170px; } .counter-drinks { width: 276px; right: 24px; } .counter-deck { left: calc(8% + 176px); width: 96px; } .counter-book { right: 2px; width: 66px; }
 }
 @media (max-width: 640px) {
   .counter .table-lamp { width: 50px; height: 78px; }
+  .counter { --lamp: 19px; --glow: 460px; } .counter-light::after { top: -167px; } .counter-top::after { top: -50px; height: 204px; }
   .counter-espresso { left: 26px; width: 92px; } .counter-drinks { right: 14px; width: 162px; } .counter-deck { left: 116px; width: 62px; } .counter-book { right: -11px; width: 50px; }
   .counter-offer { bottom: 25px; }
   .counter-tab { top: -30px; }
@@ -694,7 +698,7 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .counter-offer > button::before { content: ''; position: absolute; inset: -6px 0 -4px; } .counter-book > button::before { top: -20px; }
 }
 @media (max-width: 370px) {
-  .counter .table-lamp { display: none; }
+  .counter .table-lamp { display: none; } .counter { --glow: 0px; }
   .counter-espresso { left: 0; width: 84px; } .counter-drinks { right: 12px; width: 146px; } .counter-deck { left: 80px; width: 58px; } .counter-book { right: -11px; width: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .counter-cub img { transition: none; } }
