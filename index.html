@@ -22,7 +22,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="home.css?v=33f11b98">
   <link rel="stylesheet" href="gallery.css?v=2f32d886">
-  <link rel="stylesheet" href="cafe.css?v=18ce77c1">
+  <link rel="stylesheet" href="cafe.css?v=43a50f6f">
   <script src="home.js?v=d38deca7" defer></script>
   <script src="lighting.js?v=d10f49cf" defer></script>
   <script src="cafe.js?v=c103210d" defer></script>
@@ -37,13 +37,12 @@
   </div>
   <div class="canopy" aria-hidden="true">
     <div class="bough bough-fern"><img loading="lazy" src="assets/canopy-fern.webp" alt="" width="527" height="642" decoding="async"></div>
-    <div class="bough bough-bougainvillea"><img loading="lazy" src="assets/canopy-bougainvillea.webp" alt="" width="900" height="600" decoding="async"></div>
   </div>
   <div class="cafe-ceiling">
   <span class="downlight" style="--x: 9%"></span><span class="downlight" style="--x: 37%"></span><span class="downlight" style="--x: 63%"></span><span class="downlight" style="--x: 91%"></span>
   <header class="site-header wrap">
     <button type="button" class="light-toggle" aria-expanded="false" aria-controls="lighting-panel" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.6V8l2.3 1.5"/></svg><span class="visually-hidden">Time of day: </span><span class="light-toggle-time">12:00 PM</span></button>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#graphics">Design</a><a href="#contact">Say hello</a></nav>
+    <nav aria-label="Main navigation"><a href="#artwork">Art</a><a href="#work">Work</a><a href="#graphics">Design</a><a href="#contact">Say hello</a></nav>
     <div class="lighting-control" id="lighting-panel" hidden><label for="cafe-time">Time of day</label><input type="range" id="cafe-time" min="0" max="1439" step="1" value="720" aria-describedby="cafe-time-label"><output id="cafe-time-label" for="cafe-time">12:00 PM</output><span class="time-slot"><span class="time-live">your time</span><button type="button" id="cafe-now">Back to now</button></span><button type="button" class="eye-candy" aria-pressed="true" hidden>Eye candy</button></div>
   </header>
   </div>
@@ -53,7 +52,7 @@
     <section class="welcome" aria-labelledby="welcome-title">
       <span class="wall-light" aria-hidden="true"></span>
       <div><h1 id="welcome-title">Michael Tran</h1><p class="eyebrow role-links"><a href="#artist-work">Artist</a>, <a href="#engineer-work">Engineer</a>, <a href="#educator-work">Educator</a></p></div>
-      <p class="welcome-copy">I draw, design, build software, and teach. None of these are exclusive to one another.</p>
+      <p class="welcome-copy">I draw, design, build software, and teach. Making do with what we have is a large part of my life and of Vietnamese identity. Even with limited resources and opportunities, we can make beautiful things.</p>
       <div class="wall-lamp">
         <div class="wall-lamp-light" aria-hidden="true"><span class="lamp-pool"></span><span class="lamp-shadow"><img src="assets/trombone-lamp.svg" alt="" width="160" height="400"></span><img class="lamp-body" src="assets/trombone-lamp.svg" alt="" width="160" height="400"><span class="lamp-mouth"></span></div>
         <div class="lamp-cord"><span class="cord-line" aria-hidden="true"></span><button type="button" class="cord-pull" aria-pressed="false"><span class="visually-hidden">Wall lamp</span></button></div>
@@ -63,6 +62,82 @@
     </section>
 
     <div class="desk">
+      <section class="desk-part" id="artwork" aria-labelledby="artwork-title">
+        <div class="pp pp--label" style="--tilt: -.7deg">
+          <span class="pp-cast" aria-hidden="true"><span></span></span>
+          <span class="pp-contact" aria-hidden="true"><span></span></span>
+          <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+          <div class="pp-content">
+            <h2 class="desk-title" id="artwork-title">Animation &amp; illustration</h2>
+          </div>
+        </div>
+        <div class="desk-feature">
+          <article class="pp pp--folio pp--feature" style="--tilt: .4deg" id="artist-work" aria-labelledby="hotpot-title">
+            <span class="pp-cast" aria-hidden="true"><span></span></span>
+            <span class="pp-contact" aria-hidden="true"><span></span></span>
+            <span class="pp-back" aria-hidden="true"><span></span></span>
+            <span class="pp-lift" aria-hidden="true"><span></span></span>
+            <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+            <div class="pp-content">
+              <figure class="pp-media">
+                <img src="assets/hotpot.webp" alt="Game characters share hotpot around a crowded table, framed by warm light and a detailed night-time street." width="1280" height="802">
+                <figcaption>Characters from Zenless Zone Zero.</figcaption>
+              </figure>
+              <div class="pp-words">
+                <h3 id="hotpot-title"><a class="pp-link" href="#hotpot-story" data-story="hotpot-story">A shared table</a></h3>
+                <div>
+                  <p>I drew this for the ZZZ 2025 Art Fest: the cast sharing hotpot on a busy street at night. Inside are frames from my timelapse, working notes and all.</p>
+                  <p class="pp-more" aria-hidden="true">See the timelapse</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="desk-cols">
+          <div class="desk-col desk-col--main">
+            <article class="pp pp--folio" style="--tilt: -.9deg" aria-labelledby="bloom-title">
+              <span class="pp-cast" aria-hidden="true"><span></span></span>
+              <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+              <div class="pp-content">
+                <figure class="pp-media pp-live">
+                  <video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" poster="assets/bloom-clearing-loop.webp" aria-label="Bloom: an orange flower and small flying insects in a painted forest clearing"><source src="assets/media/bloom-clearing.mp4" type="video/mp4"><a href="assets/media/bloom-clearing.mp4">Open the video</a></video>
+                  <figcaption>Silent loop from 1:48 in the final film.</figcaption>
+                </figure>
+                <h3 id="bloom-title"><a class="pp-link" href="#bloom-story" data-story="bloom-story">A clearing in <em>Bloom</em></a></h3>
+                <p class="meta">Visual artwork, animation, and compositing</p>
+                <p>A short scene from my animated film, with a bright flower and small insects flying around a dark clearing.</p>
+                <p class="pp-more" aria-hidden="true">More scenes</p>
+              </div>
+            </article>
+          </div>
+          <div class="desk-col desk-col--side desk-col--low">
+            <article class="pp pp--note pp--fern" style="--tilt: -1.3deg" aria-labelledby="fern-title">
+              <span class="pp-pencil" aria-hidden="true"></span>
+              <span class="pp-cast" aria-hidden="true"><span></span></span>
+              <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+              <div class="pp-content">
+                <h3 id="fern-title"><a class="pp-link" href="colophon.html">The fern at the café</a></h3>
+                <p>In Vietnam, I see people find beauty in what they have in hand. When I first saw the fern, I wasn’t concerned with how expensive or rare it was, only how beautiful it was between the sun and me.</p>
+                <p class="pp-more" aria-hidden="true">Why this site is a café</p>
+              </div>
+            </article>
+            <article class="pp pp--card" style="--tilt: 1.2deg" aria-labelledby="sketch-title">
+              <span class="pp-cast" aria-hidden="true"><span></span></span>
+              <span class="pp-contact" aria-hidden="true"><span></span></span>
+              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
+              <div class="pp-content">
+                <figure class="pp-media"><img src="assets/wave-board-crop.webp" alt="Part of the board: blue line waves breaking over one another, with a small shark between them." width="640" height="440" loading="lazy"></figure>
+                <h3 id="sketch-title"><a class="pp-link" href="#illustration-story" data-story="illustration-story">Waves on a board</a></h3>
+                <p class="meta">From my sketchbook</p>
+                <p class="pp-more" aria-hidden="true">See the whole board</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="desk-part" id="work" aria-labelledby="work-title">
         <div class="pp pp--label" style="--tilt: -1.2deg">
           <span class="pp-cast" aria-hidden="true"><span></span></span>
@@ -81,8 +156,9 @@
               <span class="pp-lift" aria-hidden="true"><span></span></span>
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"><span class="pp-ring"></span></span><span class="pp-skin"></span></span>
               <div class="pp-content">
-                <h3 id="teaching-title"><a class="pp-link" href="#teaching-story" data-story="teaching-story">Everyone deserves access to quality education.</a></h3>
-                <p>I tutor math, SAT prep, and academic writing. I try to help students become better learners rather than just getting them to the next test. Before that, I coordinated 144 volunteer tutors for families who couldn’t afford tutoring, mentored first-generation students, and designed an intro CS curriculum with them in mind.</p>
+                <h3 id="teaching-title"><a class="pp-link" href="#teaching-story" data-story="teaching-story">I used to assume students who struggled weren’t working hard enough.</a></h3>
+                <p>At Princeton I saw how much preparation, resources, and guidance differ from person to person, and I stopped believing that.</p>
+                <p>I’ve tutored math, SAT prep, and academic writing since 2024. I try to help students become better learners rather than just getting them to the next test. Before that, I coordinated 144 volunteer tutors for families who couldn’t afford tutoring, mentored first-generation students, and designed an intro CS curriculum with them in mind.</p>
                 <ul class="meta pp-roles">
                   <li>Trenton Arts at Princeton: fellow and visual arts co-lead</li>
                   <li>Princeton Online Tutoring Network: site coordinator</li>
@@ -119,7 +195,7 @@
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
               <div class="pp-content">
                 <h3 id="perspective-title"><a class="pp-link" href="#ai-story" data-story="ai-story">Okay, we have AI. Now&nbsp;what?</a></h3>
-                <p class="pp-dek">I’ll use it for the tedious parts. I won’t let it replace my curiosity.</p>
+                <p class="pp-dek">I won’t use AI to generate my art. I’d stop growing.</p>
                 <p class="pp-more" aria-hidden="true">Read the reflection</p>
               </div>
             </article>
@@ -130,7 +206,7 @@
               <div class="pp-content">
                 <h3 id="a11y-title"><a class="pp-link" href="#accessibility-story" data-story="accessibility-story">Fixing accessibility at Rubrik</a></h3>
                 <p class="meta">Software engineering internship at Rubrik, June–&#8288;August 2022</p>
-                <p>I audited Rubrik’s web product for accessibility, logged the issues, fixed many of them myself, and presented my findings to the whole company.</p>
+                <p>I audited Rubrik’s web product for accessibility, logged the issues, fixed many of them myself, and wrote an action plan covering about two years of the team’s work. Then I presented it all to the whole company.</p>
                 <p class="pp-more" aria-hidden="true">Read about the audit</p>
               </div>
             </article>
@@ -140,7 +216,7 @@
               <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
               <div class="pp-content">
                 <h3 id="rwkv-title"><a class="pp-link" href="#rwkv-story" data-story="rwkv-story">Trying RWKV on my own computer</a></h3>
-                <p>I worry about what AI costs, so I tried running RWKV, a model that handles memory differently, on my own computer.</p>
+                <p>I worry about what AI costs, so I ran a 2.9-billion-parameter model on my own 8 GB graphics card to see what was possible.</p>
                 <p class="pp-more" aria-hidden="true">Read about the experiment</p>
               </div>
             </article>
@@ -158,7 +234,7 @@
           </div>
         </div>
         <div class="desk-feature">
-          <article class="pp pp--folio pp--feature" style="--tilt: .4deg" id="artist-work" aria-labelledby="seals-title">
+          <article class="pp pp--folio pp--feature" style="--tilt: .4deg" aria-labelledby="seals-title">
             <span class="pp-cast" aria-hidden="true"><span></span></span>
             <span class="pp-contact" aria-hidden="true"><span></span></span>
             <span class="pp-back" aria-hidden="true"><span></span></span>
@@ -208,7 +284,7 @@
                 </figure>
                 <h3 id="jacket-title"><a class="pp-link" href="#jacket-story" data-story="jacket-story">A jacket for a graduating class</a></h3>
                 <p class="meta">Princeton Class of 2023, worn at Reunions</p>
-                <p>I designed our class jacket to use the whole garment, sleeves included, and pushed for the embroidery that made it possible. It won the class vote by a large majority.</p>
+                <p>I designed our class jacket to use the whole garment, sleeves included, and pushed for the embroidery that made it possible. It won the class vote by a large majority, and it’s now in the Princetoniana Museum’s collection.</p>
                 <p class="pp-more" aria-hidden="true">Why ours is the weird year</p>
               </div>
             </article>
@@ -298,64 +374,6 @@
               </div>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section class="desk-part" id="artwork" aria-labelledby="artwork-title">
-        <div class="pp pp--label" style="--tilt: -.7deg">
-          <span class="pp-cast" aria-hidden="true"><span></span></span>
-          <span class="pp-contact" aria-hidden="true"><span></span></span>
-          <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-          <div class="pp-content">
-            <h2 class="desk-title" id="artwork-title">Animation &amp; illustration</h2>
-          </div>
-        </div>
-        <div class="desk-cols desk-cols--wide">
-          <div class="desk-col desk-col--main">
-            <article class="pp pp--folio" style="--tilt: .5deg" aria-labelledby="hotpot-title">
-              <span class="pp-cast" aria-hidden="true"><span></span></span>
-              <span class="pp-contact" aria-hidden="true"><span></span></span>
-              <span class="pp-back" aria-hidden="true"><span></span></span>
-              <span class="pp-lift" aria-hidden="true"><span></span></span>
-              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-              <div class="pp-content">
-                <figure class="pp-media">
-                  <img src="assets/hotpot.webp" alt="Game characters share hotpot around a crowded table, framed by warm light and a detailed night-time street." width="1280" height="802" loading="lazy">
-                  <figcaption>Characters from Zenless Zone Zero.</figcaption>
-                </figure>
-                <h3 id="hotpot-title"><a class="pp-link" href="#hotpot-story" data-story="hotpot-story">A shared table</a></h3>
-                <p>I drew this for the ZZZ 2025 Art Fest: the cast sharing hotpot on a busy street at night. Inside are frames from my timelapse, working notes and all.</p>
-                <p class="pp-more" aria-hidden="true">See the timelapse</p>
-              </div>
-            </article>
-          </div>
-          <div class="desk-col desk-col--side desk-col--low">
-            <article class="pp pp--card" style="--tilt: -.9deg" aria-labelledby="bloom-title">
-              <span class="pp-cast" aria-hidden="true"><span></span></span>
-              <span class="pp-contact" aria-hidden="true"><span></span></span>
-              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-              <div class="pp-content">
-                <figure class="pp-media pp-live">
-                  <video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" poster="assets/bloom-clearing-loop.webp" aria-label="Bloom: an orange flower and small flying insects in a painted forest clearing"><source src="assets/media/bloom-clearing.mp4" type="video/mp4"><a href="assets/media/bloom-clearing.mp4">Open the video</a></video>
-                  <figcaption>Silent loop from 1:48 in the final film.</figcaption>
-                </figure>
-                <h3 id="bloom-title"><a class="pp-link" href="#bloom-story" data-story="bloom-story">A clearing in <em>Bloom</em></a></h3>
-                <p class="meta">Visual artwork, animation, and compositing</p>
-                <p>A short scene from my animated film, with a bright flower and small insects flying around a dark clearing.</p>
-                <p class="pp-more" aria-hidden="true">More scenes</p>
-              </div>
-            </article>
-            <article class="pp pp--slip" style="--tilt: 2deg" aria-labelledby="sketch-title">
-              <span class="pp-pencil" aria-hidden="true"></span>
-              <span class="pp-cast" aria-hidden="true"><span></span></span>
-              <span class="pp-contact" aria-hidden="true"><span></span></span>
-              <span class="pp-surface" aria-hidden="true"><span class="sky-pane"><span class="sky-room"><span class="fleck fleck-soft"></span><span class="fleck fleck-a"></span><span class="fleck fleck-b"></span><span class="fleck fleck-c"></span></span><span class="pool"></span></span><span class="pp-grain"></span><span class="pp-skin"></span></span>
-              <div class="pp-content">
-                <h3 id="sketch-title"><a class="pp-link" href="#illustration-story" data-story="illustration-story">Waves on a board</a></h3>
-                <p class="meta">From my sketchbook</p>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
     </div>
@@ -502,6 +520,7 @@
       <article id="ai-story" class="story">
         <h2 class="reflection-title">Okay, we have AI. Now what?</h2>
         <p>I use AI, and I want to keep learning how it can take care of tedious work. I draw the line where it starts to get in the way of our curiosity and learning.</p>
+        <p>I directed AI coding tools to build my game prototype, and I built this site with AI assistance for code and writing. I set the direction, chose the references, and reviewed every change.</p>
         <h3>Why I still draw</h3>
         <p>I won’t use AI to generate my art. I think we’re losing the skill of seeing and discernment along with our patience for nuance. Exploring why something is the way it is at a fundamental level is part of art. I don’t want to hand that to a tool. I’d stop growing.</p>
         <p>It matters beyond my own work too. The arts are how we teach and change future generations. The media we consume changes us whether we acknowledge it or not. I don’t think AI itself is the problem, but artists’ work is being stolen for it. We need artists now more than ever to persist and keep creating from our hearts.</p>
@@ -539,7 +558,7 @@
         <p class="story-facts">Software engineering internship at Rubrik, June–&#8288;August 2022</p>
         <p>I was brought on to fix accessibility issues in Rubrik’s web product. I had to learn the accessibility standards myself, and the work turned into a full audit of the front end.</p>
         <h3>What I found</h3><p>Keyboard focus indicators were off, many elements weren’t labeled correctly, there was no color-blind mode, and a lot of components didn’t meet accessibility guidelines (WCAG). I logged every issue, wrote tickets with suggested fixes, and made many of the changes myself in React and TypeScript.</p>
-        <h3>My role</h3><p>I ended up doing consulting, QA testing, front-end development, and scrum master work. I also left documentation and an action plan so the team could keep going after I left.</p>
+        <h3>My role</h3><p>I ended up doing consulting, QA testing, front-end development, and scrum master work. I also left documentation and an action plan covering about two years of work, so the team could keep going after I left.</p>
         <h3>Presenting it</h3><p>At the end of the internship, I presented my findings to the whole company. I wanted them to see that accessibility is more than catering to a small group of users. Good accessibility is good, well-thought-out UX.</p>
         <p class="story-credit">I can’t share Rubrik’s internal code or project materials here.</p>
         <a class="story-return" href="#work">Back to education & engineering ↑</a>
@@ -575,7 +594,7 @@
         <h3>Why RWKV</h3>
         <p>I picked RWKV-7 because it keeps a fixed-size recurrent state while it runs, and I wanted to see what that would let me do on the hardware I had. <a href="https://arxiv.org/abs/2503.14456">Read the RWKV-7 paper.</a></p>
         <h3>What I tried</h3>
-        <p>I used the official RWKV-7 inference package. My test script loads a model, reports how much CUDA memory is allocated and reserved, and looks at the model’s state. The model itself isn’t mine; I was just learning how it works.</p>
+        <p>I used the official RWKV-7 inference package. My test script loads a model, reports how much CUDA memory is allocated and reserved, and looks at the model’s state. I ran the 2.9-billion-parameter version on an 8 GB graphics card, then prototyped persistent state and a watchdog that logs the model’s behavior.</p>
         <h3>What I still don’t know</h3>
         <p>I wonder if a hybrid model could stay useful and need fewer resources, but I haven’t built or benchmarked one. Using less memory also doesn’t prove it uses less energy, and a more efficient model wouldn’t fix my worries about privacy or jobs.</p>
         <p>If I pick this back up, I’d compare memory, speed, and output quality on the same hardware and tasks. For now it’s unfinished.</p>
@@ -696,9 +715,9 @@
       </article>
       <article id="design-story" class="story">
         <h2>A note on the design</h2>
-        <p>The page is a corner of The Leaf Café in Đà Nẵng, drawn from my own photographs: a dark ceiling with small downlights, a plaster wall, a table under a fern and bougainvillea, and a serving counter at the bottom. My work lies on the table as separate papers. <a href="https://thecupscoffee.vn/the-leaf-cafe/">See the café.</a></p>
+        <p>The page is a corner of The Leaf Café in Đà Nẵng, drawn from my own photographs: a dark ceiling with small downlights, a plaster wall, a table under a fern, and a serving counter at the bottom. My work lies on the table as separate papers. <a href="https://thecupscoffee.vn/the-leaf-cafe/">See the café.</a></p>
         <p>The light follows your clock and the slider changes the time of day. The lamp on the wall is a trombone slide turned into a light; pull its cord. You can sip the drinks on the counter and pull a shot of espresso. The Eye candy switch stops the moving branches and light.</p>
-        <p>Everything is set in Bricolage Grotesque. I picked it partly because its designer, Mathieu Triay, connects its mixed influences to migration and belonging. The fern is cut from my own photo of the café’s skylight; the bougainvillea and the leaf shapes in the light come from AI-generated paintings, so those are decoration, not my artwork. <a href="colophon.html">How this site is built.</a></p>
+        <p>Everything is set in Bricolage Grotesque. I picked it partly because its designer, Mathieu Triay, connects its mixed influences to migration and belonging. The fern is cut from my own photo of the café’s skylight. The leaf shapes in the light come from AI-generated paintings, so those are decoration, not my artwork. <a href="colophon.html">How this site is built.</a></p>
         <a class="story-return" href="#contact">Back to the counter</a>
       </article>
     </section>

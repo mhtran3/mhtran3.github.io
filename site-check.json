@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-30T05:30:34+00:00",
+  "generated_at_utc": "2026-12-30T21:26:26+00:00",
   "scope": "Homepage, colophon, and their stylesheets. Manual source check, not live deployment telemetry.",
   "result": "pass",
-  "local_references_checked": 191,
+  "local_references_checked": 193,
   "file_sizes": {
     "homepage_js": {
       "files": [
@@ -19,7 +19,7 @@
         "gallery.css",
         "cafe.css"
       ],
-      "bytes": 74140,
+      "bytes": 73950,
       "budget_bytes": 74752
     },
     "tarot_code": {
@@ -97,10 +97,9 @@
     },
     "branches": {
       "files": [
-        "assets/canopy-fern.webp",
-        "assets/canopy-bougainvillea.webp"
+        "assets/canopy-fern.webp"
       ],
-      "bytes": 218138,
+      "bytes": 133512,
       "budget_bytes": 221184
     },
     "seal_comparison": {
