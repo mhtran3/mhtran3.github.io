@@ -411,11 +411,11 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 .counter-light { position: absolute; z-index: 4; inset: 14px calc((100% - 100cqw) / 2) 26px; pointer-events: none; clip-path: inset(0); mix-blend-mode: multiply;
   background: color-mix(in oklab, #988880, #a6aecb calc(var(--dark) * 100%)); }
 .counter-light .sky-room { --edge: #f2b567; --hot: #fffaf0; opacity: min(1, var(--dapple) * 1.18); }
-/* The lamp lifts the shade, brightens what's near it and lights the wood. */
+/* The lamp lifts the shade and lights what's near it. */
 .counter-light, .counter-ledge { padding-left: calc((100cqw - 100%) / 2); }
 .counter-light::after, .counter-top::after, .counter-ledge::before { content: ''; position: absolute; top: 0; margin-left: calc(var(--lamp) - var(--glow) / 2); width: var(--glow); height: 44px; pointer-events: none; opacity: calc(var(--table-lamp) * (.6 + .4 * var(--dark))); }
 .counter-light::after { top: -130px; height: 640px; background: radial-gradient(closest-side, #ffe3b4, #ffc98299 44%, transparent); }
-.counter-top::after { z-index: 5; top: -58px; height: 270px; mix-blend-mode: color-dodge; background: radial-gradient(50% 68% at 50% 68%, #75614a, #5a4833 28%, #2b2117 64%, #000); }
+.counter-top::after { z-index: 5; top: -58px; height: 270px; mix-blend-mode: color-dodge; background: radial-gradient(50% 68% at 50% 68%, #764, #543 28%, #221a11 64%, #000); }
 .counter-ledge::before { background: radial-gradient(50% 120% at 50% 45%, #f0a85c99, #c9813c4d 40%, transparent); }
 /* Here the patches sway as one picture: far less to redraw on older computers. */
 .counter .fleck { animation: none; }
