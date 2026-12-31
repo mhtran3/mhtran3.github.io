@@ -134,9 +134,9 @@
                   <video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" poster="assets/dungeon-heatmap.webp" aria-label="Dungeon combat positioning heatmap demonstration"><source src="assets/media/dungeon-heatmap.mp4" type="video/mp4"><a href="assets/media/dungeon-heatmap.mp4">Open the heatmap video</a></video>
                   <figcaption>Sprites and environment art are third-party.</figcaption>
                 </figure>
-                <h3 id="game-title"><a class="pp-link" href="#game-story" data-story="game-story">Combat AI for an auto-battler</a></h3>
-                <p class="meta">Godot 4 prototype, August–&#8288;November 2026, built with AI&#8209;assisted development</p>
-                <p>The auto-battler genre felt stagnant to me, so I built fighting AI that feels alive.</p>
+                <h3 id="game-title"><a class="pp-link" href="#game-story" data-story="game-story">An auto-battler where training changes how units think</a></h3>
+                <p class="meta">Godot 4, August–&#8288;November 2026, built with AI&#8209;assisted development</p>
+                <p>The genre felt stagnant to me, so I built a proof of concept for a more engaging take on it.</p>
                 <p class="pp-more" aria-hidden="true">Watch the footage</p>
               </div>
             </article>
@@ -572,11 +572,13 @@
         <a class="story-return" href="#work">Back to education & engineering ↑</a>
       </article>
       <article id="game-story" class="story">
-        <h2>Combat AI for an auto-battler</h2>
+        <h2>An auto-battler where training changes how units think</h2>
         <p class="story-facts">Godot 4, August–&#8288;November 2026</p>
-        <p>This is a prototype of a combat system where training a unit changes how it makes decisions, and players build skillsets that work together.</p>
-        <h3>Why I started</h3>
-        <p>I started this because the auto-battler genre felt stagnant to me. I wanted to prove that complex fighting AI is hard but doable. Units read a positioning heatmap and score their options instead of following a decision tree. The hardest part was making them feel alive. They lean toward certain behaviors without being guaranteed to follow them, which plays very differently from a complicated finite state machine.</p>
+        <p>The auto-battler genre felt stagnant to me. I didn’t set out to make a whole game. I wanted a proof of concept that shows how the genre could change and be more engaging to play.</p>
+        <h3>What’s different</h3>
+        <p>Training a unit changes how it makes decisions, and players build skillsets that work together. Units aren’t held to a fixed class or script. They lean toward certain behaviors without being guaranteed to follow them. Well-trained units choose more consistently and ordinary ones stay a bit unpredictable.</p>
+        <h3>Making them feel alive</h3>
+        <p>This was the hardest part. Units read a positioning heatmap and score their options instead of following a decision tree, which plays very differently from a complicated finite state machine. I wanted to prove that complex fighting AI is hard but doable.</p>
         <h3>The overlays</h3>
         <p>I added overlays so I could see why units move the way they do. Both recordings are from the dungeon, with automatic movement on.</p>
         <figure class="media-figure"><video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" data-poster="assets/dungeon-heatmap.webp" aria-label="Dungeon combat positioning heatmap demonstration"><source src="assets/media/dungeon-heatmap.mp4" type="video/mp4"><a href="assets/media/dungeon-heatmap.mp4">Open the video</a></video><figcaption>Position scores update across the terrain for the highlighted unit. The white cross marks where it’s headed. <span class="media-note">No sound. Loops while it’s on screen; you can pause it.</span></figcaption></figure>
@@ -596,7 +598,7 @@
         <h3>Is it fun?</h3>
         <p>Complicated behavior is only worth it if the game plays better. I still don’t know if players can read what a unit is deciding, or if training feels like it matters. Some of the systems may not be worth how complicated they are.</p>
         <h3>My role</h3>
-        <p>I designed the game and its systems, directed AI coding tools to build it, and tested and reworked the prototype. It was a personal project and isn’t a finished game.</p>
+        <p>I designed the game and its systems, directed AI coding tools to build it, and tested and reworked the prototype.</p>
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="rwkv-story" class="story">
