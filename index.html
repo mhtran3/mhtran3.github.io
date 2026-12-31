@@ -137,7 +137,7 @@
                 <h3 id="game-title"><a class="pp-link" href="#game-story" data-story="game-story">An auto-battler where training changes how units think</a></h3>
                 <p class="meta">Godot 4, August–&#8288;November 2026, built with AI&#8209;assisted development</p>
                 <p>The genre felt stagnant to me, so I built a proof of concept for a more engaging take on it.</p>
-                <p class="pp-more" aria-hidden="true">Watch the footage</p>
+                <p class="pp-more" aria-hidden="true">Read the journal</p>
               </div>
             </article>
           </div>
@@ -574,31 +574,34 @@
       <article id="game-story" class="story">
         <h2>An auto-battler where training changes how units think</h2>
         <p class="story-facts">Godot 4, August–&#8288;November 2026</p>
-        <p>The auto-battler genre felt stagnant to me. I didn’t set out to make a whole game. I wanted a proof of concept that shows how the genre could change and be more engaging to play.</p>
-        <h3>What’s different</h3>
-        <p>Training a unit changes how it makes decisions, and players build skillsets that work together. Units aren’t held to a fixed class or script. They lean toward certain behaviors without being guaranteed to follow them. Well-trained units choose more consistently and ordinary ones stay a bit unpredictable.</p>
-        <h3>Making them feel alive</h3>
-        <p>This was the hardest part. Units read a positioning heatmap and score their options instead of following a decision tree, which plays very differently from a complicated finite state machine. I wanted to prove that complex fighting AI is hard but doable.</p>
-        <h3>The overlays</h3>
-        <p>I added overlays so I could see why units move the way they do. Both recordings are from the dungeon, with automatic movement on.</p>
+        <p>The auto-battler genre felt stagnant to me. I didn’t set out to make a whole game. I wanted a proof of concept that shows how the genre could change and be more engaging to play. Training a unit changes how it makes decisions, and players build skillsets that work together.</p>
+        <p>This is a journal of what I tried and what I learned about game development along the way.</p>
+        <!-- Game journal. To add an entry, copy one <details> block below: one thing I wanted to find out,
+             what I tried, what I learned. Add the word open after the class to show it unfolded. -->
+        <details class="story-more" open><summary><h3>Making units feel alive</h3></summary>
+        <p>I wanted to prove that complex fighting AI is hard but doable. Units read a positioning heatmap and score their options instead of following a decision tree.</p>
+        <p>Making them feel alive was the hardest part. They lean toward certain behaviors without being guaranteed to follow them, which plays very differently from a complicated finite state machine.</p>
+        </details>
+        <details class="story-more" open><summary><h3>Seeing why units move the way they do</h3></summary>
+        <p>I added overlays so I could see what each unit was working from. Both recordings are from the dungeon, with automatic movement on.</p>
         <figure class="media-figure"><video controls muted loop playsinline preload="none" data-autoplay="visible" width="960" height="540" data-poster="assets/dungeon-heatmap.webp" aria-label="Dungeon combat positioning heatmap demonstration"><source src="assets/media/dungeon-heatmap.mp4" type="video/mp4"><a href="assets/media/dungeon-heatmap.mp4">Open the video</a></video><figcaption>Position scores update across the terrain for the highlighted unit. The white cross marks where it’s headed. <span class="media-note">No sound. Loops while it’s on screen; you can pause it.</span></figcaption></figure>
         <figure class="media-figure"><video controls playsinline preload="none" width="960" height="540" data-poster="assets/dungeon-flow.webp" aria-label="Dungeon directional flow-field demonstration"><source src="assets/media/dungeon-flow.mp4" type="video/mp4"><a href="assets/media/dungeon-flow.mp4">Open the video</a></video><figcaption>The arrows show the exploration flow field across walkable rooms and corridors. The arrows stay on during this fight, but units choose their fighting positions separately. <span class="media-note">No sound. Press play to watch.</span></figcaption></figure>
-        <details class="story-more"><summary><h3>Exploring and fighting</h3></summary>
         <p>Getting through a corridor and picking a spot in a fight take different information. For exploring, the dungeon builds a distance field over the walkable cells and works out directions to the goal from it. In combat, a unit scores positions based on its own situation. With both overlays on, I could tell whether a unit was lost or just making a bad call.</p>
         </details>
-        <p class="story-credit">Recorded from the Godot prototype. The sprites and environment art are third-party. My part is the system design and development.</p>
-        <details class="story-more"><summary><h3>How units decide</h3></summary>
-        <p>Moving and picking a skill are separate. Both systems know about the enemies and which skills are available, but each makes its own choice, so picking an ability doesn’t immediately send the unit toward it.</p>
+        <details class="story-more"><summary><h3>Letting training change decisions</h3></summary>
         <p>Every option gets a score based on range, health, and available skills. That lets units react to what’s happening without a fixed class or script. Wisdom, a stat tied to training, cuts the noise in those scores, so well-trained units choose more consistently and ordinary ones stay a bit unpredictable.</p>
+        <p>Moving and picking a skill are separate. Both systems know about the enemies and which skills are available, but each makes its own choice, so picking an ability doesn’t immediately send the unit toward it.</p>
         </details>
-        <details class="story-more"><summary><h3>A bug that left units standing around</h3></summary>
+        <details class="story-more"><summary><h3>Units that stood around</h3></summary>
         <p>An ability that was still recharging could score higher than a ready one, despite a penalty. When that happened, the unit did nothing for a decision cycle. Now it falls back to the best skill that’s ready, as long as that skill clears a minimum score, so it doesn’t waste an ability with no useful target.</p>
-        <p>The score only says how much a unit wants to do something. Whether it can do it yet is a separate check, and every new option has to work with both.</p>
+        <p>I learned to keep two things apart. The score only says how much a unit wants to do something. Whether it can do it yet is a separate check, and every new option has to work with both.</p>
         </details>
-        <h3>Is it fun?</h3>
+        <details class="story-more" open><summary><h3>Is it fun?</h3></summary>
         <p>Complicated behavior is only worth it if the game plays better. I still don’t know if players can read what a unit is deciding, or if training feels like it matters. Some of the systems may not be worth how complicated they are.</p>
+        </details>
         <h3>My role</h3>
         <p>I designed the game and its systems, directed AI coding tools to build it, and tested and reworked the prototype.</p>
+        <p class="story-credit">Recorded from the Godot prototype. The sprites and environment art are third-party. My part is the system design and development.</p>
         <a class="story-return" href="#work">Back to the collection ↑</a>
       </article>
       <article id="rwkv-story" class="story">
