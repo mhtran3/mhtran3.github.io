@@ -30,10 +30,10 @@ It's plain HTML, CSS and JavaScript with no build step. To preview it, serve the
 
 - Font: [Bricolage Grotesque](https://ateliertriay.github.io/bricolage/) by Mathieu Triay, under the SIL Open Font License (see `assets/fonts/`).
 - Class of 2023 jacket photo: Denise Applewhite, Princeton University Office of Communications.
-- The game footage uses third-party sprites and environment art. The hotpot illustration depicts characters from Zenless Zone Zero.
+- The game footage uses Pokémon sprites and portraits from PMD Sprite Collab (https://sprites.pmdcollab.org/, artists named in `colophon.html`) and scenery from Tiny Swords by Pixel Frog (https://pixelfrog-assets.itch.io/tiny-swords). It is a fan project, not for sale. The hotpot illustration depicts characters from Zenless Zone Zero.
 - The poem in `kieu-lines.js` is *Truyện Kiều* by Nguyễn Du (1765–1820), which is in the public domain.
 - Tarot cards: drawn by Pamela Colman Smith for the 1909 Rider-Waite-Smith deck, in the public domain in the US and UK. The cleaned-up scans are from the [Geldard set on Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)), marked public domain there, by way of [TarotCards](https://github.com/mixvlad/TarotCards).
-- The fern over the table is cut from my own photo of the café's skylight. The bougainvillea and the leaf shapes in the sunlight come from AI-generated paintings, and the wood grain, paper texture and light patterns are generated in code. They're decoration, not my artwork. I built the site with AI assistance for code and writing.
+- The fern over the table is cut from my own photo of the café's skylight. The leaf shapes in the sunlight come from AI-generated paintings, and the wood grain, paper texture and light patterns are generated in code. They're decoration, not my artwork. I built the site with AI assistance for code and writing.
 
 ## License
 

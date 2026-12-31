@@ -79,8 +79,6 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
 .bough img { width: 100%; height: auto; filter: brightness(var(--leaf-light)) saturate(var(--leaf-sat)) hue-rotate(var(--leaf-hue)) drop-shadow(18px 26px 14px color-mix(in srgb, var(--shadow-ink) 45%, transparent)); }
 /* Fern from the top left. */
 .bough-fern { left: calc(var(--margin) * -.2 - 30px); top: -3vh; width: calc((var(--margin) * .9 + 90px) * 1.098); transform-origin: 0 0; animation: sky-sway-a 16.3s ease-in-out infinite; }
-/* Bougainvillea from the right. */
-.bough-bougainvillea { right: calc(var(--margin) * -.35 - 40px); top: 54vh; width: calc(var(--margin) * 1.2 + 120px); transform-origin: 100% 74%; animation: sky-sway-b 19.7s ease-in-out infinite; }
 /* Ceiling, wall and counter stand between the eye and the branches. */
 .cafe-interior .welcome, .cafe-interior .contact.counter, .cafe-interior .site-footer { z-index: 3; }
 
@@ -114,7 +112,6 @@ body.still { --bloom: 0 !important; --rim: 0 !important; }
 .desk-col > .pp--small { width: 88%; justify-self: end; margin: 6px -6px 0 0; }
 .desk-col--main > .pp + .pp { width: 95%; justify-self: end; }
 .desk-col--side > .pp--folio { margin-left: -4px; }
-.desk-col > .pp--slip { justify-self: start; margin-left: 18px; }
 /* A feature paper runs across the table, ahead of the columns. */
 .desk-feature { margin: 0 clamp(0px, 2vw, 24px) clamp(30px, 4.5vw, 56px) 0; }
 
@@ -202,15 +199,12 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
 /* ——— Words and pictures, turned with the paper ——— */
 .pp-content { position: relative; z-index: 1; rotate: var(--turn, 0deg); padding: clamp(22px, 3vw, 34px) clamp(22px, 3.2vw, 38px) clamp(24px, 3.2vw, 36px); }
 .pp--folio .pp-content { padding-left: clamp(26px, 3.6vw, 44px); }
-.pp--slip .pp-content { padding: 16px 22px 18px; }
 /* Dates and places go under a heading, and only when the words below don't already say them. */
 .pp .meta { margin: -5px 0 12px; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 .pp h3 { margin: 0 0 12px; font: 500 clamp(22px, 2.3vw, 29px)/1.15 var(--display); letter-spacing: -.01em; word-spacing: -.03em; text-wrap: balance; }
-:is(.pp--note, .pp--card, .pp--slip) h3 { font-size: clamp(21px, 1.9vw, 24px); }
-.pp--slip .meta { margin-bottom: 0; }
+:is(.pp--note, .pp--card) h3 { font-size: clamp(21px, 1.9vw, 24px); }
 .pp p { margin: 0 0 12px; font-size: 16px; line-height: 1.62; text-wrap: pretty; }
-.pp .pp-dek { font: 500 19px/1.36 var(--sans); font-optical-sizing: auto; }
-.pp-roles { margin-top: 16px !important; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+.pp .pp-dek { font: 400 19px/1.36 var(--sans); font-optical-sizing: auto; }
 .pp .pp-more { margin: 14px 0 0; font-size: 15px; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .pp--feature .compare { margin-bottom: clamp(22px, 3vw, 34px); padding-inline: clamp(0px, 4vw, 56px); }
 .pp--feature .compare-seals { gap: clamp(24px, 7vw, 88px); }
@@ -586,11 +580,11 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .desk-col { display: contents; }
   .desk-cols .pp { margin: clamp(24px, 5vw, 34px) 0 0; width: auto; }
   .desk-feature + .desk-cols > .desk-col:first-child > .pp:first-child { margin-top: clamp(24px, 5vw, 34px); }
-  .desk-col > .pp--note, .desk-col > .pp--slip { width: fit-content; max-width: 100%; margin-left: 12px; }
+  .desk-col > .pp--note { width: fit-content; max-width: 100%; margin-left: 12px; }
   .desk-col:first-child > .pp:first-child { margin-top: 0; }
+  .pp--fern > .pp-pencil { display: none; }
   .desk-col > .pp--card + .pp--card { margin: clamp(24px, 5vw, 34px) 0 0; }
-  .pp-roles { grid-template-columns: 1fr; }
-}
+  }
 @media (max-width: 720px) {
   .desk { padding-block: 28px 44px; }
   .desk .desk-coda { margin: clamp(24px, 5vw, 34px) 0 0; }
@@ -716,3 +710,12 @@ body.dialog-open :is(.fleck, .bough, .drinks .steam path) { animation-play-state
   .cord-pull { width: 44px; }
   .counter .table-lamp::after, :is(.sip, .pull-shot)::before { content: ''; position: absolute; inset: 0 -4px; }
 }
+
+/* Long stories fold their later parts. */
+.story-more { border-top: 1px solid rgb(40 28 16 / .22); }
+.story-more summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; cursor: pointer; list-style: none; }
+.story-more summary::-webkit-details-marker { display: none; }
+.story-more summary h3 { margin: 0; }
+.story-more summary::after { content: '+'; font-size: 24px; line-height: 1; }
+.story-more[open] summary::after { content: '\2212'; }
+.story-more[open] { padding-bottom: 10px; }

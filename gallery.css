@@ -109,7 +109,7 @@ dialog::backdrop{ background: #2d271ee0; }
   margin-block: 12px 24px;
 }
 :is(.story, .dialog-content) .reflection-lead{
-  font: 500 clamp(23px, 3vw, 28px)/1.4 var(--sans);
+  font: 400 clamp(23px, 3vw, 28px)/1.4 var(--sans);
   font-optical-sizing: auto;
   letter-spacing: normal;
   text-wrap: pretty;
@@ -117,14 +117,14 @@ dialog::backdrop{ background: #2d271ee0; }
   margin-block: 20px 30px;
 }
 .dialog-content .board-study, .story .board-study{ max-height: none; width: min(100%, 520px); }
-.colophon{ max-width: 760px; padding-block: 55px 64px; }
+.colophon{ max-width: 680px; padding-block: 55px 64px; }
 .colophon h1{ font-family: var(--display); font-size: clamp(32px, 5vw, 48px); font-weight: 500; line-height: 1.15; letter-spacing: -.015em; word-spacing: -.03em; margin: 12px 0 25px; }
-.colophon-intro{ font-size: 19px; line-height: 1.75; }
+.colophon-intro{ font-size: 19px; }
 .colophon-index{ display: flex; flex-wrap: wrap; gap: 12px 24px; padding-block: 14px 24px; font-size: 14px; }
 .colophon section{ border-top: 1px solid var(--line); padding-block: 28px 18px; }
-.colophon h2{ font-family: var(--display); font-size: 27px; font-weight: 500; line-height: 1.3; letter-spacing: -.5px; }
-.colophon h3{ font-family: var(--display); font-size: 19px; font-weight: 500; margin-top: 28px; }
-.colophon p{ line-height: 1.8; }
+.colophon h2{ font-family: var(--display); font-size: 27px; font-weight: 500; line-height: 1.3; letter-spacing: -.5px; margin: 14px 0 10px; }
+.colophon h3{ font-family: var(--display); font-size: 19px; font-weight: 500; margin: 34px 0 6px; }
+.colophon p{ max-width: 35em; line-height: 1.65; text-wrap: pretty; }
 .colophon a{ text-decoration-thickness: 1px; }
 .colophon code{ font-size: .85em; overflow-wrap: anywhere; }
 @media (max-width:640px){
@@ -157,7 +157,7 @@ video:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
 .process-grid figure{ margin: 0; min-width: 0; }
 .process-grid img{ width: 100%; margin: 0; max-height: none; aspect-ratio: 16 / 9; }
 .process-grid figcaption{ font-size: 13px; line-height: 1.65; margin-top: 10px; }
-.process-grid figcaption strong{ display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; }
+.process-grid figcaption strong{ display: block; margin-bottom: 4px; font-size: 14px; font-weight: 500; }
 @media (max-width:640px){
   .process-grid{ grid-template-columns: 1fr; }
 }
@@ -205,7 +205,7 @@ video:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
 .tiger-series figure:first-child img{ background: #fff; }
 .reunion-set img{ width: 100%; height: auto; margin: 0; max-height: none; background: transparent; }
 .tiger-series figcaption, .reunion-set figcaption{ font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 10px; }
-.tiger-series figcaption strong, .reunion-set figcaption strong{ display: block; margin-bottom: 2px; font-size: 14px; font-weight: 600; color: var(--ink, inherit); }
+.tiger-series figcaption strong, .reunion-set figcaption strong{ display: block; margin-bottom: 2px; font-size: 14px; font-weight: 500; color: var(--ink, inherit); }
 @media (max-width:640px){
   .tiger-series{ grid-template-columns: 1fr 1fr; }
   .reunion-set{ grid-template-columns: 1fr 1fr; }
